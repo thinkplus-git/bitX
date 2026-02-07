@@ -1,0 +1,179 @@
+/**
+ * WCAG-Compliant Accessible Tooltip Styles
+ *
+ * Features:
+ * - High contrast colors for readability
+ * - Visible focus indicators
+ * - Light theme default, dark theme support
+ * - Smooth animations
+ * - Responsive sizing
+ */
+
+:host {
+  display: contents;
+}
+
+// Light theme default
+.tooltip {
+  position: fixed;
+  z-index: 10000;
+  max-width: 320px;
+  min-width: 200px;
+  padding: 0;
+  border-radius: 8px;
+  background: var(--tooltip-bg, #ffffff);
+  border: 1px solid var(--tooltip-border, rgba(0, 0, 0, 0.1));
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.08);
+  animation: tooltipFadeIn 0.15s ease-out;
+  font-family: 'Gotham Rounded', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  // Ensure tooltip is always visible and readable
+  color: var(--tooltip-text, #1f2937);
+  font-size: 14px;
+  line-height: 1.5;
+
+  &:focus {
+    outline: 2px solid var(--focus-ring, #4a9eff);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tooltip-arrow {
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 12px;
+  height: 12px;
+  background: var(--tooltip-bg, #ffffff);
+  border-left: 1px solid var(--tooltip-border, rgba(0, 0, 0, 0.1));
+  border-top: 1px solid var(--tooltip-border, rgba(0, 0, 0, 0.1));
+  transform: rotate(45deg);
+}
+
+.tooltip-content {
+  padding: 12px 14px;
+}
+
+.tooltip-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.tooltip-term {
+  font-weight: 600;
+  color: var(--tooltip-term, #2563eb);
+  font-size: 15px;
+}
+
+.tooltip-separator {
+  color: var(--tooltip-text-muted, #6b7280);
+}
+
+.tooltip-fullform {
+  font-weight: 500;
+  color: var(--tooltip-text, #1f2937);
+  font-style: italic;
+}
+
+.tooltip-description {
+  margin: 0;
+  color: var(--tooltip-text-secondary, #4b5563);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tooltip-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--tooltip-border, rgba(0, 0, 0, 0.1));
+}
+
+.tooltip-category {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--tooltip-category-text, #6b7280);
+  background: var(--tooltip-category-bg, rgba(0, 0, 0, 0.05));
+  border-radius: 4px;
+}
+
+.tooltip-hint {
+  padding: 6px 14px;
+  font-size: 11px;
+  color: var(--tooltip-hint, #9ca3af);
+  background: var(--tooltip-hint-bg, rgba(0, 0, 0, 0.03));
+  border-top: 1px solid var(--tooltip-border, rgba(0, 0, 0, 0.05));
+  border-radius: 0 0 8px 8px;
+}
+
+// Dark theme support
+:host-context(.dark-theme) {
+  .tooltip {
+    --tooltip-bg: #1a1a2e;
+    --tooltip-border: rgba(255, 255, 255, 0.1);
+    --tooltip-text: #e8e8e8;
+    --tooltip-text-secondary: #d1d5db;
+    --tooltip-text-muted: #9ca3af;
+    --tooltip-term: #60a5fa;
+    --tooltip-category-text: #9ca3af;
+    --tooltip-category-bg: rgba(255, 255, 255, 0.08);
+    --tooltip-hint: #6b7280;
+    --tooltip-hint-bg: rgba(0, 0, 0, 0.2);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .tooltip-arrow {
+    --tooltip-bg: #1a1a2e;
+    --tooltip-border: rgba(255, 255, 255, 0.1);
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .tooltip {
+    border-width: 2px;
+    border-color: currentColor;
+  }
+
+  .tooltip-term {
+    text-decoration: underline;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    animation: none;
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 480px) {
+  .tooltip {
+    max-width: calc(100vw - 32px);
+    left: 16px !important;
+    right: 16px;
+  }
+
+  .tooltip-arrow {
+    display: none;
+  }
+}

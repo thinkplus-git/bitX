@@ -1,0 +1,321 @@
+<div class="workspace-management">
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-content">
+      <h1>Workspace Management</h1>
+      <p class="subtitle">Create, manage, and organize your workspaces</p>
+    </div>
+    <button class="btn btn-primary" (click)="openCreateModal()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+      </svg>
+      New Workspace
+    </button>
+  </header>
+
+  <!-- Messages -->
+  <div class="messages">
+    <div class="alert alert-success" *ngIf="successMessage">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      </svg>
+      {{ successMessage }}
+    </div>
+    <div class="alert alert-error" *ngIf="error">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+      </svg>
+      {{ error }}
+      <button class="close-btn" (click)="clearError()">&times;</button>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="search-box">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </svg>
+      <input
+        type="text"
+        placeholder="Search workspaces..."
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchChange()"
+        class="search-input"
+      />
+    </div>
+
+    <div class="filter-group">
+      <label for="statusFilter">Status:</label>
+      <select
+        id="statusFilter"
+        [(ngModel)]="statusFilter"
+        (ngModelChange)="onStatusFilterChange()"
+        class="filter-select"
+      >
+        <option value="ALL">All</option>
+        <option value="ACTIVE">Active</option>
+        <option value="ARCHIVED">Archived</option>
+        <option value="SUSPENDED">Suspended</option>
+      </select>
+    </div>
+
+    <button class="btn btn-secondary" (click)="loadWorkspaces()" [disabled]="isLoading">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" [class.spinning]="isLoading">
+        <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+      </svg>
+      Refresh
+    </button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-value">{{ workspaces.length }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value stat-active">{{ (workspaces | filter:'status':'ACTIVE').length }}</span>
+      <span class="stat-label">Active</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value stat-archived">{{ (workspaces | filter:'status':'ARCHIVED').length }}</span>
+      <span class="stat-label">Archived</span>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <span>Loading...</span>
+  </div>
+
+  <!-- Workspace Grid -->
+  <div class="workspace-grid" *ngIf="!isLoading">
+    <div
+      class="workspace-card"
+      *ngFor="let workspace of filteredWorkspaces"
+      [class.selected]="isCurrentWorkspace(workspace)"
+      [class.archived]="workspace.status === 'ARCHIVED'"
+      [class.suspended]="workspace.status === 'SUSPENDED'"
+    >
+      <div class="card-header">
+        <div class="card-title-row">
+          <h3 class="card-title">{{ workspace.name }}</h3>
+          <span class="badge" [ngClass]="getStatusBadgeClass(workspace.status)">
+            {{ workspace.status }}
+          </span>
+        </div>
+        <p class="card-id">ID: {{ workspace.id }}</p>
+      </div>
+
+      <div class="card-body">
+        <p class="card-description" *ngIf="workspace.description">{{ workspace.description }}</p>
+        <p class="card-description empty" *ngIf="!workspace.description">No description</p>
+
+        <div class="card-meta">
+          <div class="meta-item">
+            <span class="meta-label">Created:</span>
+            <span class="meta-value">{{ formatDate(workspace.createdAt) }}</span>
+          </div>
+          <div class="meta-item" *ngIf="workspace.updatedAt !== workspace.createdAt">
+            <span class="meta-label">Updated:</span>
+            <span class="meta-value">{{ formatDate(workspace.updatedAt) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button
+          class="btn btn-sm btn-outline"
+          (click)="selectWorkspace(workspace)"
+          [disabled]="workspace.status !== 'ACTIVE' || isCurrentWorkspace(workspace)"
+          [title]="isCurrentWorkspace(workspace) ? 'Currently selected' : 'Select this workspace'"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+          {{ isCurrentWorkspace(workspace) ? 'Selected' : 'Select' }}
+        </button>
+
+        <button
+          class="btn btn-sm btn-outline"
+          (click)="openEditModal(workspace)"
+          title="Edit workspace"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          </svg>
+          Edit
+        </button>
+
+        <button
+          class="btn btn-sm"
+          [class.btn-warning]="workspace.status === 'ACTIVE'"
+          [class.btn-success]="workspace.status !== 'ACTIVE'"
+          (click)="toggleStatus(workspace)"
+          [title]="workspace.status === 'ACTIVE' ? 'Archive workspace' : 'Activate workspace'"
+        >
+          <svg *ngIf="workspace.status === 'ACTIVE'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/>
+          </svg>
+          <svg *ngIf="workspace.status !== 'ACTIVE'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+          {{ workspace.status === 'ACTIVE' ? 'Archive' : 'Activate' }}
+        </button>
+
+        <button
+          class="btn btn-sm btn-danger"
+          (click)="openDeleteModal(workspace)"
+          title="Delete workspace"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+          </svg>
+          Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="filteredWorkspaces.length === 0 && !isLoading">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+      </svg>
+      <h3>No workspaces found</h3>
+      <p *ngIf="searchQuery">No workspaces match your search "{{ searchQuery }}"</p>
+      <p *ngIf="!searchQuery && statusFilter !== 'ALL'">No {{ statusFilter.toLowerCase() }} workspaces</p>
+      <p *ngIf="!searchQuery && statusFilter === 'ALL'">Get started by creating your first workspace</p>
+      <button class="btn btn-primary" (click)="openCreateModal()" *ngIf="!searchQuery && statusFilter === 'ALL'">
+        Create Workspace
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Modal -->
+<div class="modal-overlay" *ngIf="showCreateModal" (click)="closeCreateModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Create New Workspace</h2>
+      <button class="close-btn" (click)="closeCreateModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="createName">Name *</label>
+        <input
+          type="text"
+          id="createName"
+          [(ngModel)]="createForm.name"
+          [class.error]="formErrors['name']"
+          placeholder="Enter workspace name"
+        />
+        <span class="error-text" *ngIf="formErrors['name']">{{ formErrors['name'] }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="createId">ID (optional)</label>
+        <input
+          type="text"
+          id="createId"
+          [(ngModel)]="createForm.id"
+          [class.error]="formErrors['id']"
+          placeholder="auto-generated if empty"
+        />
+        <span class="hint">Lowercase letters, numbers, and hyphens only</span>
+        <span class="error-text" *ngIf="formErrors['id']">{{ formErrors['id'] }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="createDescription">Description</label>
+        <textarea
+          id="createDescription"
+          [(ngModel)]="createForm.description"
+          placeholder="Enter workspace description"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="error-text" *ngIf="formErrors['submit']">{{ formErrors['submit'] }}</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeCreateModal()">Cancel</button>
+      <button class="btn btn-primary" (click)="createWorkspace()" [disabled]="isLoading">
+        {{ isLoading ? 'Creating...' : 'Create Workspace' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" *ngIf="showEditModal" (click)="closeEditModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Edit Workspace</h2>
+      <button class="close-btn" (click)="closeEditModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>ID</label>
+        <input type="text" [value]="editForm.id" disabled class="disabled" />
+        <span class="hint">Workspace ID cannot be changed</span>
+      </div>
+
+      <div class="form-group">
+        <label for="editName">Name *</label>
+        <input
+          type="text"
+          id="editName"
+          [(ngModel)]="editForm.name"
+          [class.error]="formErrors['name']"
+          placeholder="Enter workspace name"
+        />
+        <span class="error-text" *ngIf="formErrors['name']">{{ formErrors['name'] }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="editDescription">Description</label>
+        <textarea
+          id="editDescription"
+          [(ngModel)]="editForm.description"
+          placeholder="Enter workspace description"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="error-text" *ngIf="formErrors['submit']">{{ formErrors['submit'] }}</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeEditModal()">Cancel</button>
+      <button class="btn btn-primary" (click)="updateWorkspace()" [disabled]="isLoading">
+        {{ isLoading ? 'Saving...' : 'Save Changes' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" *ngIf="showDeleteModal" (click)="closeDeleteModal()">
+  <div class="modal modal-sm" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Delete Workspace</h2>
+      <button class="close-btn" (click)="closeDeleteModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="delete-warning">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+        </svg>
+        <p>Are you sure you want to delete <strong>{{ deletingWorkspace?.name }}</strong>?</p>
+        <p class="warning-text">This action cannot be undone. All data associated with this workspace will be permanently deleted.</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeDeleteModal()">Cancel</button>
+      <button class="btn btn-danger" (click)="confirmDelete()" [disabled]="isLoading">
+        {{ isLoading ? 'Deleting...' : 'Delete Workspace' }}
+      </button>
+    </div>
+  </div>
+</div>

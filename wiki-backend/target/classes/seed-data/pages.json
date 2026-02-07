@@ -1,0 +1,262 @@
+[
+  {
+    "id": "dashboard",
+    "title": "Project Dashboard",
+    "path": "dashboard",
+    "icon": "home",
+    "badge": "Updated",
+    "description": "Overview of project progress, metrics, and key statistics",
+    "relatedPages": ["requirements-overview", "design-overview"],
+    "content": "## Project Metrics\n\n### Phase Progress\n\n| Phase | Artifacts | Complete | Progress |\n|-------|-----------|----------|----------|\n| Requirements | 14 | 14 | 100% |\n| Design | 10 | 5 | 50% |\n| Build | 6 | 0 | 0% |\n| Test | 6 | 0 | 0% |\n\n### Key Metrics\n\n| Metric | Target | Current |\n|--------|--------|----------|\n| Business Requirements | 50 | 50 |\n| Functional Requirements | 127 | 127 |\n| Use Cases | 78 | 78 |\n| Architecture Decisions | 7 | 7 |\n| Services Designed | 13 | 13 |\n| APIs Specified | 50+ | 50+ |\n| Test Cases | 200+ | 0 |\n\n---\n\n## Overall Progress\n\n**38% Complete**\n\nNext milestone: Complete Phase 2 Design (Low-Level Design, UI/UX)"
+  },
+  {
+    "id": "requirements-overview",
+    "title": "Phase 1: Requirements",
+    "path": "requirements/overview",
+    "icon": "clipboard",
+    "badge": "Complete",
+    "description": "Complete documentation of business, functional, and non-functional requirements",
+    "relatedPages": ["brd-001", "frs-001", "nfr-001"],
+    "content": "## Status: Complete\n\nAll requirement artifacts have been finalized and approved.\n\n---\n\n## Artifacts\n\n| Document | Description | Status |\n|----------|-------------|--------|\n| Business Requirements | BRD-001 Platform Overview | Complete |\n| Functional Requirements | FRS-001 Core Modules (127 requirements) | Complete |\n| NFR - Security | NFR-001 Security Requirements | Complete |\n| NFR - Performance | NFR-002 Performance Requirements | Complete |\n| Use Cases | 78 use cases documented | Complete |\n| Stakeholder Analysis | Stakeholder identification and analysis | Complete |\n| Traceability Matrix | Requirements to design mapping | Complete |\n| Glossary | Terms and definitions | Complete |\n\n---\n\n## Key Highlights\n\n| Metric | Count |\n|--------|-------|\n| Business Requirements | 50 |\n| Functional Requirements | 127 |\n| Use Cases | 78 |\n| Architecture Decision Records | 7 |"
+  },
+  {
+    "id": "brd-001",
+    "title": "BRD-001 Platform Overview",
+    "path": "requirements/business/brd-001",
+    "icon": "document",
+    "badge": "Complete",
+    "description": "50 business requirements across multi-tenancy, multi-channel, and security domains",
+    "relatedPages": ["frs-001", "nfr-001"],
+    "content": "## Business Requirements Document\n\n**Document ID:** BRD-001\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## Executive Summary\n\nBitX is a government-wide enterprise multi-tenant platform designed to modernize and unify government services across multiple channels, languages, and deployment models.\n\n---\n\n## Business Requirements Summary\n\n### Multi-Tenancy Requirements (7)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| BR-MT-001 | Support schema-per-tenant isolation | Critical |\n| BR-MT-002 | Tenant-specific branding and configuration | Critical |\n| BR-MT-003 | Cross-tenant reporting capabilities | Critical |\n| BR-MT-004 | Tenant provisioning automation | High |\n| BR-MT-005 | Tenant resource quota management | High |\n| BR-MT-006 | Tenant data export capabilities | High |\n| BR-MT-007 | Tenant archival and deletion | Medium |\n\n### Multi-Channel Requirements (5)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| BR-MC-001 | Responsive web application | Critical |\n| BR-MC-002 | Native mobile applications | Critical |\n| BR-MC-003 | Desktop application support | High |\n| BR-MC-004 | API-first architecture | High |\n| BR-MC-005 | Consistent UX across channels | Medium |\n\n### Multi-Language Requirements (5)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| BR-ML-001 | Arabic RTL support | Critical |\n| BR-ML-002 | English LTR support | Critical |\n| BR-ML-003 | Dynamic language switching | High |\n| BR-ML-004 | Content localization | High |\n| BR-ML-005 | Date/number formatting | Medium |\n\n### Security Requirements (8)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| BR-SEC-001 | 3-tier DMZ architecture | Critical |\n| BR-SEC-002 | Role-based access control | Critical |\n| BR-SEC-003 | Multi-factor authentication | Critical |\n| BR-SEC-004 | End-to-end encryption | Critical |\n| BR-SEC-005 | Audit logging | Critical |\n| BR-SEC-006 | Session management | High |\n| BR-SEC-007 | Data masking | High |\n| BR-SEC-008 | Security compliance | Medium |\n\n### Integration Requirements (5)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| BR-INT-001 | Government system integration | Critical |\n| BR-INT-002 | Payment gateway integration | Critical |\n| BR-INT-003 | SMS/Email notification | High |\n| BR-INT-004 | Document management | High |\n| BR-INT-005 | External API support | Medium |\n\n---\n\n## Requirements Summary\n\n| Category | Count |\n|----------|-------|\n| Multi-Tenancy | 7 |\n| Multi-Channel | 5 |\n| Multi-Language | 5 |\n| Security | 8 |\n| Integration | 5 |\n| **Total** | **50** |"
+  },
+  {
+    "id": "frs-001",
+    "title": "FRS-001 Core Modules",
+    "path": "requirements/functional/frs-001",
+    "icon": "code",
+    "badge": "Complete",
+    "description": "127 functional requirements for 8 core platform modules",
+    "relatedPages": ["frs-002", "uc-001"],
+    "content": "## Functional Requirements Specification\n\n**Document ID:** FRS-001\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## Module Summary\n\n| Module | Requirements | Critical | High | Medium |\n|--------|--------------|----------|------|--------|\n| Authentication | 15 | 7 | 5 | 3 |\n| Tenant Management | 18 | 5 | 8 | 5 |\n| User Management | 20 | 6 | 9 | 5 |\n| Organization | 14 | 4 | 6 | 4 |\n| Service Request | 18 | 8 | 7 | 3 |\n| Workflow | 16 | 6 | 7 | 3 |\n| File Management | 12 | 4 | 5 | 3 |\n| Notification | 14 | 4 | 6 | 4 |\n| **Total** | **127** | **44** | **53** | **30** |\n\n---\n\n## Authentication Module (15 Requirements)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| FR-AUTH-001 | Username/password authentication | Critical |\n| FR-AUTH-002 | Multi-factor authentication | Critical |\n| FR-AUTH-003 | SSO integration | Critical |\n| FR-AUTH-004 | OAuth2/OIDC support | Critical |\n| FR-AUTH-005 | Password policy enforcement | Critical |\n| FR-AUTH-006 | Account lockout policy | Critical |\n| FR-AUTH-007 | Session management | Critical |\n| FR-AUTH-008 | Token refresh mechanism | High |\n| FR-AUTH-009 | Device registration | High |\n| FR-AUTH-010 | Biometric authentication | High |\n| FR-AUTH-011 | Password reset workflow | High |\n| FR-AUTH-012 | Login audit logging | High |\n| FR-AUTH-013 | Remember me functionality | Medium |\n| FR-AUTH-014 | Concurrent session control | Medium |\n| FR-AUTH-015 | Guest access support | Medium |\n\n---\n\n## Tenant Management Module (18 Requirements)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| FR-TEN-001 | Tenant registration | Critical |\n| FR-TEN-002 | Tenant configuration | Critical |\n| FR-TEN-003 | Tenant branding | Critical |\n| FR-TEN-004 | Tenant isolation | Critical |\n| FR-TEN-005 | Schema provisioning | Critical |\n| FR-TEN-006 | License management | High |\n| FR-TEN-007 | Resource quotas | High |\n| FR-TEN-008 | Feature toggles | High |\n| FR-TEN-009 | Subscription management | High |\n| FR-TEN-010 | Billing integration | High |\n| FR-TEN-011 | Usage analytics | High |\n| FR-TEN-012 | Tenant backup | High |\n| FR-TEN-013 | Tenant restore | High |\n| FR-TEN-014 | Custom domains | Medium |\n| FR-TEN-015 | Tenant migration | Medium |\n| FR-TEN-016 | Trial management | Medium |\n| FR-TEN-017 | Tenant hierarchy | Medium |\n| FR-TEN-018 | Tenant archival | Medium |"
+  },
+  {
+    "id": "frs-002",
+    "title": "FRS-002 Notification Center",
+    "path": "requirements/functional/frs-002",
+    "content": "## Notification Center Requirements\n\n**Document ID:** FRS-002\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## Overview\n\nThe Notification Center provides a unified multi-channel communication system supporting In-App, Email, WhatsApp, and SMS notifications with tenant-specific configuration and templates.\n\n---\n\n## Notification Channels\n\n| Channel | Provider | Priority | Status |\n|---------|----------|----------|--------|\n| In-App | Native | Critical | Complete |\n| Email | SMTP/SendGrid | Critical | Complete |\n| WhatsApp | WhatsApp Business API | High | Complete |\n| SMS | Twilio/Local Gateway | High | Complete |\n\n---\n\n## In-App Notifications (12 Requirements)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| FR-NOTIF-001 | Real-time notification delivery | Critical |\n| FR-NOTIF-002 | Notification bell/badge counter | Critical |\n| FR-NOTIF-003 | Notification center panel | Critical |\n| FR-NOTIF-004 | Mark as read/unread | Critical |\n| FR-NOTIF-005 | Notification categories/filters | High |\n| FR-NOTIF-006 | Notification preferences | High |\n| FR-NOTIF-007 | Click-through deep linking | High |\n| FR-NOTIF-008 | Notification history | High |\n| FR-NOTIF-009 | Bulk mark as read | Medium |\n| FR-NOTIF-010 | Notification sound settings | Medium |\n| FR-NOTIF-011 | Do not disturb mode | Medium |\n| FR-NOTIF-012 | Desktop push notifications | Medium |\n\n---\n\n## Email Notifications (12 Requirements)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| FR-EMAIL-001 | Transactional email delivery | Critical |\n| FR-EMAIL-002 | Email template management | Critical |\n| FR-EMAIL-003 | Multi-language email templates | Critical |\n| FR-EMAIL-004 | Tenant-specific email branding | Critical |\n| FR-EMAIL-005 | Email delivery tracking | High |\n| FR-EMAIL-006 | Bounce/complaint handling | High |\n| FR-EMAIL-007 | Email queue management | High |\n| FR-EMAIL-008 | Retry on failure | High |\n| FR-EMAIL-009 | Unsubscribe management | High |\n| FR-EMAIL-010 | Email analytics | Medium |\n| FR-EMAIL-011 | Attachment support | Medium |\n| FR-EMAIL-012 | Scheduled email delivery | Medium |\n\n---\n\n## WhatsApp Notifications (8 Requirements)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| FR-WA-001 | WhatsApp Business API integration | Critical |\n| FR-WA-002 | Template message approval workflow | Critical |\n| FR-WA-003 | Session message support | High |\n| FR-WA-004 | Rich media messages (images, docs) | High |\n| FR-WA-005 | Interactive buttons/lists | High |\n| FR-WA-006 | Delivery status tracking | High |\n| FR-WA-007 | Opt-in/opt-out management | Medium |\n| FR-WA-008 | WhatsApp analytics | Medium |\n\n---\n\n## SMS Notifications (7 Requirements)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| FR-SMS-001 | SMS gateway integration | Critical |\n| FR-SMS-002 | OTP/verification codes | Critical |\n| FR-SMS-003 | Transactional SMS | Critical |\n| FR-SMS-004 | SMS template management | High |\n| FR-SMS-005 | Delivery status tracking | High |\n| FR-SMS-006 | SMS character optimization | Medium |\n| FR-SMS-007 | Sender ID management | Medium |\n\n---\n\n## Cross-Channel Features (6 Requirements)\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| FR-NC-001 | Unified notification preferences | Critical |\n| FR-NC-002 | Channel fallback (SMS if WhatsApp fails) | Critical |\n| FR-NC-003 | Notification scheduling | High |\n| FR-NC-004 | Rate limiting per channel | High |\n| FR-NC-005 | Notification audit log | High |\n| FR-NC-006 | A/B testing for templates | Medium |\n\n---\n\n## API Endpoints\n\n| Method | Endpoint | Description |\n|--------|----------|-------------|\n| POST | /notifications/send | Send notification |\n| GET | /notifications | Get user notifications |\n| PUT | /notifications/{id}/read | Mark as read |\n| PUT | /notifications/read-all | Mark all as read |\n| GET | /notifications/preferences | Get preferences |\n| PUT | /notifications/preferences | Update preferences |\n| GET | /notifications/templates | List templates |\n| POST | /notifications/templates | Create template |\n\n---\n\n## Requirements Summary\n\n| Category | Count |\n|----------|-------|\n| In-App | 12 |\n| Email | 12 |\n| WhatsApp | 8 |\n| SMS | 7 |\n| Cross-Channel | 6 |\n| **Total** | **45** |"
+  },
+  {
+    "id": "nfr-001",
+    "title": "NFR-001 Security Requirements",
+    "path": "requirements/nfr/security",
+    "content": "## Non-Functional Requirements: Security\n\n**Document ID:** NFR-001\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## Security Architecture\n\n### 3-Tier DMZ Architecture\n\n| Zone | Components | Security Controls |\n|------|------------|-------------------|\n| DMZ | NGINX, WAF, Static Assets | Rate limiting, DDoS protection |\n| Application | Kubernetes, Microservices | Network policies, mTLS |\n| Database | PostgreSQL, JanusGraph | Encryption at rest, RLS |\n\n---\n\n## Security Requirements\n\n### Authentication Security\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| NFR-SEC-001 | TLS 1.3 for all communications | Critical |\n| NFR-SEC-002 | JWT token expiration < 15 min | Critical |\n| NFR-SEC-003 | Refresh token rotation | Critical |\n| NFR-SEC-004 | Argon2id password hashing | Critical |\n| NFR-SEC-005 | Rate limiting (100 req/min) | Critical |\n\n### Data Security\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| NFR-SEC-006 | AES-256 encryption at rest | Critical |\n| NFR-SEC-007 | Field-level encryption for PII | Critical |\n| NFR-SEC-008 | Database connection encryption | Critical |\n| NFR-SEC-009 | Secure key management (HSM) | Critical |\n| NFR-SEC-010 | Data masking in logs | High |\n\n### Access Control\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| NFR-SEC-011 | RBAC with granular permissions | Critical |\n| NFR-SEC-012 | Row Level Security (RLS) | Critical |\n| NFR-SEC-013 | API key management | High |\n| NFR-SEC-014 | IP whitelisting support | High |\n| NFR-SEC-015 | Session timeout (30 min) | High |\n\n### Compliance\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| NFR-SEC-016 | OWASP Top 10 compliance | Critical |\n| NFR-SEC-017 | Government security standards | Critical |\n| NFR-SEC-018 | Audit trail retention (7 years) | Critical |\n| NFR-SEC-019 | Penetration testing annually | High |\n| NFR-SEC-020 | Vulnerability scanning | High |"
+  },
+  {
+    "id": "nfr-002",
+    "title": "NFR-002 Performance Requirements",
+    "path": "requirements/nfr/performance",
+    "content": "## Non-Functional Requirements: Performance\n\n**Document ID:** NFR-002\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## Performance Targets\n\n### Response Time\n\n| Operation Type | Target | Maximum |\n|----------------|--------|----------|\n| Simple queries | < 100ms | 200ms |\n| Complex queries | < 500ms | 1000ms |\n| Graph traversals | < 200ms | 500ms |\n| Report generation | < 2s | 5s |\n| File upload (10MB) | < 3s | 5s |\n\n### Throughput\n\n| Metric | Target | Peak |\n|--------|--------|------|\n| Concurrent users | 10,000 | 50,000 |\n| Requests/second | 5,000 | 20,000 |\n| Events/second | 10,000 | 50,000 |\n| File uploads/hour | 1,000 | 5,000 |\n\n### Availability\n\n| Metric | Target |\n|--------|--------|\n| Uptime | 99.9% |\n| RTO | < 15 min |\n| RPO | < 5 min |\n| Failover time | < 30 sec |\n\n---\n\n## Performance Requirements\n\n| ID | Requirement | Priority |\n|----|-------------|----------|\n| NFR-PERF-001 | API response < 200ms (P95) | Critical |\n| NFR-PERF-002 | 10,000 concurrent users | Critical |\n| NFR-PERF-003 | Horizontal scaling support | Critical |\n| NFR-PERF-004 | Auto-scaling capabilities | Critical |\n| NFR-PERF-005 | Database connection pooling | Critical |\n| NFR-PERF-006 | Query caching (Valkey) | High |\n| NFR-PERF-007 | CDN for static assets | High |\n| NFR-PERF-008 | Gzip compression | High |\n| NFR-PERF-009 | Lazy loading | Medium |\n| NFR-PERF-010 | Performance monitoring | High |"
+  },
+  {
+    "id": "uc-001",
+    "title": "UC-001 Actors & Diagrams",
+    "path": "requirements/usecases/actors",
+    "content": "## Use Case Analysis: Actors & Diagrams\n\n**Document ID:** UC-001\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## Actor Definitions\n\n### Primary Actors\n\n| Actor | Description | Access Level |\n|-------|-------------|---------------|\n| System Admin | Platform-wide administration | Super Admin |\n| Tenant Admin | Tenant-level administration | Tenant Admin |\n| Organization Admin | Organization management | Org Admin |\n| Manager | Team and workflow management | Manager |\n| Employee | Standard user operations | User |\n| Customer | External service consumer | External |\n\n### Secondary Actors\n\n| Actor | Description | Type |\n|-------|-------------|------|\n| Authentication Service | Identity verification | System |\n| Payment Gateway | Financial transactions | External |\n| Notification Service | Communications | System |\n| Document Service | File management | System |\n\n---\n\n## Use Case Summary by Module\n\n| Module | Use Cases | Critical | High | Medium |\n|--------|-----------|----------|------|--------|\n| Authentication | 7 | 3 | 3 | 1 |\n| Tenant Management | 9 | 2 | 5 | 2 |\n| User Management | 12 | 3 | 6 | 3 |\n| Organization | 8 | 2 | 4 | 2 |\n| Service Request | 10 | 5 | 4 | 1 |\n| Workflow | 10 | 4 | 5 | 1 |\n| File Management | 8 | 3 | 4 | 1 |\n| Notification | 6 | 2 | 3 | 1 |\n| Reporting | 8 | 2 | 4 | 2 |\n| **Total** | **78** | **26** | **38** | **14** |\n\n---\n\n## Use Case Diagram (Authentication)\n\n```\n                    ┌─────────────────────┐\n                    │   Authentication    │\n                    │      System         │\n                    └─────────────────────┘\n                              │\n        ┌─────────────────────┼─────────────────────┐\n        │                     │                     │\n   ┌────▼────┐          ┌────▼────┐          ┌────▼────┐\n   │  Login  │          │  MFA    │          │  SSO    │\n   └─────────┘          └─────────┘          └─────────┘\n        │                     │                     │\n        └─────────────────────┴─────────────────────┘\n                              │\n                    ┌─────────▼─────────┐\n                    │       User        │\n                    └───────────────────┘\n```"
+  },
+  {
+    "id": "uc-002",
+    "title": "UC-002 Detailed Descriptions",
+    "path": "requirements/usecases/detailed",
+    "content": "## Use Case Detailed Descriptions\n\n**Document ID:** UC-002\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## UC-AUTH-001: User Login\n\n**Priority:** Critical\n\n### Basic Flow\n\n| Step | Actor | Action |\n|------|-------|--------|\n| 1 | User | Navigate to login page |\n| 2 | System | Display login form |\n| 3 | User | Enter credentials |\n| 4 | System | Validate credentials |\n| 5 | System | Generate JWT tokens |\n| 6 | System | Redirect to dashboard |\n\n### Alternative Flows\n\n| Flow | Condition | Action |\n|------|-----------|--------|\n| A1 | Invalid credentials | Show error, increment attempt counter |\n| A2 | Account locked | Show lockout message, send notification |\n| A3 | MFA required | Redirect to MFA verification |\n\n### Postconditions\n\n| Condition | Description |\n|-----------|-------------|\n| Session | User session established |\n| Audit | Audit log entry created |\n| Timestamp | Last login timestamp updated |\n\n---\n\n## UC-TEN-001: Create Tenant\n\n**Priority:** Critical\n\n### Basic Flow\n\n| Step | Actor | Action |\n|------|-------|--------|\n| 1 | System Admin | Select \"New Tenant\" |\n| 2 | System | Display tenant form |\n| 3 | System Admin | Enter tenant details |\n| 4 | System | Validate configuration |\n| 5 | System | Create database schema |\n| 6 | System | Provision resources |\n| 7 | System | Send welcome notification |\n\n### Technical Requirements\n\n| Requirement | Description |\n|-------------|-------------|\n| Isolation | Schema isolation enforced |\n| Quotas | Resource quotas applied |\n| Branding | Branding configuration saved |\n| Admin | Admin user created |\n\n---\n\n## UC-WF-001: Submit Service Request\n\n**Priority:** Critical\n\n### Basic Flow\n\n| Step | Actor | Action |\n|------|-------|--------|\n| 1 | Employee | Select service type |\n| 2 | System | Display request form |\n| 3 | Employee | Fill required fields |\n| 4 | Employee | Attach documents |\n| 5 | System | Validate submission |\n| 6 | System | Create workflow instance |\n| 7 | System | Route to approver |\n| 8 | System | Send notifications |\n\n### Workflow States\n\n| State | Next State | Condition |\n|-------|------------|----------|\n| Draft | Submitted | User submits |\n| Submitted | Under Review | Auto-routed |\n| Under Review | Approved | Approver approves |\n| Under Review | Rejected | Approver rejects |\n| Approved | Completed | Processing done |"
+  },
+  {
+    "id": "stakeholders",
+    "title": "Stakeholder Analysis",
+    "path": "requirements/stakeholders",
+    "content": "## Stakeholder Analysis\n\n---\n\n## Key Stakeholders\n\n| Stakeholder | Role | Interest | Influence |\n|-------------|------|----------|----------|\n| Government CIO | Executive Sponsor | High | High |\n| IT Department | Technical Owner | High | High |\n| Ministry Heads | Business Owners | High | Medium |\n| End Users | System Users | Medium | Low |\n| Vendors | External Partners | Low | Low |\n\n---\n\n## Stakeholder Requirements\n\n### Government CIO\n\n| Requirement | Priority |\n|-------------|----------|\n| Platform consolidation | Critical |\n| Cost reduction | High |\n| Security compliance | Critical |\n| Citizen satisfaction | High |\n\n### IT Department\n\n| Requirement | Priority |\n|-------------|----------|\n| Technical feasibility | Critical |\n| Maintainability | High |\n| Performance | High |\n| Integration capabilities | Critical |\n\n### Ministry Heads\n\n| Requirement | Priority |\n|-------------|----------|\n| Service delivery improvement | Critical |\n| Process automation | High |\n| Reporting capabilities | High |\n| User adoption | Medium |"
+  },
+  {
+    "id": "traceability",
+    "title": "Requirements Traceability Matrix",
+    "path": "requirements/traceability",
+    "content": "## Requirements Traceability Matrix\n\n**Document ID:** RTM-001\n**Version:** 1.0\n\n---\n\n## Traceability Overview\n\n| Source | Target | Coverage |\n|--------|--------|----------|\n| Business Requirements | Functional Requirements | 100% |\n| Functional Requirements | Use Cases | 100% |\n| Use Cases | Design Components | 100% |\n| Design Components | Test Cases | Pending |\n\n---\n\n## Business to Functional Mapping\n\n| Business Req | Functional Requirements |\n|--------------|------------------------|\n| BR-MT-001 | FR-TEN-001, FR-TEN-004, FR-TEN-005 |\n| BR-MT-002 | FR-TEN-003, FR-TEN-008 |\n| BR-SEC-001 | NFR-SEC-001 through NFR-SEC-005 |\n| BR-SEC-002 | FR-AUTH-001 through FR-AUTH-015 |\n\n---\n\n## Functional to Use Case Mapping\n\n| Functional Req | Use Cases |\n|----------------|----------|\n| FR-AUTH-001 | UC-AUTH-001, UC-AUTH-002 |\n| FR-AUTH-002 | UC-AUTH-003 |\n| FR-TEN-001 | UC-TEN-001, UC-TEN-002 |\n| FR-TEN-003 | UC-TEN-003 |"
+  },
+  {
+    "id": "glossary",
+    "title": "Glossary",
+    "path": "requirements/glossary",
+    "content": "## Glossary of Terms\n\n---\n\n## Technical Terms\n\n| Term | Definition |\n|------|------------|\n| CQRS | Command Query Responsibility Segregation - Pattern separating read and write operations |\n| DMZ | Demilitarized Zone - Network security architecture with isolated zones |\n| JWT | JSON Web Token - Secure token format for authentication |\n| mTLS | Mutual TLS - Two-way certificate authentication |\n| RLS | Row Level Security - Database-level access control |\n| SSO | Single Sign-On - Unified authentication across systems |\n\n---\n\n## Business Terms\n\n| Term | Definition |\n|------|------------|\n| Tenant | An organization using the platform with isolated data |\n| Service Request | A formal request for service processing |\n| Workflow | Automated business process with defined steps |\n| Approval Chain | Sequence of approvers for a request |\n\n---\n\n## Acronyms\n\n| Acronym | Meaning |\n|---------|----------|\n| API | Application Programming Interface |\n| BRD | Business Requirements Document |\n| FRS | Functional Requirements Specification |\n| HLD | High-Level Design |\n| LLD | Low-Level Design |\n| NFR | Non-Functional Requirements |\n| SAD | Solution Architecture Document |\n| UAT | User Acceptance Testing |"
+  },
+  {
+    "id": "design-overview",
+    "title": "Phase 2: Design",
+    "path": "design/overview",
+    "icon": "puzzle",
+    "badge": "In Progress",
+    "description": "Solution architecture, high-level design, database, and API specifications",
+    "relatedPages": ["design-architecture", "hld-001", "db-001"],
+    "content": "## Status: In Progress (50%)\n\nSolution Architecture complete. Core design documents completed.\n\n---\n\n## Artifacts\n\n| Document | Description | Status |\n|----------|-------------|--------|\n| Solution Architecture | SAD-001 CQRS pattern, multi-tenancy | Complete |\n| High-Level Design | HLD-001 C4 diagrams, data flows | Complete |\n| Database Design | DB-001 PostgreSQL + JanusGraph | Complete |\n| API Specifications | API-001 OpenAPI 3.1 REST APIs | Complete |\n| Security Architecture | SEC-001 Defense in depth | Complete |\n| Low-Level Design | Service-level designs | Pending |\n| UI/UX Design | Component library | Pending |\n\n---\n\n## Architecture Highlights\n\n| Feature | Description |\n|---------|-------------|\n| CQRS Pattern | PostgreSQL for writes, JanusGraph for reads |\n| Multi-Tenancy | Schema-per-tenant with Row Level Security |\n| 3-Tier DMZ | Presentation → Application → Database zones |\n| Microservices | 13 services with event-driven sync |\n| Open Source | 100% MIT/Apache/BSD licensed components |"
+  },
+  {
+    "id": "design-architecture",
+    "title": "Solution Architecture",
+    "path": "design/architecture",
+    "content": "## Solution Architecture Document (SAD)\n\n**Document ID:** SAD-001\n**Version:** 1.0\n\n---\n\n## Architecture Overview\n\n```\n┌─────────────────────────────────────────────────────────────┐\n│  TIER 1: DMZ (Presentation)                                  │\n│  NGINX + Angular + WAF                                       │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                       [Firewall 1]\n                              │\n┌─────────────────────────────────────────────────────────────┐\n│  TIER 2: Application Zone                                    │\n│  Kubernetes: Gateway + 13 Microservices                     │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                       [Firewall 2]\n                              │\n┌─────────────────────────────────────────────────────────────┐\n│  TIER 3: Database Zone                                       │\n│  PostgreSQL + JanusGraph + Pulsar + Valkey + Meilisearch    │\n└─────────────────────────────────────────────────────────────┘\n```\n\n---\n\n## Architecture Principles\n\n| Principle | Description |\n|-----------|-------------|\n| Open Source First | All components use MIT/Apache/BSD licensed software |\n| Security by Design | Security built into every layer |\n| Multi-Tenant Native | Tenant isolation is a core concern |\n| Cloud Agnostic | Deployable on any Kubernetes |\n| CQRS Architecture | Separate read and write paths |\n| Event-Driven | Asynchronous communication via Pulsar |\n| API First | All functionality via well-defined APIs |"
+  },
+  {
+    "id": "hld-001",
+    "title": "HLD-001 System Design",
+    "path": "design/hld/system",
+    "icon": "chart",
+    "badge": "Complete",
+    "description": "C4 architecture diagrams, container model, and data flow documentation",
+    "relatedPages": ["db-001", "api-001"],
+    "content": "## High-Level Design Document\n\n**Document ID:** HLD-001\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## System Context (C4 Level 1)\n\n```\n┌──────────────┐    ┌──────────────┐    ┌──────────────┐\n│   Citizens   │    │  Employees   │    │    Admins    │\n└──────┬───────┘    └──────┬───────┘    └──────┬───────┘\n       │                   │                   │\n       └───────────────────┼───────────────────┘\n                           │\n                    ┌──────▼──────┐\n                    │   BitX      │\n                    │  Platform   │\n                    └──────┬──────┘\n                           │\n       ┌───────────────────┼───────────────────┐\n       │                   │                   │\n┌──────▼──────┐    ┌──────▼──────┐    ┌──────▼──────┐\n│  Payment    │    │    SMS      │    │  Document   │\n│  Gateway    │    │  Gateway    │    │  Storage    │\n└─────────────┘    └─────────────┘    └─────────────┘\n```\n\n---\n\n## Container Diagram (C4 Level 2)\n\n| Container | Technology | Purpose |\n|-----------|------------|----------|\n| Web App | Angular 17 | User interface |\n| Mobile App | Ionic | Mobile access |\n| API Gateway | Spring Cloud | Request routing |\n| Auth Service | Spring Boot | Authentication |\n| Tenant Service | Spring Boot | Multi-tenancy |\n| User Service | Spring Boot | User management |\n| Workflow Service | Spring Boot + Flowable | Process automation |\n| Graph Service | Spring Boot + JanusGraph | Relationship queries |\n| Notification Service | Spring Boot | Communications |\n| File Service | Spring Boot + SeaweedFS | Document management |\n| Search Service | Spring Boot + Meilisearch | Full-text search |\n| Report Service | Spring Boot | Analytics |\n| Audit Service | Spring Boot | Logging |\n\n---\n\n## Data Flow\n\n| Step | From | To | Description |\n|------|------|-----|-------------|\n| 1 | User | API Gateway | Request received |\n| 2 | API Gateway | Auth Service | Authentication check |\n| 3 | Auth Service | Service | Authorized request |\n| 4 | Service | Database | Data operation |\n| 5 | Service | Pulsar | Event published |\n| 6 | Pulsar | Graph Service | Graph sync |"
+  },
+  {
+    "id": "db-001",
+    "title": "DB-001 Database Design",
+    "path": "design/database/db-001",
+    "icon": "database",
+    "badge": "Complete",
+    "description": "PostgreSQL schema design, JanusGraph model, and CQRS architecture",
+    "relatedPages": ["api-001", "sec-001"],
+    "content": "## Database Design Document\n\n**Document ID:** DB-001\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## CQRS Architecture\n\n| Database | Purpose | License |\n|----------|---------|----------|\n| PostgreSQL | Write operations (source of truth) | PostgreSQL |\n| JanusGraph | Read operations (relationship queries) | Apache 2.0 |\n\n---\n\n## Schema Strategy\n\n### Multi-Tenant Isolation\n\n```sql\n-- Schema per tenant\nCREATE SCHEMA tenant_gov_ministry_a;\nCREATE SCHEMA tenant_gov_ministry_b;\n\n-- Row Level Security\nALTER TABLE users ENABLE ROW LEVEL SECURITY;\nCREATE POLICY tenant_isolation ON users\n  USING (tenant_id = current_setting('app.tenant_id')::uuid);\n```\n\n---\n\n## Core Tables\n\n| Table | Description | Estimated Rows |\n|-------|-------------|----------------|\n| tenants | Tenant configuration | 100 |\n| users | User accounts | 100,000 |\n| organizations | Org hierarchy | 10,000 |\n| service_requests | Request records | 1,000,000 |\n| workflow_instances | Process instances | 500,000 |\n| audit_logs | System events | 10,000,000 |\n\n---\n\n## JanusGraph Model\n\n### Vertices\n\n| Vertex | Properties |\n|--------|------------|\n| User | id, name, email, tenantId |\n| Organization | id, name, type |\n| Role | id, name, permissions |\n| ServiceRequest | id, type, status |\n\n### Edges\n\n| Edge | From | To |\n|------|------|-----|\n| BELONGS_TO | User | Organization |\n| HAS_ROLE | User | Role |\n| REPORTS_TO | User | User |\n| ASSIGNED_TO | ServiceRequest | User |"
+  },
+  {
+    "id": "api-001",
+    "title": "API-001 OpenAPI Specification",
+    "path": "design/api/openapi",
+    "content": "## API Specifications\n\n**Document ID:** API-001\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## API Overview\n\n| Service | Endpoints | Authentication |\n|---------|-----------|----------------|\n| Auth API | 12 | Public/JWT |\n| Tenant API | 15 | JWT + Admin |\n| User API | 18 | JWT |\n| Org API | 10 | JWT |\n| Workflow API | 14 | JWT |\n| File API | 8 | JWT |\n| Notification API | 6 | JWT |\n| Report API | 8 | JWT |\n| **Total** | **91** | - |\n\n---\n\n## Authentication API\n\n| Method | Endpoint | Description |\n|--------|----------|-------------|\n| POST | /auth/login | User authentication |\n| POST | /auth/refresh | Token refresh |\n| POST | /auth/logout | Session termination |\n| POST | /auth/mfa/verify | MFA verification |\n| POST | /auth/password/reset | Password reset |\n| GET | /auth/me | Current user info |\n\n---\n\n## Tenant API\n\n| Method | Endpoint | Description |\n|--------|----------|-------------|\n| GET | /tenants | List tenants |\n| POST | /tenants | Create tenant |\n| GET | /tenants/{id} | Get tenant |\n| PUT | /tenants/{id} | Update tenant |\n| DELETE | /tenants/{id} | Delete tenant |\n| GET | /tenants/{id}/config | Get configuration |\n| PUT | /tenants/{id}/config | Update configuration |\n| GET | /tenants/{id}/usage | Get usage stats |\n\n---\n\n## Response Format\n\n```json\n{\n  \"success\": true,\n  \"data\": { },\n  \"meta\": {\n    \"page\": 1,\n    \"size\": 20,\n    \"total\": 100\n  },\n  \"timestamp\": \"2026-02-03T10:00:00Z\"\n}\n```"
+  },
+  {
+    "id": "sec-001",
+    "title": "SEC-001 Security Architecture",
+    "path": "design/security/sec-001",
+    "content": "## Security Architecture Document\n\n**Document ID:** SEC-001\n**Version:** 1.0\n**Status:** Approved\n\n---\n\n## Defense in Depth\n\n| Layer | Security Control |\n|-------|------------------|\n| Network | Firewall, WAF, DDoS protection |\n| Transport | TLS 1.3, mTLS between services |\n| Application | JWT, RBAC, input validation |\n| Data | Encryption at rest, field-level encryption |\n| Access | MFA, session management, audit logging |\n\n---\n\n## Authentication Architecture\n\n```\nUser → WAF → Gateway → Auth Service → JWT Issued\n                           ↓\n                     Token Validation\n                           ↓\n                   Service Authorization\n```\n\n---\n\n## Token Security\n\n| Token Type | Expiration | Storage |\n|------------|------------|----------|\n| Access Token | 15 minutes | Memory |\n| Refresh Token | 7 days | HttpOnly Cookie |\n| MFA Token | 5 minutes | Memory |\n\n---\n\n## Data Protection\n\n### Encryption Standards\n\n| Data Type | Algorithm | Key Size |\n|-----------|-----------|----------|\n| Data at Rest | AES-256-GCM | 256-bit |\n| Data in Transit | TLS 1.3 | 256-bit |\n| Passwords | Argon2id | N/A |\n| PII Fields | AES-256-GCM | 256-bit |\n\n---\n\n## Audit Requirements\n\n| Event | Retention | Format |\n|-------|-----------|--------|\n| Authentication | 7 years | JSON |\n| Authorization | 7 years | JSON |\n| Data Access | 7 years | JSON |\n| Configuration Change | 7 years | JSON |"
+  },
+  {
+    "id": "lld-overview",
+    "title": "Low-Level Design",
+    "path": "design/lld",
+    "content": "## Low-Level Design Documents\n\n**Status:** Pending\n\n---\n\n## Planned LLD Documents\n\n| Document | Service | Status |\n|----------|---------|--------|\n| LLD-AUTH | Authentication Service | Pending |\n| LLD-TENANT | Tenant Service | Pending |\n| LLD-USER | User Service | Pending |\n| LLD-ORG | Organization Service | Pending |\n| LLD-WORKFLOW | Workflow Service | Pending |\n| LLD-GRAPH | Graph Service | Pending |\n| LLD-FILE | File Service | Pending |\n| LLD-NOTIFY | Notification Service | Pending |\n\n---\n\n## LLD Template\n\nEach LLD will contain:\n\n| Section | Description |\n|---------|-------------|\n| Class Diagrams | Service structure |\n| Sequence Diagrams | Interaction flows |\n| API Contracts | Detailed specifications |\n| Database Schemas | Table definitions |\n| Error Handling | Exception scenarios |\n| Configuration | Service settings |"
+  },
+  {
+    "id": "uiux-design",
+    "title": "UI/UX Design",
+    "path": "design/uiux",
+    "content": "## UI/UX Design System\n\n**Status:** Pending\n\n---\n\n## Planned Components\n\n### Core Components\n\n| Component | Description | Status |\n|-----------|-------------|--------|\n| Design Tokens | Colors, typography, spacing | Pending |\n| Layout System | Grid, containers, responsive | Pending |\n| Navigation | Header, sidebar, breadcrumbs | Pending |\n| Forms | Inputs, validation, wizards | Pending |\n| Data Display | Tables, cards, lists | Pending |\n| Feedback | Alerts, toasts, modals | Pending |\n\n### Accessibility\n\n| Requirement | Standard |\n|-------------|----------|\n| WCAG Level | AA |\n| RTL Support | Full |\n| Keyboard Navigation | Full |\n| Screen Reader | Full |\n\n---\n\n## Theme Support\n\n| Theme | Primary Color | Usage |\n|-------|---------------|-------|\n| Government | #054239 | Default |\n| Light | #ffffff | Optional |\n| Dark | #1f2937 | Optional |"
+  },
+  {
+    "id": "build-overview",
+    "title": "Phase 3: Build",
+    "path": "build/overview",
+    "content": "## Build Phase Overview\n\n**Status:** Pending (0%)\n\n---\n\n## Build Artifacts\n\n| Artifact | Description | Status |\n|----------|-------------|--------|\n| Infrastructure | Kubernetes manifests, Terraform | Pending |\n| Backend Services | 13 microservices | Pending |\n| Frontend | Angular web application | Pending |\n| Mobile | Ionic mobile apps | Pending |\n| Database | Migrations, seeds | Pending |\n| CI/CD | GitHub Actions pipelines | Pending |\n\n---\n\n## Technology Readiness\n\n| Technology | License | Evaluation |\n|------------|---------|------------|\n| Angular 17 | MIT | Ready |\n| Spring Boot 3.x | Apache 2.0 | Ready |\n| PostgreSQL 16 | PostgreSQL | Ready |\n| JanusGraph 1.0 | Apache 2.0 | Ready |\n| Apache Pulsar | Apache 2.0 | Ready |\n| Valkey 8 | BSD-3 | Ready |\n| Kubernetes | Apache 2.0 | Ready |"
+  },
+  {
+    "id": "build-infra",
+    "title": "Infrastructure",
+    "path": "build/infrastructure",
+    "content": "## Infrastructure\n\n**Status:** Pending\n\n---\n\n## Infrastructure Components\n\n| Component | Technology | Status |\n|-----------|------------|--------|\n| Container Orchestration | Kubernetes | Pending |\n| Service Mesh | Istio | Pending |\n| Ingress | NGINX | Pending |\n| Secrets Management | Vault | Pending |\n| Monitoring | Prometheus/Grafana | Pending |\n| Logging | ELK Stack | Pending |\n\nKubernetes manifests and Terraform configurations will be documented here."
+  },
+  {
+    "id": "build-backend",
+    "title": "Backend Services",
+    "path": "build/backend",
+    "content": "## Backend Services\n\n**Status:** Pending\n\n---\n\n## Microservices\n\n| Service | Technology | Status |\n|---------|------------|--------|\n| API Gateway | Spring Cloud Gateway | Pending |\n| Auth Service | Spring Boot | Pending |\n| Tenant Service | Spring Boot | Pending |\n| User Service | Spring Boot | Pending |\n| Workflow Service | Spring Boot + Flowable | Pending |\n| Graph Service | Spring Boot + JanusGraph | Pending |\n| Notification Service | Spring Boot | Pending |\n| File Service | Spring Boot | Pending |\n| Search Service | Spring Boot + Meilisearch | Pending |\n| Report Service | Spring Boot | Pending |\n| Audit Service | Spring Boot | Pending |\n\nSpring Boot microservices implementation details will be documented here."
+  },
+  {
+    "id": "build-frontend",
+    "title": "Frontend",
+    "path": "build/frontend",
+    "content": "## Frontend\n\n**Status:** Pending\n\n---\n\n## Frontend Components\n\n| Component | Technology | Status |\n|-----------|------------|--------|\n| Web Application | Angular 17 | Pending |\n| Mobile Application | Ionic | Pending |\n| Component Library | Angular Material | Pending |\n| State Management | NgRx | Pending |\n| Testing | Jest + Cypress | Pending |\n\nAngular application implementation details will be documented here."
+  },
+  {
+    "id": "build-database",
+    "title": "Database",
+    "path": "build/database",
+    "content": "## Database\n\n**Status:** Pending\n\n---\n\n## Database Components\n\n| Component | Technology | Status |\n|-----------|------------|--------|\n| Primary Database | PostgreSQL 16 | Pending |\n| Graph Database | JanusGraph | Pending |\n| Cache | Valkey | Pending |\n| Search | Meilisearch | Pending |\n| Message Broker | Apache Pulsar | Pending |\n\nDatabase migrations and seed data will be documented here."
+  },
+  {
+    "id": "build-pipelines",
+    "title": "CI/CD Pipelines",
+    "path": "build/pipelines",
+    "content": "## CI/CD Pipelines\n\n**Status:** Pending\n\n---\n\n## Pipeline Components\n\n| Pipeline | Tool | Status |\n|----------|------|--------|\n| Build | GitHub Actions | Pending |\n| Test | GitHub Actions | Pending |\n| Security Scan | Trivy/Snyk | Pending |\n| Deploy | ArgoCD | Pending |\n| Release | GitHub Releases | Pending |\n\nGitHub Actions workflows will be documented here."
+  },
+  {
+    "id": "test-overview",
+    "title": "Phase 4: Test",
+    "path": "test/overview",
+    "content": "## Test Phase Overview\n\n**Status:** Pending (0%)\n\n---\n\n## Test Strategy\n\n| Test Type | Tool | Coverage Target |\n|-----------|------|----------------|\n| Unit Tests | JUnit 5, Jest | 80% |\n| Integration | TestContainers | Key flows |\n| E2E | Playwright | Critical paths |\n| Performance | k6, Gatling | SLAs |\n| Security | OWASP ZAP | All endpoints |\n\n---\n\n## Test Artifacts\n\n| Artifact | Description | Status |\n|----------|-------------|--------|\n| Test Strategy | Overall approach | Pending |\n| Test Plans | Per-module plans | Pending |\n| Test Cases | Detailed scenarios | Pending |\n| Automation | Automated scripts | Pending |\n| Reports | Execution results | Pending |"
+  },
+  {
+    "id": "test-strategy",
+    "title": "Test Strategy",
+    "path": "test/strategy",
+    "content": "## Test Strategy\n\n**Status:** Pending\n\n---\n\n## Testing Approach\n\n| Level | Scope | Responsibility |\n|-------|-------|----------------|\n| Unit | Individual functions | Developers |\n| Integration | Service interactions | Developers |\n| System | End-to-end flows | QA Team |\n| Performance | Load and stress | QA Team |\n| Security | Vulnerability | Security Team |\n| UAT | Business validation | Business Users |\n\nOverall testing approach and methodology will be documented here."
+  },
+  {
+    "id": "test-plans",
+    "title": "Test Plans",
+    "path": "test/plans",
+    "content": "## Test Plans\n\n**Status:** Pending\n\n---\n\n## Module Test Plans\n\n| Module | Test Cases | Priority |\n|--------|------------|----------|\n| Authentication | 25 | Critical |\n| Tenant Management | 30 | Critical |\n| User Management | 35 | High |\n| Workflow | 40 | High |\n| Notification | 20 | Medium |\n| File Management | 15 | Medium |\n\nDetailed test plans per module will be documented here."
+  },
+  {
+    "id": "test-cases",
+    "title": "Test Cases",
+    "path": "test/cases",
+    "content": "## Test Cases\n\n**Status:** Pending\n\n---\n\n## Test Case Categories\n\n| Category | Count | Status |\n|----------|-------|--------|\n| Functional | 150 | Pending |\n| Integration | 50 | Pending |\n| Performance | 25 | Pending |\n| Security | 30 | Pending |\n| Regression | 45 | Pending |\n| **Total** | **300** | Pending |\n\nTest case specifications will be documented here."
+  },
+  {
+    "id": "test-automation",
+    "title": "Test Automation",
+    "path": "test/automation",
+    "content": "## Test Automation\n\n**Status:** Pending\n\n---\n\n## Automation Framework\n\n| Component | Tool | Status |\n|-----------|------|--------|\n| Unit Testing | JUnit 5, Jest | Pending |\n| API Testing | RestAssured | Pending |\n| E2E Testing | Playwright | Pending |\n| Performance | k6 | Pending |\n| Security | OWASP ZAP | Pending |\n\nAutomated testing scripts and frameworks will be documented here."
+  },
+  {
+    "id": "test-reports",
+    "title": "Test Reports",
+    "path": "test/reports",
+    "content": "## Test Reports\n\n**Status:** Pending\n\n---\n\n## Report Templates\n\n| Report | Frequency | Status |\n|--------|-----------|--------|\n| Daily Test Summary | Daily | Pending |\n| Sprint Test Report | Bi-weekly | Pending |\n| Release Test Report | Per Release | Pending |\n| Performance Report | Weekly | Pending |\n| Security Scan Report | Weekly | Pending |\n\nTest execution results will be documented here."
+  },
+  {
+    "id": "ref-decisions",
+    "title": "Architecture Decision Records",
+    "path": "reference/decisions",
+    "content": "## Architecture Decision Records (ADRs)\n\n---\n\n## ADR Index\n\n| ID | Decision | Status | Date |\n|----|----------|--------|------|\n| ADR-001 | Dual Database (PostgreSQL + JanusGraph) | Approved | 2026-02-03 |\n| ADR-002 | Schema-per-Tenant Multi-tenancy | Approved | 2026-02-03 |\n| ADR-003 | 3-Tier DMZ Architecture | Approved | 2026-02-03 |\n| ADR-004 | Apache Pulsar for Events | Approved | 2026-02-03 |\n| ADR-005 | Open Source Only (MIT/Apache/BSD) | Approved | 2026-02-03 |\n| ADR-006 | JanusGraph with Cassandra Backend | Approved | 2026-02-03 |\n| ADR-007 | Custom Authentication Service | Approved | 2026-02-03 |\n\n---\n\n## ADR-001: Dual Database Architecture\n\n| Aspect | Description |\n|--------|-------------|\n| Context | Need both transactional integrity and complex relationship queries |\n| Decision | Use PostgreSQL as source of truth, JanusGraph for graph queries |\n| Rationale | CQRS pattern for optimal read/write performance |\n| Consequences | PostgreSQL provides ACID transactions; JanusGraph excels at relationship traversals; Event-driven sync maintains consistency |\n\n---\n\n## ADR-007: Custom Authentication\n\n| Aspect | Description |\n|--------|-------------|\n| Context | Need complete control over authentication without external dependencies |\n| Decision | Build custom authentication service instead of using Keycloak |\n| Rationale | Full control over security implementation |\n| Consequences | No LGPL license concerns; Tailored to government requirements; Simplified deployment model |"
+  },
+  {
+    "id": "ref-artifacts",
+    "title": "Artifact Registry",
+    "path": "reference/artifacts",
+    "content": "## Project Artifact Registry\n\n---\n\n## Phase 1: Requirements (Complete)\n\n| ID | Artifact | Status |\n|----|----------|--------|\n| BRD-001 | Business Requirements | Complete |\n| FRS-001 | Functional Requirements | Complete |\n| NFR-001 | Security Requirements | Complete |\n| NFR-002 | Performance Requirements | Complete |\n| UC-001 | Use Case Actors & Diagrams | Complete |\n| UC-002 | Use Case Descriptions | Complete |\n| RTM-001 | Traceability Matrix | Complete |\n| GLO-001 | Glossary | Complete |\n\n---\n\n## Phase 2: Design (In Progress)\n\n| ID | Artifact | Status |\n|----|----------|--------|\n| SAD-001 | Solution Architecture | Complete |\n| HLD-001 | High-Level Design | Complete |\n| DB-001 | Database Design | Complete |\n| API-001 | API Specifications | Complete |\n| SEC-001 | Security Architecture | Complete |\n| LLD-AUTH | Auth Service LLD | Pending |\n| LLD-TENANT | Tenant Service LLD | Pending |\n| LLD-GRAPH | Graph Service LLD | Pending |\n| UI-001 | UI/UX Design System | Pending |\n\n---\n\n## Artifact Metrics\n\n| Phase | Total | Complete | Progress |\n|-------|-------|----------|----------|\n| Requirements | 14 | 14 | 100% |\n| Design | 10 | 5 | 50% |\n| Build | 6 | 0 | 0% |\n| Test | 6 | 0 | 0% |"
+  },
+  {
+    "id": "ref-agent",
+    "title": "Claude Agent Manifest",
+    "path": "reference/agent",
+    "content": "## BitX Claude Agent\n\n---\n\n## Agent Configuration\n\n| Property | Value |\n|----------|-------|\n| Name | BitX Product Agent |\n| Version | 1.0.0 |\n| Purpose | SDLC Automation |\n| Phases | Requirements, Design, Build, Test |\n\n---\n\n## Phase Capabilities\n\n### Phase 1: Requirements\n\n| Capability | Description |\n|------------|-------------|\n| Business Analysis | Business requirement analysis |\n| Functional Specs | Functional requirement specification |\n| NFR Definition | Non-functional requirement definition |\n| Use Case Modeling | Use case modeling |\n| Stakeholder Analysis | Stakeholder analysis |\n\n### Phase 2: Design\n\n| Capability | Description |\n|------------|-------------|\n| Solution Architecture | Solution architecture |\n| High-Level Design | High-level design |\n| Low-Level Design | Low-level design |\n| Database Design | Database design |\n| API Specification | API specification |\n| Security Architecture | Security architecture |\n\n### Phase 3: Build\n\n| Capability | Description |\n|------------|-------------|\n| Code Generation | Code generation |\n| Infrastructure | Infrastructure as code |\n| CI/CD | CI/CD pipeline setup |\n| Database | Database migrations |\n\n### Phase 4: Test\n\n| Capability | Description |\n|------------|-------------|\n| Test Strategy | Test strategy |\n| Test Cases | Test case generation |\n| Automation | Automation scripts |\n| Performance | Performance testing |"
+  },
+  {
+    "id": "ref-status",
+    "title": "Project Status",
+    "path": "reference/status",
+    "content": "## Project Status Report\n\n**Last Updated:** 2026-02-03\n\n---\n\n## Overall Progress\n\n| Phase | Status | Progress |\n|-------|--------|----------|\n| Phase 1: Requirements | Complete | 100% |\n| Phase 2: Design | In Progress | 50% |\n| Phase 3: Build | Pending | 0% |\n| Phase 4: Test | Pending | 0% |\n\n**Overall: 38% Complete**\n\n---\n\n## Current Focus\n\n| Item | Description |\n|------|-------------|\n| Priority 1 | Complete remaining Phase 2 artifacts |\n| Priority 2 | Low-Level Design documents |\n| Priority 3 | UI/UX Design System |\n\n---\n\n## Metrics Summary\n\n| Metric | Value |\n|--------|-------|\n| Business Requirements | 50 |\n| Functional Requirements | 127 |\n| Use Cases | 78 |\n| ADRs | 7 |\n| Services | 13 |\n| API Endpoints | 50+ |\n| Test Cases | 0 (Pending) |\n\n---\n\n## Risks & Issues\n\n| Risk | Impact | Mitigation |\n|------|--------|------------|\n| Graph DB complexity | Medium | POC validation |\n| Multi-tenant security | High | Security review |\n| Performance at scale | High | Load testing |"
+  },
+  {
+    "id": "ref-style",
+    "title": "Documentation Style Guide",
+    "path": "reference/style",
+    "content": "## Documentation Style Guide\n\n---\n\n## Document Standards\n\n### Naming Convention\n\n| Type | Pattern | Example |\n|------|---------|----------|\n| Business Req | BRD-XXX | BRD-001 |\n| Functional Req | FRS-XXX | FRS-001 |\n| Non-Functional | NFR-XXX | NFR-001 |\n| Use Case | UC-XXX | UC-001 |\n| Architecture | SAD/HLD/LLD-XXX | HLD-001 |\n| API Spec | API-XXX | API-001 |\n| Security | SEC-XXX | SEC-001 |\n| Database | DB-XXX | DB-001 |\n\n---\n\n## Markdown Guidelines\n\n### Headers\n\n| Level | Usage |\n|-------|-------|\n| H1 (#) | Document title only |\n| H2 (##) | Major sections |\n| H3 (###) | Subsections |\n\n### Data Display\n\n| Element | When to Use |\n|---------|-------------|\n| Tables | All structured data, lists, requirements |\n| Code Blocks | Code snippets, diagrams, schemas |\n| Horizontal Rules | Section separators |"
+  },
+  {
+    "id": "glossary-management",
+    "title": "Glossary Management",
+    "path": "glossary",
+    "icon": "book",
+    "badge": "New",
+    "description": "Manage terms and abbreviations for WCAG-compliant tooltips",
+    "relatedPages": ["ref-style", "ref-artifacts"],
+    "content": ""
+  }
+]

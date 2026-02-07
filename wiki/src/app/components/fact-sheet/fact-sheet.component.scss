@@ -1,0 +1,1090 @@
+// Fact Sheet Component Styles
+$teal-primary: #058192;
+$teal-light: #5ee7f7;
+
+.fact-sheet {
+  background: linear-gradient(135deg, rgba(5, 129, 146, 0.03) 0%, rgba(5, 129, 146, 0.08) 100%);
+  border: 1px solid rgba(5, 129, 146, 0.15);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+// Header
+.fact-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.header-content {
+  flex: 1;
+}
+
+.phase-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $teal-primary;
+  margin-bottom: 0.25rem;
+}
+
+.fact-sheet-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 0.5rem 0;
+}
+
+.fact-sheet-description {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+  line-height: 1.5;
+}
+
+// Progress Section
+.progress-section {
+  margin-bottom: 1.5rem;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.progress-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.progress-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.progress-bar {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+// Metrics Grid
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(5, 129, 146, 0.2);
+    box-shadow: 0 2px 8px rgba(5, 129, 146, 0.08);
+  }
+}
+
+.metric-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.metric-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.metric-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+// Metric color variants
+.metric-teal .metric-value { color: $teal-primary; }
+.metric-blue .metric-value { color: #3b82f6; }
+.metric-green .metric-value { color: #10b981; }
+.metric-orange .metric-value { color: #f59e0b; }
+.metric-purple .metric-value { color: #8b5cf6; }
+
+// Section Title
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 0.75rem 0;
+}
+
+// Timeline Section
+.timeline-section {
+  margin-bottom: 1.5rem;
+}
+
+.timeline-content {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.timeline-label {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.timeline-value {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+// Deliverables Section
+.deliverables-section {
+  margin-bottom: 1.5rem;
+}
+
+.deliverables-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.5rem;
+}
+
+.deliverables-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #1a1a1a;
+  padding: 0.5rem 0.75rem;
+  background: white;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.check-icon {
+  width: 1rem;
+  height: 1rem;
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+// ========================================
+// Requirement Types Section
+// ========================================
+.requirement-types-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.requirement-types-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.requirement-type-card {
+  background: white;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(5, 129, 146, 0.2);
+  }
+
+  &.expanded {
+    border-color: rgba(5, 129, 146, 0.3);
+    box-shadow: 0 4px 12px rgba(5, 129, 146, 0.1);
+  }
+}
+
+.type-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(5, 129, 146, 0.03);
+  }
+}
+
+.type-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.type-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.type-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.type-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.type-count {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.type-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.type-progress-mini {
+  width: 80px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+.type-progress-fill-mini {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.expand-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+
+  &.rotated {
+    transform: rotate(180deg);
+  }
+}
+
+// Type Details (expanded content)
+.type-details {
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.type-description {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 1rem 0;
+  line-height: 1.5;
+}
+
+.type-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.type-metric-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(5, 129, 146, 0.03);
+  border-radius: 0.5rem;
+  border: 1px solid rgba(5, 129, 146, 0.1);
+
+  .metric-icon {
+    font-size: 1.25rem;
+  }
+
+  .metric-value {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .metric-label {
+    font-size: 0.7rem;
+  }
+}
+
+.type-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  margin: 0 0 0.5rem 0;
+}
+
+.type-deliverables {
+  margin-top: 1rem;
+}
+
+.type-deliverables-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8rem;
+    color: #1a1a1a;
+    padding: 0.375rem 0.625rem;
+    background: rgba(16, 185, 129, 0.08);
+    border-radius: 0.375rem;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+
+    .check-icon {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+}
+
+// ========================================
+// Dark theme
+// ========================================
+:host-context(.dark-theme) {
+  .fact-sheet {
+    background: linear-gradient(135deg, rgba(5, 129, 146, 0.05) 0%, rgba(5, 129, 146, 0.12) 100%);
+    border-color: rgba(5, 129, 146, 0.2);
+  }
+
+  .fact-sheet-title {
+    color: #fff;
+  }
+
+  .fact-sheet-description {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .progress-label {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .progress-value {
+    color: #fff;
+  }
+
+  .progress-bar {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .metric-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+
+    &:hover {
+      border-color: rgba(5, 129, 146, 0.3);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .metric-value {
+    color: #fff;
+  }
+
+  .metric-label {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .metric-teal .metric-value { color: $teal-light; }
+  .metric-blue .metric-value { color: #60a5fa; }
+  .metric-green .metric-value { color: #34d399; }
+  .metric-orange .metric-value { color: #fbbf24; }
+  .metric-purple .metric-value { color: #a78bfa; }
+
+  .section-title {
+    color: #fff;
+  }
+
+  .timeline-label {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .timeline-value {
+    color: #fff;
+  }
+
+  .deliverables-list li {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  // Requirement Types Dark Theme
+  .requirement-types-section {
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .requirement-type-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.1);
+
+    &:hover {
+      border-color: rgba(5, 129, 146, 0.3);
+    }
+
+    &.expanded {
+      border-color: rgba(5, 129, 146, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .type-header:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  .type-title {
+    color: #fff;
+  }
+
+  .type-count {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .type-progress-mini {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .expand-icon {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .type-details {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .type-description {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .type-metric-card {
+    background: rgba(5, 129, 146, 0.08);
+    border-color: rgba(5, 129, 146, 0.2);
+
+    .metric-value {
+      color: #fff;
+    }
+
+    .metric-label {
+      color: rgba(255, 255, 255, 0.5);
+    }
+  }
+
+  .type-section-title {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .type-deliverables-list li {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.2);
+    color: #fff;
+  }
+}
+
+// ========================================
+// Responsive
+// ========================================
+@media (max-width: 640px) {
+  .fact-sheet {
+    padding: 1rem;
+  }
+
+  .fact-sheet-header {
+    flex-direction: column;
+  }
+
+  .fact-sheet-title {
+    font-size: 1.25rem;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .timeline-content {
+    gap: 1rem;
+  }
+
+  .deliverables-list {
+    grid-template-columns: 1fr;
+  }
+
+  .type-header {
+    padding: 0.875rem 1rem;
+  }
+
+  .type-header-right {
+    gap: 0.5rem;
+  }
+
+  .type-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// ========================================
+// Large Display / 4K Responsive Breakpoints
+// ========================================
+
+// 2K displays (2560px)
+@media screen and (min-width: 2560px) {
+  .fact-sheet {
+    border-radius: 1.25rem;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .fact-sheet-header {
+    margin-bottom: 2rem;
+    gap: 1.25rem;
+  }
+
+  .phase-label {
+    font-size: 0.875rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .fact-sheet-title {
+    font-size: 1.75rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .fact-sheet-description {
+    font-size: 1rem;
+  }
+
+  .progress-section {
+    margin-bottom: 2rem;
+  }
+
+  .progress-header {
+    margin-bottom: 0.625rem;
+  }
+
+  .progress-label {
+    font-size: 0.875rem;
+  }
+
+  .progress-value {
+    font-size: 1rem;
+  }
+
+  .progress-bar {
+    height: 10px;
+    border-radius: 5px;
+  }
+
+  .progress-fill {
+    border-radius: 5px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .metric-card {
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 1rem;
+  }
+
+  .metric-icon {
+    font-size: 1.75rem;
+  }
+
+  .metric-content {
+    gap: 0.25rem;
+  }
+
+  .metric-value {
+    font-size: 1.5rem;
+  }
+
+  .metric-label {
+    font-size: 0.875rem;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-section {
+    margin-bottom: 2rem;
+  }
+
+  .timeline-content {
+    gap: 2.5rem;
+  }
+
+  .timeline-item {
+    gap: 0.375rem;
+  }
+
+  .timeline-label {
+    font-size: 0.875rem;
+  }
+
+  .timeline-value {
+    font-size: 1rem;
+  }
+
+  .deliverables-section {
+    margin-bottom: 2rem;
+  }
+
+  .deliverables-list {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.625rem;
+  }
+
+  .deliverables-list li {
+    gap: 0.625rem;
+    font-size: 1rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.625rem;
+  }
+
+  .check-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  // Requirement Types 2K
+  .requirement-types-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+
+  .requirement-types-list {
+    gap: 1rem;
+  }
+
+  .requirement-type-card {
+    border-radius: 1rem;
+  }
+
+  .type-header {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .type-header-left {
+    gap: 1rem;
+  }
+
+  .type-icon {
+    font-size: 1.75rem;
+  }
+
+  .type-info {
+    gap: 0.25rem;
+  }
+
+  .type-title {
+    font-size: 1.125rem;
+  }
+
+  .type-count {
+    font-size: 0.875rem;
+  }
+
+  .type-header-right {
+    gap: 1.25rem;
+  }
+
+  .type-progress-mini {
+    width: 100px;
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  .type-progress-fill-mini {
+    border-radius: 4px;
+  }
+
+  .expand-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .type-details {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .type-description {
+    font-size: 1rem;
+    margin: 1.25rem 0;
+  }
+
+  .type-metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .type-metric-card {
+    gap: 0.625rem;
+    padding: 1rem;
+    border-radius: 0.625rem;
+
+    .metric-icon {
+      font-size: 1.5rem;
+    }
+
+    .metric-value {
+      font-size: 1.125rem;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+    }
+  }
+
+  .type-section-title {
+    font-size: 0.875rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .type-deliverables {
+    margin-top: 1.25rem;
+  }
+
+  .type-deliverables-list {
+    gap: 0.625rem;
+
+    li {
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+
+      .check-icon {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+  }
+}
+
+// 4K displays (3840px)
+@media screen and (min-width: 3840px) {
+  .fact-sheet {
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .fact-sheet-header {
+    margin-bottom: 2.5rem;
+    gap: 1.5rem;
+  }
+
+  .phase-label {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.075em;
+  }
+
+  .fact-sheet-title {
+    font-size: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .fact-sheet-description {
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .progress-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .progress-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .progress-label {
+    font-size: 1rem;
+  }
+
+  .progress-value {
+    font-size: 1.125rem;
+  }
+
+  .progress-bar {
+    height: 12px;
+    border-radius: 6px;
+  }
+
+  .progress-fill {
+    border-radius: 6px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .metric-card {
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .metric-icon {
+    font-size: 2rem;
+  }
+
+  .metric-content {
+    gap: 0.375rem;
+  }
+
+  .metric-value {
+    font-size: 1.75rem;
+  }
+
+  .metric-label {
+    font-size: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.125rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .timeline-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-content {
+    gap: 3rem;
+  }
+
+  .timeline-item {
+    gap: 0.5rem;
+  }
+
+  .timeline-label {
+    font-size: 1rem;
+  }
+
+  .timeline-value {
+    font-size: 1.125rem;
+  }
+
+  .deliverables-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .deliverables-list {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .deliverables-list li {
+    gap: 0.75rem;
+    font-size: 1.125rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+  }
+
+  .check-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  // Requirement Types 4K
+  .requirement-types-section {
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+  }
+
+  .requirement-types-list {
+    gap: 1.25rem;
+  }
+
+  .requirement-type-card {
+    border-radius: 1.25rem;
+  }
+
+  .type-header {
+    padding: 1.5rem 2rem;
+  }
+
+  .type-header-left {
+    gap: 1.25rem;
+  }
+
+  .type-icon {
+    font-size: 2rem;
+  }
+
+  .type-info {
+    gap: 0.375rem;
+  }
+
+  .type-title {
+    font-size: 1.25rem;
+  }
+
+  .type-count {
+    font-size: 1rem;
+  }
+
+  .type-header-right {
+    gap: 1.5rem;
+  }
+
+  .type-progress-mini {
+    width: 120px;
+    height: 10px;
+    border-radius: 5px;
+  }
+
+  .type-progress-fill-mini {
+    border-radius: 5px;
+  }
+
+  .expand-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .type-details {
+    padding: 0 2rem 2rem;
+  }
+
+  .type-description {
+    font-size: 1.125rem;
+    margin: 1.5rem 0;
+    line-height: 1.6;
+  }
+
+  .type-metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .type-metric-card {
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+
+    .metric-icon {
+      font-size: 1.75rem;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+    }
+
+    .metric-label {
+      font-size: 0.9rem;
+    }
+  }
+
+  .type-section-title {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .type-deliverables {
+    margin-top: 1.5rem;
+  }
+
+  .type-deliverables-list {
+    gap: 0.75rem;
+
+    li {
+      gap: 0.625rem;
+      font-size: 1rem;
+      padding: 0.625rem 1rem;
+      border-radius: 0.625rem;
+
+      .check-icon {
+        width: 1.125rem;
+        height: 1.125rem;
+      }
+    }
+  }
+}

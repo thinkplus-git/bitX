@@ -1,0 +1,62 @@
+<div class="workspace-selector" (clickOutside)="closeDropdown()">
+  <button
+    class="selector-trigger"
+    [class.open]="isDropdownOpen"
+    [class.loading]="isLoading"
+    (click)="toggleDropdown()"
+    (keydown)="onKeydown($event)"
+    [attr.aria-expanded]="isDropdownOpen"
+    aria-haspopup="listbox"
+    aria-label="Select workspace"
+  >
+    <div class="selector-content">
+      <svg class="workspace-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
+      </svg>
+      <span class="selector-label">
+        <ng-container *ngIf="isLoading">Loading...</ng-container>
+        <ng-container *ngIf="!isLoading && currentWorkspace">{{ currentWorkspace.name }}</ng-container>
+        <ng-container *ngIf="!isLoading && !currentWorkspace && !error">Select Workspace</ng-container>
+        <ng-container *ngIf="!isLoading && error">Error loading workspaces</ng-container>
+      </span>
+    </div>
+    <svg class="chevron-icon" [class.rotated]="isDropdownOpen" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M7 10l5 5 5-5z"/>
+    </svg>
+  </button>
+
+  <div class="dropdown-menu" *ngIf="isDropdownOpen" role="listbox" aria-label="Workspaces">
+    <div class="dropdown-content">
+      <ng-container *ngIf="workspaces.length > 0">
+        <button
+          *ngFor="let workspace of workspaces"
+          class="dropdown-item"
+          [class.selected]="workspace.id === currentWorkspace?.id"
+          (click)="selectWorkspace(workspace)"
+          (keydown)="onItemKeydown($event, workspace)"
+          role="option"
+          [attr.aria-selected]="workspace.id === currentWorkspace?.id"
+        >
+          <div class="item-content">
+            <span class="item-name">{{ workspace.name }}</span>
+            <span class="item-description" *ngIf="workspace.description">{{ workspace.description }}</span>
+          </div>
+          <svg
+            *ngIf="workspace.id === currentWorkspace?.id"
+            class="check-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+        </button>
+      </ng-container>
+
+      <div class="empty-state" *ngIf="workspaces.length === 0 && !isLoading">
+        <p>No workspaces available</p>
+      </div>
+    </div>
+  </div>
+</div>

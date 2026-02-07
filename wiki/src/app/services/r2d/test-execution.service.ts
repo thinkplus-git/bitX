@@ -1,0 +1,63 @@
+import { Injectable, inject } from '@angular/core';
+import { Observable, tap, catchError, of, map } from 'rxjs';
+import { TestExecutionApiService } from './test-execution-api.service';
+import { TestExecutionState } from '../../state/r2d/test-execution.state';
+import { TestExecution, TestExecutionStatus, TestExecutionStats, CreateTestExecutionRequest, UpdateTestExecutionRequest } from '../../models/r2d/test-execution.model';
+
+@Injectable({ providedIn: 'root' })
+export class TestExecutionService {
+  private readonly api = inject(TestExecutionApiService);
+  private readonly state = inject(TestExecutionState);
+
+  readonly items = this.state.items;
+  readonly selectedItem = this.state.selectedItem;
+  readonly stats = this.state.stats;
+  readonly isLoading = this.state.isLoading;
+  readonly error = this.state.error;
+
+  loadItems(filters?: { status?: TestExecutionStatus; testCaseId?: string; buildId?: string; q?: string }): Observable<TestExecution[]> {
+    this.state.setLoading(true);
+    this.state.clearError();
+    if (filters) this.state.setFilters(filters);
+    return this.api.getAll(filters).pipe(
+      tap(items => { this.state.setItems(items); this.state.setLoading(false); }),
+      catchError(error => { this.state.setError(error.message); this.state.setLoading(false); return of([]); })
+    );
+  }
+
+  getById(id: string): Observable<TestExecution | null> {
+    return this.api.getById(id).pipe(tap(item => { if (item) this.state.setSelectedId(item.id); }), catchError(() => of(null)));
+  }
+
+  loadStatistics(): Observable<TestExecutionStats | null> {
+    return this.api.getStatistics().pipe(tap(stats => { if (stats) this.state.setStats(stats); }), catchError(() => of(null)));
+  }
+
+  create(request: CreateTestExecutionRequest): Observable<TestExecution | null> {
+    this.state.setLoading(true);
+    return this.api.create(request).pipe(
+      tap(item => { this.state.addItem(item); this.state.setSelectedId(item.id); this.state.setLoading(false); }),
+      catchError(error => { this.state.setError(error.message); this.state.setLoading(false); return of(null); })
+    );
+  }
+
+  update(id: string, request: UpdateTestExecutionRequest): Observable<TestExecution | null> {
+    this.state.setLoading(true);
+    return this.api.update(id, request).pipe(
+      tap(item => { this.state.updateItem(id, item); this.state.setLoading(false); }),
+      catchError(error => { this.state.setError(error.message); this.state.setLoading(false); return of(null); })
+    );
+  }
+
+  delete(id: string): Observable<boolean> {
+    this.state.setLoading(true);
+    return this.api.delete(id).pipe(
+      tap(() => { this.state.removeItem(id); this.state.setLoading(false); }),
+      catchError(error => { this.state.setError(error.message); this.state.setLoading(false); return of(undefined); }),
+      map(() => true)
+    );
+  }
+
+  selectItem(id: string | null): void { this.state.setSelectedId(id); }
+  reset(): void { this.state.reset(); }
+}

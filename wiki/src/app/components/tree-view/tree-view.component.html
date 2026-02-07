@@ -1,0 +1,74 @@
+<ul class="tree-view" [class.root]="level === 0">
+  @for (item of items; track item.id) {
+    <!-- Section Header -->
+    @if (isSectionHeader(item)) {
+      <li class="section-header">
+        <span class="section-title">{{ item.section }}</span>
+      </li>
+    }
+
+    <li class="tree-item" [class.expanded]="item.expanded" [class.has-children]="hasChildren(item)">
+      <div
+        class="tree-item-content"
+        [class.selected]="item.selected"
+        [class.parent-item]="hasChildren(item)"
+        [style.padding-left.px]="getIndentPadding()"
+        (click)="selectItem(item)"
+      >
+        <!-- Expand/Collapse Chevron -->
+        @if (hasChildren(item)) {
+          <span class="chevron" (click)="toggleExpand(item, $event)">
+            <svg
+              [class.rotated]="item.expanded"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
+              <path d="M6 4l4 4-4 4V4z" />
+            </svg>
+          </span>
+        } @else {
+          <span class="chevron-placeholder"></span>
+        }
+
+        <!-- Item Icon -->
+        @if (item.icon) {
+          <span class="item-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="getIconPath(item.icon)" />
+            </svg>
+          </span>
+        }
+
+        <!-- Item Text -->
+        <span class="item-text">{{ item.text }}</span>
+
+        <!-- Badge -->
+        @if (item.badge) {
+          <app-badge
+            [text]="item.badge"
+            [color]="item.badgeColor || 'gray'"
+            size="sm"
+          ></app-badge>
+        }
+      </div>
+
+      <!-- Children (Recursive) -->
+      @if (hasChildren(item) && item.expanded) {
+        <app-tree-view
+          [items]="item.children!"
+          [level]="level + 1"
+          [showSectionHeaders]="false"
+          (itemClick)="onChildItemClick($event)"
+        ></app-tree-view>
+      }
+    </li>
+  }
+</ul>

@@ -1,0 +1,143 @@
+// BitX Wiki Table of Contents Styles
+// Light theme default, dark theme via .dark-theme class
+
+$teal-primary: #058192;
+$teal-light: #5ee7f7;
+$teal-dark: #047481;
+
+// Light theme default
+.table-of-contents {
+  position: fixed;
+  top: 5rem;
+  width: 200px;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding: 1rem 0;
+
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+  }
+}
+
+.toc-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(0, 0, 0, 0.5);
+  margin: 0 0 0.75rem 0;
+  padding-left: 0.75rem;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.toc-item {
+  position: relative;
+
+  &.toc-item-nested {
+    .toc-link {
+      padding-left: 1.5rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  &.toc-item-active {
+    &::before {
+      content: '';
+      position: absolute;
+      left: -1px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: $teal-primary;
+    }
+
+    .toc-link {
+      color: $teal-dark;
+      background: rgba(5, 129, 146, 0.08);
+    }
+  }
+}
+
+.toc-link {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.6);
+  text-decoration: none;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    color: rgba(0, 0, 0, 0.9);
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  &.active {
+    color: $teal-dark;
+  }
+}
+
+// Dark theme
+:host-context(.dark-theme) {
+  .table-of-contents {
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .toc-title {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .toc-list {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .toc-item {
+    &.toc-item-active {
+      &::before {
+        background: $teal-primary;
+      }
+
+      .toc-link {
+        color: $teal-light;
+        background: rgba(5, 129, 146, 0.1);
+      }
+    }
+  }
+
+  .toc-link {
+    color: rgba(255, 255, 255, 0.6);
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    &.active {
+      color: $teal-light;
+    }
+  }
+}

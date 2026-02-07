@@ -1,0 +1,403 @@
+// Shared styles for IT4IT entity components
+
+.entity-container {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.entity-header {
+  margin-bottom: 1.5rem;
+
+  h2 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-primary, #1a1a2e);
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--text-secondary, #6b7280);
+    font-size: 0.95rem;
+  }
+}
+
+.no-workspace {
+  background: var(--bg-warning, #fef3c7);
+  border: 1px solid var(--border-warning, #f59e0b);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--text-warning, #92400e);
+}
+
+.stats-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+
+  .stat-item {
+    background: var(--bg-secondary, #f8fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    min-width: 100px;
+
+    &.critical {
+      background: var(--bg-error, #fee2e2);
+      border-color: var(--border-error, #ef4444);
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary, #1a1a2e);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-secondary, #6b7280);
+      margin-top: 0.25rem;
+    }
+  }
+}
+
+.actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  .filter-group {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+
+    select, input {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-color, #e2e8f0);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: var(--bg-primary, #ffffff);
+      color: var(--text-primary, #1a1a2e);
+
+      &:focus {
+        outline: none;
+        border-color: var(--primary-color, #3b82f6);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+      }
+    }
+
+    input {
+      min-width: 200px;
+    }
+  }
+}
+
+.btn {
+  padding: 0.6rem 1.25rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.btn-primary {
+    background: var(--primary-color, #3b82f6);
+    color: white;
+
+    &:hover:not(:disabled) {
+      background: var(--primary-hover, #2563eb);
+    }
+  }
+
+  &.btn-secondary {
+    background: var(--bg-secondary, #f1f5f9);
+    color: var(--text-primary, #1a1a2e);
+    border: 1px solid var(--border-color, #e2e8f0);
+
+    &:hover:not(:disabled) {
+      background: var(--bg-tertiary, #e2e8f0);
+    }
+  }
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.create-form {
+  background: var(--bg-secondary, #f8fafc);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  h3 {
+    margin: 0 0 1.25rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary, #1a1a2e);
+  }
+
+  .form-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary, #6b7280);
+      margin-bottom: 0.35rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border-color, #e2e8f0);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: var(--bg-primary, #ffffff);
+      color: var(--text-primary, #1a1a2e);
+
+      &:focus {
+        outline: none;
+        border-color: var(--primary-color, #3b82f6);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+      }
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+}
+
+.loading, .error, .empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary, #6b7280);
+
+  &.error {
+    color: var(--text-error, #dc2626);
+    background: var(--bg-error, #fee2e2);
+    border-radius: 8px;
+  }
+}
+
+.entity-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.entity-card {
+  background: var(--bg-primary, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: var(--primary-color, #3b82f6);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  &.selected {
+    border-color: var(--primary-color, #3b82f6);
+    background: var(--bg-selected, #eff6ff);
+  }
+
+  &.critical {
+    border-left: 4px solid var(--error-color, #ef4444);
+  }
+
+  &.emergency {
+    border-left: 4px solid var(--error-color, #ef4444);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+
+    .entity-id {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-secondary, #6b7280);
+      font-family: monospace;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+  }
+
+  .card-body {
+    h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary, #1a1a2e);
+      line-height: 1.4;
+    }
+
+    .description {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary, #6b7280);
+      line-height: 1.5;
+    }
+
+    .version, .service-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--text-muted, #9ca3af);
+      background: var(--bg-tertiary, #f1f5f9);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .root-cause {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary, #6b7280);
+      background: var(--bg-info, #e0f2fe);
+      padding: 0.5rem;
+      border-radius: 4px;
+    }
+
+    .related-incidents {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+
+      .label {
+        color: var(--text-secondary, #6b7280);
+        margin-right: 0.5rem;
+      }
+
+      .incident-link {
+        display: inline-block;
+        background: var(--bg-tertiary, #f1f5f9);
+        padding: 0.15rem 0.4rem;
+        border-radius: 3px;
+        font-family: monospace;
+        font-size: 0.8rem;
+        margin-right: 0.35rem;
+      }
+    }
+
+    .scheduled {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary, #6b7280);
+
+      .label {
+        font-weight: 500;
+      }
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-light, #f1f5f9);
+
+    .created {
+      font-size: 0.8rem;
+      color: var(--text-muted, #9ca3af);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.25rem;
+    }
+  }
+}
+
+// Dark mode support
+:host-context(.dark-mode) {
+  .entity-header h2 {
+    color: var(--text-primary-dark, #f8fafc);
+  }
+
+  .stat-item {
+    background: var(--bg-secondary-dark, #1e293b);
+    border-color: var(--border-dark, #334155);
+
+    .stat-value {
+      color: var(--text-primary-dark, #f8fafc);
+    }
+  }
+
+  .entity-card {
+    background: var(--bg-primary-dark, #0f172a);
+    border-color: var(--border-dark, #334155);
+
+    &.selected {
+      background: var(--bg-selected-dark, #1e3a5f);
+    }
+
+    .card-body h4 {
+      color: var(--text-primary-dark, #f8fafc);
+    }
+  }
+
+  .create-form {
+    background: var(--bg-secondary-dark, #1e293b);
+    border-color: var(--border-dark, #334155);
+
+    input, select, textarea {
+      background: var(--bg-primary-dark, #0f172a);
+      border-color: var(--border-dark, #334155);
+      color: var(--text-primary-dark, #f8fafc);
+    }
+  }
+}

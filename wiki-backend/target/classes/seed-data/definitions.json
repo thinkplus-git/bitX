@@ -1,0 +1,362 @@
+[
+  {
+    "id": "def-api",
+    "term": "API",
+    "fullForm": "Application Programming Interface",
+    "description": "A set of protocols, routines, and tools for building software applications that specifies how software components should interact.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-rest",
+    "term": "REST",
+    "fullForm": "Representational State Transfer",
+    "description": "An architectural style for designing networked applications that relies on stateless, client-server communication using HTTP methods.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-crud",
+    "term": "CRUD",
+    "fullForm": "Create, Read, Update, Delete",
+    "description": "The four basic operations of persistent storage used in database systems and REST APIs.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-wcag",
+    "term": "WCAG",
+    "fullForm": "Web Content Accessibility Guidelines",
+    "description": "A set of guidelines developed by W3C to make web content more accessible to people with disabilities.",
+    "category": "Accessibility",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-brd",
+    "term": "BRD",
+    "fullForm": "Business Requirements Document",
+    "description": "A formal document that describes the business solution for a project including objectives, features, and stakeholder requirements.",
+    "category": "Documentation",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-frs",
+    "term": "FRS",
+    "fullForm": "Functional Requirements Specification",
+    "description": "A document that describes the functionality that the software system must provide to meet business requirements.",
+    "category": "Documentation",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-nfr",
+    "term": "NFR",
+    "fullForm": "Non-Functional Requirement",
+    "description": "Requirements that specify criteria for how a system should behave, including performance, security, and usability constraints.",
+    "category": "Documentation",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-hld",
+    "term": "HLD",
+    "fullForm": "High-Level Design",
+    "description": "An architectural document that provides a general system design including major components and their interactions.",
+    "category": "Documentation",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-lld",
+    "term": "LLD",
+    "fullForm": "Low-Level Design",
+    "description": "A detailed design document that describes the internal logic and implementation details of system components.",
+    "category": "Documentation",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-uml",
+    "term": "UML",
+    "fullForm": "Unified Modeling Language",
+    "description": "A standardized visual modeling language used to specify, visualize, construct, and document software system artifacts.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-ci-cd",
+    "term": "CI/CD",
+    "fullForm": "Continuous Integration / Continuous Deployment",
+    "description": "A method of software development where code changes are automatically built, tested, and deployed to production.",
+    "category": "DevOps",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-mvp",
+    "term": "MVP",
+    "fullForm": "Minimum Viable Product",
+    "description": "A version of a product with just enough features to satisfy early customers and provide feedback for future development.",
+    "category": "Business",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-poc",
+    "term": "POC",
+    "fullForm": "Proof of Concept",
+    "description": "A demonstration to verify that certain concepts or theories have practical potential.",
+    "category": "Business",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-sla",
+    "term": "SLA",
+    "fullForm": "Service Level Agreement",
+    "description": "A contract between a service provider and customer defining the level of service expected during the agreement term.",
+    "category": "Business",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-kpi",
+    "term": "KPI",
+    "fullForm": "Key Performance Indicator",
+    "description": "A measurable value that demonstrates how effectively an organization is achieving key business objectives.",
+    "category": "Business",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-sdk",
+    "term": "SDK",
+    "fullForm": "Software Development Kit",
+    "description": "A collection of software development tools that allows developers to create applications for specific platforms.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-json",
+    "term": "JSON",
+    "fullForm": "JavaScript Object Notation",
+    "description": "A lightweight data interchange format that is easy for humans to read and write and for machines to parse and generate.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-xml",
+    "term": "XML",
+    "fullForm": "Extensible Markup Language",
+    "description": "A markup language that defines a set of rules for encoding documents in a format that is both human-readable and machine-readable.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-sql",
+    "term": "SQL",
+    "fullForm": "Structured Query Language",
+    "description": "A domain-specific language used for managing and manipulating relational databases.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-nosql",
+    "term": "NoSQL",
+    "fullForm": "Not Only SQL",
+    "description": "A class of database management systems that do not follow traditional relational database principles.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": false
+  },
+  {
+    "id": "def-orm",
+    "term": "ORM",
+    "fullForm": "Object-Relational Mapping",
+    "description": "A programming technique for converting data between incompatible type systems in object-oriented programming languages.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-dto",
+    "term": "DTO",
+    "fullForm": "Data Transfer Object",
+    "description": "An object used to encapsulate data and send it from one subsystem to another.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-dao",
+    "term": "DAO",
+    "fullForm": "Data Access Object",
+    "description": "A design pattern that provides an abstract interface to a database or other persistence mechanism.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-jwt",
+    "term": "JWT",
+    "fullForm": "JSON Web Token",
+    "description": "A compact, URL-safe means of representing claims to be transferred between two parties for authentication.",
+    "category": "Security",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-oauth",
+    "term": "OAuth",
+    "fullForm": "Open Authorization",
+    "description": "An open standard for access delegation commonly used for token-based authentication and authorization.",
+    "category": "Security",
+    "isAbbreviation": true,
+    "caseSensitive": false
+  },
+  {
+    "id": "def-rbac",
+    "term": "RBAC",
+    "fullForm": "Role-Based Access Control",
+    "description": "A method of regulating access to resources based on the roles of individual users within an organization.",
+    "category": "Security",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-ssl-tls",
+    "term": "SSL/TLS",
+    "fullForm": "Secure Sockets Layer / Transport Layer Security",
+    "description": "Cryptographic protocols designed to provide communications security over a computer network.",
+    "category": "Security",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-https",
+    "term": "HTTPS",
+    "fullForm": "Hypertext Transfer Protocol Secure",
+    "description": "An extension of HTTP that uses encryption for secure communication over a computer network.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-spa",
+    "term": "SPA",
+    "fullForm": "Single Page Application",
+    "description": "A web application that interacts with the user by dynamically rewriting the current page rather than loading entire new pages.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-ssr",
+    "term": "SSR",
+    "fullForm": "Server-Side Rendering",
+    "description": "The process of rendering web pages on the server and sending the fully rendered HTML to the client.",
+    "category": "Technical",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-seo",
+    "term": "SEO",
+    "fullForm": "Search Engine Optimization",
+    "description": "The practice of increasing the quantity and quality of traffic to a website through organic search engine results.",
+    "category": "Business",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-bitx",
+    "term": "BITX",
+    "fullForm": "Business Intelligence Technology Exchange",
+    "description": "An internal platform for sharing documentation, requirements, and technical specifications across teams.",
+    "category": "Business",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-uat",
+    "term": "UAT",
+    "fullForm": "User Acceptance Testing",
+    "description": "The final phase of software testing where end users test the software to ensure it meets business requirements.",
+    "category": "Testing",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-qa",
+    "term": "QA",
+    "fullForm": "Quality Assurance",
+    "description": "A way of preventing mistakes and defects in manufactured products and avoiding problems when delivering products or services.",
+    "category": "Testing",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-tdd",
+    "term": "TDD",
+    "fullForm": "Test-Driven Development",
+    "description": "A software development process where tests are written before the code that needs to pass those tests.",
+    "category": "Development",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-bdd",
+    "term": "BDD",
+    "fullForm": "Behavior-Driven Development",
+    "description": "A software development approach that extends TDD by writing test cases in natural language.",
+    "category": "Development",
+    "isAbbreviation": true,
+    "caseSensitive": true
+  },
+  {
+    "id": "def-agile",
+    "term": "Agile",
+    "fullForm": null,
+    "description": "A set of principles for software development where requirements and solutions evolve through collaborative effort.",
+    "category": "Methodology",
+    "isAbbreviation": false,
+    "caseSensitive": false
+  },
+  {
+    "id": "def-scrum",
+    "term": "Scrum",
+    "fullForm": null,
+    "description": "An agile framework for developing, delivering, and sustaining complex products through iterative sprints.",
+    "category": "Methodology",
+    "isAbbreviation": false,
+    "caseSensitive": false
+  },
+  {
+    "id": "def-kanban",
+    "term": "Kanban",
+    "fullForm": null,
+    "description": "A lean method to manage and improve work across human systems by visualizing work and limiting work in progress.",
+    "category": "Methodology",
+    "isAbbreviation": false,
+    "caseSensitive": false
+  },
+  {
+    "id": "def-devops",
+    "term": "DevOps",
+    "fullForm": "Development and Operations",
+    "description": "A set of practices that combines software development and IT operations to shorten the development lifecycle.",
+    "category": "DevOps",
+    "isAbbreviation": true,
+    "caseSensitive": false
+  }
+]

@@ -1,0 +1,310 @@
+{
+  "phases": [
+    {
+      "id": "dashboard",
+      "text": "Dashboard",
+      "icon": "home",
+      "path": "dashboard",
+      "sortOrder": 0,
+      "expanded": false,
+      "section": "Getting Started"
+    },
+    {
+      "id": "s2p",
+      "text": "Strategy to Portfolio",
+      "icon": "strategy",
+      "sortOrder": 1,
+      "expanded": true,
+      "badge": "S2P",
+      "badgeColor": "green",
+      "section": "IT4IT Value Streams",
+      "categories": [
+        {
+          "id": "s2p-strategy",
+          "text": "Strategic Planning",
+          "icon": "flag",
+          "sortOrder": 1,
+          "expanded": false,
+          "pages": ["brd-001"]
+        },
+        {
+          "id": "s2p-portfolio",
+          "text": "Portfolio Management",
+          "icon": "briefcase",
+          "sortOrder": 2,
+          "expanded": false,
+          "pages": ["stakeholders", "traceability"]
+        }
+      ]
+    },
+    {
+      "id": "r2d",
+      "text": "Requirement to Deploy",
+      "icon": "build",
+      "sortOrder": 2,
+      "expanded": true,
+      "badge": "R2D",
+      "badgeColor": "blue",
+      "section": "IT4IT Value Streams",
+      "categories": [
+        {
+          "id": "r2d-conceptualize",
+          "text": "Conceptualize",
+          "icon": "lightbulb",
+          "sortOrder": 1,
+          "expanded": true,
+          "children": [
+            {
+              "id": "r2d-requirements",
+              "text": "Requirements",
+              "icon": "clipboard",
+              "sortOrder": 1,
+              "expanded": false,
+              "pages": ["requirements-overview", "frs-001", "frs-002"]
+            },
+            {
+              "id": "r2d-nfr",
+              "text": "Non-Functional Requirements",
+              "icon": "shield",
+              "sortOrder": 2,
+              "expanded": false,
+              "pages": ["nfr-001", "nfr-002"]
+            },
+            {
+              "id": "r2d-usecases",
+              "text": "Use Cases",
+              "icon": "users",
+              "sortOrder": 3,
+              "expanded": false,
+              "pages": ["uc-001", "uc-002"]
+            }
+          ]
+        },
+        {
+          "id": "r2d-design",
+          "text": "Design",
+          "icon": "puzzle",
+          "sortOrder": 2,
+          "expanded": false,
+          "children": [
+            {
+              "id": "r2d-architecture",
+              "text": "Architecture",
+              "icon": "layers",
+              "sortOrder": 1,
+              "expanded": false,
+              "pages": ["design-overview", "design-architecture"]
+            },
+            {
+              "id": "r2d-hld",
+              "text": "High-Level Design",
+              "icon": "chart",
+              "sortOrder": 2,
+              "expanded": false,
+              "pages": ["hld-001"]
+            },
+            {
+              "id": "r2d-database",
+              "text": "Database Design",
+              "icon": "database",
+              "sortOrder": 3,
+              "expanded": false,
+              "pages": ["db-001"]
+            },
+            {
+              "id": "r2d-api",
+              "text": "API Specifications",
+              "icon": "server",
+              "sortOrder": 4,
+              "expanded": false,
+              "pages": ["api-001"]
+            },
+            {
+              "id": "r2d-security",
+              "text": "Security Architecture",
+              "icon": "lock",
+              "sortOrder": 5,
+              "expanded": false,
+              "pages": ["sec-001"]
+            },
+            {
+              "id": "r2d-lld",
+              "text": "Low-Level Design",
+              "icon": "code",
+              "sortOrder": 6,
+              "expanded": false,
+              "pages": ["lld-overview"]
+            },
+            {
+              "id": "r2d-uiux",
+              "text": "UI/UX Design",
+              "icon": "palette",
+              "sortOrder": 7,
+              "expanded": false,
+              "pages": ["uiux-design"]
+            }
+          ]
+        },
+        {
+          "id": "r2d-build",
+          "text": "Build",
+          "icon": "cog",
+          "sortOrder": 3,
+          "expanded": false,
+          "pages": ["build-overview", "build-infra", "build-backend", "build-frontend", "build-database", "build-pipelines"]
+        },
+        {
+          "id": "r2d-test",
+          "text": "Test",
+          "icon": "beaker",
+          "sortOrder": 4,
+          "expanded": false,
+          "pages": ["test-overview", "test-strategy", "test-plans", "test-cases", "test-automation", "test-reports"]
+        },
+        {
+          "id": "r2d-deploy",
+          "text": "Deploy",
+          "icon": "rocket",
+          "sortOrder": 5,
+          "expanded": false
+        },
+        {
+          "id": "r2d-products",
+          "text": "Digital Products",
+          "icon": "box",
+          "sortOrder": 6,
+          "expanded": false,
+          "path": "r2d/digital-products"
+        }
+      ]
+    },
+    {
+      "id": "r2f",
+      "text": "Request to Fulfill",
+      "icon": "shopping_cart",
+      "sortOrder": 3,
+      "expanded": false,
+      "badge": "R2F",
+      "badgeColor": "orange",
+      "section": "IT4IT Value Streams",
+      "categories": [
+        {
+          "id": "r2f-catalog",
+          "text": "Service Catalog",
+          "icon": "list",
+          "sortOrder": 1,
+          "expanded": false,
+          "path": "r2f/service-catalog"
+        },
+        {
+          "id": "r2f-subscriptions",
+          "text": "Subscriptions",
+          "icon": "repeat",
+          "sortOrder": 2,
+          "expanded": false,
+          "path": "r2f/subscriptions"
+        },
+        {
+          "id": "r2f-orders",
+          "text": "Orders",
+          "icon": "cart",
+          "sortOrder": 3,
+          "expanded": false,
+          "path": "r2f/orders"
+        }
+      ]
+    },
+    {
+      "id": "d2c",
+      "text": "Detect to Correct",
+      "icon": "build_circle",
+      "sortOrder": 4,
+      "expanded": false,
+      "badge": "D2C",
+      "badgeColor": "red",
+      "section": "IT4IT Value Streams",
+      "categories": [
+        {
+          "id": "d2c-events",
+          "text": "Event Management",
+          "icon": "bell",
+          "sortOrder": 1,
+          "expanded": false,
+          "path": "d2c/events"
+        },
+        {
+          "id": "d2c-incidents",
+          "text": "Incident Management",
+          "icon": "alert",
+          "sortOrder": 2,
+          "expanded": false,
+          "path": "d2c/incidents"
+        },
+        {
+          "id": "d2c-problems",
+          "text": "Problem Management",
+          "icon": "search",
+          "sortOrder": 3,
+          "expanded": false,
+          "path": "d2c/problems"
+        },
+        {
+          "id": "d2c-changes",
+          "text": "Change Management",
+          "icon": "refresh",
+          "sortOrder": 4,
+          "expanded": false,
+          "path": "d2c/changes"
+        }
+      ]
+    },
+    {
+      "id": "it4it-reference",
+      "text": "IT4IT Reference",
+      "icon": "book-open",
+      "sortOrder": 5,
+      "expanded": false,
+      "badge": "v3.0",
+      "badgeColor": "purple",
+      "section": "Reference",
+      "standalonePages": ["glossary"],
+      "categories": [
+        {
+          "id": "it4it-valuestreams",
+          "text": "Value Streams",
+          "icon": "flow",
+          "sortOrder": 1,
+          "expanded": false,
+          "path": "it4it/value-streams"
+        },
+        {
+          "id": "it4it-capabilities",
+          "text": "Capabilities",
+          "icon": "grid",
+          "sortOrder": 2,
+          "expanded": false,
+          "path": "it4it/capabilities"
+        },
+        {
+          "id": "it4it-dataobjects",
+          "text": "Data Objects",
+          "icon": "database",
+          "sortOrder": 3,
+          "expanded": false,
+          "path": "it4it/data-objects"
+        }
+      ]
+    },
+    {
+      "id": "project-reference",
+      "text": "Project Reference",
+      "icon": "folder",
+      "sortOrder": 6,
+      "expanded": false,
+      "badge": "Updated",
+      "badgeColor": "blue",
+      "section": "Reference",
+      "directPages": ["ref-decisions", "ref-artifacts", "ref-agent", "ref-status", "ref-style"]
+    }
+  ]
+}

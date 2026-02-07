@@ -1,0 +1,714 @@
+// BitX Wiki Layout Styles
+// Professional 3-column documentation layout
+
+$teal-primary: #058192;
+$teal-light: #5ee7f7;
+$teal-dark: #046d7a;
+
+// Light theme (default)
+$bg-light: #f8f9fa;
+$bg-sidebar-light: #ffffff;
+$bg-content-light: #ffffff;
+$text-primary-light: #1a1a1a;
+$text-secondary-light: rgba(0, 0, 0, 0.65);
+$text-muted-light: rgba(0, 0, 0, 0.45);
+$border-color-light: rgba(0, 0, 0, 0.1);
+
+// Dark theme
+$bg-dark: #0f0f0f;
+$bg-sidebar-dark: #141414;
+$bg-content-dark: #1a1a1a;
+$text-primary-dark: #ffffff;
+$text-secondary-dark: rgba(255, 255, 255, 0.7);
+$text-muted-dark: rgba(255, 255, 255, 0.4);
+$border-color-dark: rgba(255, 255, 255, 0.1);
+
+// Layout dimensions
+$header-height: 64px;
+$sidebar-width: 280px;
+$toc-width: 220px;
+$content-max-width: 900px;
+
+.wiki-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $bg-light;
+  color: $text-primary-light;
+}
+
+// Header
+.wiki-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: $header-height;
+  padding: 0 1.5rem;
+  background-color: $bg-sidebar-light;
+  border-bottom: 1px solid $border-color-light;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: $text-secondary-light;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: $text-primary-light;
+  }
+
+  @media (max-width: 1024px) {
+    display: flex;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-image {
+  height: 2rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-wiki {
+  font-weight: 400;
+  font-size: 1.125rem;
+  color: $text-muted-light;
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 600px;
+  margin: 0 2rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: $text-secondary-light;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: $teal-primary;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba($teal-primary, 0.2);
+  }
+}
+
+// Body - 3 column layout
+.wiki-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+// Sidebar
+.wiki-sidebar {
+  width: $sidebar-width;
+  min-width: $sidebar-width;
+  background-color: $bg-sidebar-light;
+  border-right: 1px solid $border-color-light;
+  overflow-y: auto;
+  transition: all 0.3s ease;
+
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  &.collapsed {
+    width: 0;
+    min-width: 0;
+    border-right: none;
+    overflow: hidden;
+  }
+}
+
+.sidebar-nav {
+  padding: 0;
+}
+
+// Main Content
+.wiki-content {
+  flex: 1;
+  overflow-y: auto;
+  background-color: $bg-content-light;
+  display: flex;
+  justify-content: center;
+
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+.content-wrapper {
+  width: 100%;
+  max-width: $content-max-width;
+  padding: 2rem 3rem;
+  padding-bottom: 180px; // Space for floating footer
+  margin: 0 auto;
+}
+
+.page-content {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Table of Contents (Right sidebar)
+.wiki-toc {
+  width: $toc-width;
+  min-width: $toc-width;
+  padding: 1rem;
+  background-color: $bg-content-light;
+  border-left: 1px solid $border-color-light;
+  // No overflow - content stays fixed at top while main content scrolls
+  overflow: visible;
+  position: relative;
+}
+
+// Loading Indicator
+.loading-indicator,
+.content-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  color: $text-muted-light;
+  font-size: 0.875rem;
+
+  .spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid $border-color-light;
+    border-top-color: $teal-primary;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 1rem;
+
+    &.large {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-width: 3px;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Error States
+.error-message,
+.content-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: #dc2626;
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  border-radius: 0.5rem;
+  margin: 1.5rem;
+
+  h2 {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 1rem 0;
+    font-size: 0.875rem;
+    color: rgba(220, 38, 38, 0.8);
+  }
+}
+
+.retry-btn {
+  padding: 0.5rem 1rem;
+  background-color: $teal-primary;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: $teal-dark;
+  }
+}
+
+// Mobile sidebar overlay
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  top: $header-height;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 40;
+
+  @media (max-width: 1024px) {
+    display: block;
+  }
+}
+
+// Responsive
+@media screen and (max-width: 1280px) {
+  .wiki-toc {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .header-center {
+    display: none;
+  }
+
+  .wiki-sidebar {
+    position: fixed;
+    top: $header-height;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.3);
+
+    &.collapsed {
+      transform: translateX(-100%);
+    }
+  }
+
+  .content-wrapper {
+    padding: 1.5rem;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .wiki-header {
+    padding: 0 1rem;
+  }
+
+  .logo-wiki {
+    display: none;
+  }
+
+  .content-wrapper {
+    padding: 1rem;
+  }
+}
+
+// =================================================================
+// Large Display / 4K Responsive Breakpoints
+// =================================================================
+
+// 2K displays (2560px)
+@media screen and (min-width: 2560px) {
+  $sidebar-width-2k: 340px;
+  $toc-width-2k: 280px;
+  $content-max-width-2k: 1100px;
+  $header-height-2k: 76px;
+
+  .wiki-header {
+    height: $header-height-2k;
+    padding: 0 2rem;
+  }
+
+  .header-left {
+    gap: 1.25rem;
+  }
+
+  .logo-image {
+    height: 2.5rem;
+  }
+
+  .logo-wiki {
+    font-size: 1.25rem;
+  }
+
+  .header-center {
+    max-width: 800px;
+    margin: 0 3rem;
+  }
+
+  .header-right {
+    gap: 1.25rem;
+  }
+
+  .settings-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.625rem;
+  }
+
+  .menu-toggle {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.625rem;
+  }
+
+  .wiki-sidebar {
+    width: $sidebar-width-2k;
+    min-width: $sidebar-width-2k;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+  }
+
+  .wiki-toc {
+    width: $toc-width-2k;
+    min-width: $toc-width-2k;
+    padding: 1.25rem;
+  }
+
+  .content-wrapper {
+    max-width: $content-max-width-2k;
+    padding: 2.5rem 4rem;
+    padding-bottom: 220px;
+  }
+
+  .loading-indicator,
+  .content-loading {
+    padding: 5rem 3rem;
+
+    .spinner {
+      width: 2rem;
+      height: 2rem;
+      border-width: 3px;
+
+      &.large {
+        width: 3rem;
+        height: 3rem;
+        border-width: 4px;
+      }
+    }
+  }
+
+  .error-message,
+  .content-error {
+    padding: 2.5rem;
+    border-radius: 0.625rem;
+    margin: 2rem;
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  .retry-btn {
+    padding: 0.625rem 1.25rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+  }
+}
+
+// 4K displays (3840px)
+@media screen and (min-width: 3840px) {
+  $sidebar-width-4k: 420px;
+  $toc-width-4k: 340px;
+  $content-max-width-4k: 1400px;
+  $header-height-4k: 88px;
+
+  .wiki-header {
+    height: $header-height-4k;
+    padding: 0 3rem;
+  }
+
+  .header-left {
+    gap: 1.5rem;
+  }
+
+  .logo-image {
+    height: 3rem;
+  }
+
+  .logo-wiki {
+    font-size: 1.5rem;
+  }
+
+  .header-center {
+    max-width: 1000px;
+    margin: 0 4rem;
+  }
+
+  .header-right {
+    gap: 1.5rem;
+  }
+
+  .settings-btn {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.75rem;
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .menu-toggle {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .wiki-sidebar {
+    width: $sidebar-width-4k;
+    min-width: $sidebar-width-4k;
+
+    &::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 5px;
+    }
+  }
+
+  .wiki-toc {
+    width: $toc-width-4k;
+    min-width: $toc-width-4k;
+    padding: 1.5rem;
+  }
+
+  .content-wrapper {
+    max-width: $content-max-width-4k;
+    padding: 3rem 5rem;
+    padding-bottom: 260px;
+  }
+
+  .wiki-content {
+    &::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 6px;
+    }
+  }
+
+  .loading-indicator,
+  .content-loading {
+    padding: 6rem 4rem;
+    font-size: 1rem;
+
+    .spinner {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-width: 3px;
+      margin-bottom: 1.5rem;
+
+      &.large {
+        width: 4rem;
+        height: 4rem;
+        border-width: 5px;
+      }
+    }
+  }
+
+  .error-message,
+  .content-error {
+    padding: 3rem;
+    border-radius: 0.75rem;
+    margin: 2.5rem;
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    p {
+      font-size: 1.125rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .retry-btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.125rem;
+    border-radius: 0.625rem;
+  }
+}
+
+// Dark theme
+:host-context(.dark-theme) {
+  .wiki-container {
+    background-color: $bg-dark;
+    color: $text-primary-dark;
+  }
+
+  .wiki-header {
+    background-color: $bg-sidebar-dark;
+    border-color: $border-color-dark;
+  }
+
+  .menu-toggle {
+    color: $text-secondary-dark;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: $text-primary-dark;
+    }
+  }
+
+  .settings-btn {
+    color: $text-secondary-dark;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: $teal-light;
+    }
+  }
+
+  .logo-wiki {
+    color: $text-muted-dark;
+  }
+
+  .wiki-sidebar {
+    background-color: $bg-sidebar-dark;
+    border-color: $border-color-dark;
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  .wiki-content {
+    background-color: $bg-content-dark;
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  .wiki-toc {
+    background-color: $bg-content-dark;
+    border-color: $border-color-dark;
+  }
+
+  .loading-indicator,
+  .content-loading {
+    color: $text-muted-dark;
+
+    .spinner {
+      border-color: $border-color-dark;
+      border-top-color: $teal-primary;
+    }
+  }
+
+  .error-message,
+  .content-error {
+    color: #fca5a5;
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+
+    p {
+      color: rgba(252, 165, 165, 0.8);
+    }
+  }
+
+  .sidebar-overlay {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}

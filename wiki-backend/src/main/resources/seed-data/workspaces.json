@@ -1,0 +1,16 @@
+[
+  {
+    "id": "default",
+    "name": "Default Workspace",
+    "description": "The default workspace for documentation and requirements",
+    "status": "ACTIVE",
+    "createdBy": "system"
+  },
+  {
+    "id": "bitx-project",
+    "name": "BITX Project",
+    "description": "Primary workspace for BITX platform development requirements",
+    "status": "ACTIVE",
+    "createdBy": "system"
+  }
+]

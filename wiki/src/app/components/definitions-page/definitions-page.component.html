@@ -1,0 +1,338 @@
+<div class="definitions-page">
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-content">
+      <h1>Glossary</h1>
+      <p class="subtitle">Terms, abbreviations, and definitions</p>
+    </div>
+    <button
+      class="btn btn-primary add-btn"
+      (click)="openAddForm()"
+      [disabled]="showForm"
+      aria-label="Add new definition"
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 2a.75.75 0 01.75.75v4.5h4.5a.75.75 0 010 1.5h-4.5v4.5a.75.75 0 01-1.5 0v-4.5h-4.5a.75.75 0 010-1.5h4.5v-4.5A.75.75 0 018 2z"/>
+      </svg>
+      Add Definition
+    </button>
+  </header>
+
+  <!-- Messages -->
+  <div class="messages" role="status" aria-live="polite">
+    <div *ngIf="successMessage" class="message message-success">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/>
+      </svg>
+      {{ successMessage }}
+      <button class="close-btn" (click)="clearMessages()" aria-label="Dismiss message">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"/>
+        </svg>
+      </button>
+    </div>
+    <div *ngIf="error" class="message message-error">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm9 3a1 1 0 11-2 0 1 1 0 012 0zm-.25-6.25a.75.75 0 00-1.5 0v3.5a.75.75 0 001.5 0v-3.5z"/>
+      </svg>
+      {{ error }}
+      <button class="close-btn" (click)="clearMessages()" aria-label="Dismiss message">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Form Panel -->
+  <div *ngIf="showForm" class="form-panel" role="dialog" aria-labelledby="form-title">
+    <div class="form-header">
+      <h2 id="form-title">{{ isEditing ? 'Edit Definition' : 'Add New Definition' }}</h2>
+      <button class="close-btn" (click)="closeForm()" aria-label="Close form">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"/>
+        </svg>
+      </button>
+    </div>
+
+    <form [formGroup]="definitionForm" (ngSubmit)="saveDefinition()" class="definition-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="term">Term <span class="required">*</span></label>
+          <input
+            id="term"
+            type="text"
+            formControlName="term"
+            placeholder="e.g., API, WCAG"
+            [attr.aria-invalid]="definitionForm.get('term')?.invalid && definitionForm.get('term')?.touched"
+            [attr.aria-describedby]="getFieldError('term') ? 'term-error' : null"
+          />
+          <span *ngIf="getFieldError('term')" id="term-error" class="field-error" role="alert">
+            {{ getFieldError('term') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="fullForm">Full Form</label>
+          <input
+            id="fullForm"
+            type="text"
+            formControlName="fullForm"
+            placeholder="e.g., Application Programming Interface"
+          />
+          <span class="field-hint">Required for abbreviations</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description <span class="required">*</span></label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="3"
+          placeholder="Enter a clear description of the term..."
+          [attr.aria-invalid]="definitionForm.get('description')?.invalid && definitionForm.get('description')?.touched"
+          [attr.aria-describedby]="getFieldError('description') ? 'description-error' : null"
+        ></textarea>
+        <span *ngIf="getFieldError('description')" id="description-error" class="field-error" role="alert">
+          {{ getFieldError('description') }}
+        </span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Category</label>
+          <input
+            id="category"
+            type="text"
+            formControlName="category"
+            placeholder="e.g., Technical, Business"
+            list="categories-list"
+          />
+          <datalist id="categories-list">
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </datalist>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="isAbbreviation" />
+            <span class="checkbox-text">Is Abbreviation</span>
+          </label>
+          <span class="field-hint">Check if this term is an abbreviation/acronym</span>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="caseSensitive" />
+            <span class="checkbox-text">Case Sensitive</span>
+          </label>
+          <span class="field-hint">Match exact case when scanning text</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeForm()">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="definitionForm.invalid || isSaving"
+        >
+          <span *ngIf="isSaving" class="spinner" aria-hidden="true"></span>
+          {{ isSaving ? 'Saving...' : (isEditing ? 'Update' : 'Create') }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Search and Filter Bar -->
+  <div class="toolbar">
+    <div class="search-box">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M11.5 7a4.499 4.499 0 11-9 0 4.499 4.499 0 019 0zm-.82 4.74a6 6 0 111.06-1.06l3.04 3.04a.75.75 0 11-1.06 1.06l-3.04-3.04z"/>
+      </svg>
+      <input
+        type="search"
+        placeholder="Search terms, descriptions..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearchChange()"
+        aria-label="Search definitions"
+      />
+    </div>
+
+    <div class="filter-group">
+      <label for="category-filter" class="sr-only">Filter by category</label>
+      <select
+        id="category-filter"
+        [(ngModel)]="selectedCategory"
+        (change)="onCategoryChange()"
+      >
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <div class="result-count" aria-live="polite">
+      {{ filteredDefinitions.length }} of {{ definitions.length }} terms
+    </div>
+  </div>
+
+  <!-- Letter Slider Navigation -->
+  <div class="letter-nav-container" *ngIf="!isLoading && filteredDefinitions.length > 0">
+    <button
+      class="slider-arrow slider-arrow-left"
+      (click)="scrollSlider('left')"
+      aria-label="Scroll letters left"
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+        <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 010 .708L5.707 8l5.647 5.646a.5.5 0 01-.708.708l-6-6a.5.5 0 010-.708l6-6a.5.5 0 01.708 0z"/>
+      </svg>
+    </button>
+
+    <div class="letter-slider" #letterSlider>
+      <button
+        *ngFor="let letter of alphabet"
+        class="letter-btn"
+        [class.active]="activeLetter === letter"
+        [class.disabled]="!isLetterAvailable(letter)"
+        [disabled]="!isLetterAvailable(letter)"
+        [attr.data-letter-btn]="letter"
+        (click)="scrollToLetter(letter)"
+        [attr.aria-label]="'Jump to ' + letter"
+      >
+        {{ letter }}
+      </button>
+      <button
+        class="letter-btn"
+        [class.active]="activeLetter === '#'"
+        [class.disabled]="!isLetterAvailable('#')"
+        [disabled]="!isLetterAvailable('#')"
+        [attr.data-letter-btn]="'#'"
+        (click)="scrollToLetter('#')"
+        aria-label="Jump to symbols and numbers"
+      >
+        #
+      </button>
+    </div>
+
+    <button
+      class="slider-arrow slider-arrow-right"
+      (click)="scrollSlider('right')"
+      aria-label="Scroll letters right"
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+        <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 01.708 0l6 6a.5.5 0 010 .708l-6 6a.5.5 0 01-.708-.708L10.293 8 4.646 2.354a.5.5 0 010-.708z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner large"></div>
+    <p>Loading definitions...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && definitions.length === 0" class="empty-state">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+    </svg>
+    <h3>No definitions yet</h3>
+    <p>Add your first term or abbreviation to get started.</p>
+    <button class="btn btn-primary" (click)="openAddForm()">Add Definition</button>
+  </div>
+
+  <!-- No Results State -->
+  <div *ngIf="!isLoading && definitions.length > 0 && filteredDefinitions.length === 0" class="empty-state">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+    </svg>
+    <h3>No results found</h3>
+    <p>Try adjusting your search or filter criteria.</p>
+    <button class="btn btn-secondary" (click)="searchQuery = ''; selectedCategory = ''; filterDefinitions()">
+      Clear Filters
+    </button>
+  </div>
+
+  <!-- Grouped Definitions by Letter -->
+  <div class="glossary-content" #contentArea *ngIf="!isLoading && groupedDefinitions.length > 0">
+    <section
+      *ngFor="let group of groupedDefinitions"
+      class="letter-section"
+      [id]="'letter-' + group.letter"
+      [attr.data-letter]="group.letter"
+    >
+      <div class="letter-header">
+        <span class="letter-badge">{{ group.letter }}</span>
+        <span class="letter-count">{{ group.definitions.length }} {{ group.definitions.length === 1 ? 'term' : 'terms' }}</span>
+      </div>
+
+      <div class="terms-grid">
+        <div
+          *ngFor="let def of group.definitions; trackBy: trackById"
+          class="term-card"
+        >
+          <div class="term-header">
+            <code class="term-name">{{ def.term }}</code>
+            <div class="term-badges">
+              <app-badge
+                [text]="def.isAbbreviation ? 'Abbr' : 'Term'"
+                [color]="def.isAbbreviation ? 'blue' : 'green'"
+                size="sm"
+              ></app-badge>
+              <app-badge *ngIf="def.category" [text]="def.category" color="gray" size="sm"></app-badge>
+            </div>
+          </div>
+
+          <div class="term-fullform" *ngIf="def.fullForm">
+            {{ def.fullForm }}
+          </div>
+
+          <p class="term-description">{{ def.description }}</p>
+
+          <div class="term-actions">
+            <button
+              class="action-btn edit-btn"
+              (click)="openEditForm(def)"
+              [attr.aria-label]="'Edit ' + def.term"
+              title="Edit"
+            >
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M11.013 1.427a1.75 1.75 0 012.474 0l1.086 1.086a1.75 1.75 0 010 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 01-.927-.928l.929-3.25a1.75 1.75 0 01.445-.758l8.61-8.61zm1.414 1.06a.25.25 0 00-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 000-.354l-1.086-1.086zM11.189 6.25L9.75 4.81l-6.286 6.287a.25.25 0 00-.064.108l-.558 1.953 1.953-.558a.249.249 0 00.108-.064l6.286-6.286z"/>
+              </svg>
+            </button>
+            <button
+              class="action-btn delete-btn"
+              (click)="confirmDelete(def)"
+              [attr.aria-label]="'Delete ' + def.term"
+              title="Delete"
+            >
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                <path fill-rule="evenodd" d="M6.5 1.75a.25.25 0 01.25-.25h2.5a.25.25 0 01.25.25V3h-3V1.75zm4.5 0V3h2.25a.75.75 0 010 1.5H2.75a.75.75 0 010-1.5H5V1.75C5 .784 5.784 0 6.75 0h2.5C10.216 0 11 .784 11 1.75zM4.496 6.675a.75.75 0 10-1.492.15l.66 6.6A1.75 1.75 0 005.405 15h5.19c.9 0 1.652-.681 1.741-1.576l.66-6.6a.75.75 0 00-1.492-.149l-.66 6.6a.25.25 0 01-.249.225h-5.19a.25.25 0 01-.249-.225l-.66-6.6z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div *ngIf="showDeleteConfirm" class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-desc" (click)="$event.stopPropagation()">
+      <h3 id="delete-title">Delete Definition?</h3>
+      <p id="delete-desc">
+        Are you sure you want to delete "<strong>{{ deletingDefinition?.term }}</strong>"? This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" (click)="cancelDelete()">Cancel</button>
+        <button class="btn btn-danger" (click)="deleteDefinition()" [disabled]="isSaving">
+          <span *ngIf="isSaving" class="spinner" aria-hidden="true"></span>
+          {{ isSaving ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

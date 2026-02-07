@@ -1,0 +1,15 @@
+<nav class="table-of-contents" *ngIf="items.length > 0">
+  <h4 class="toc-title">On this page</h4>
+  <ul class="toc-list">
+    <li *ngFor="let item of items" [class]="getItemClass(item)">
+      <button
+        type="button"
+        class="toc-link"
+        [class.active]="item.id === activeId"
+        (click)="onItemClick(item)"
+      >
+        {{ item.text }}
+      </button>
+    </li>
+  </ul>
+</nav>

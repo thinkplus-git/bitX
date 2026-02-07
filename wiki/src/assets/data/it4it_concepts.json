@@ -1,0 +1,850 @@
+{
+  "capabilities": [
+    {
+      "name": "Event Management",
+      "description": "The capability to manage Events throughout their Lifecycle. Event Management is one of the main Activities of IT Operations."
+    },
+    {
+      "name": "Release Management",
+      "description": "The ability to plan, schedule and control the movement and installation of release configurations to test and live environments, while ensuring that the integrity of the environment is protected and that the correct components are released.\n\nAbility to create the Release Package, Product Release, Service Release Blueprints, and overall Product Release for developing and delivering new or changed services to the Fulfillment Execution capability to facilitate a smooth transition to IT operations."
+    },
+    {
+      "name": "Product Sales Management",
+      "description": "The ability to generate, accept, approve, and manage customer orders for products and services.\n\nThe ability to strengthen the IT business value, increase consumer awareness and IT customer loyalty, and drive traffic to the designated IT sales channels/portals.\n\nThe ability to sell/promote the IT offer and facilitate the IT customer/consumer buying/selection process before, during, and after sales/selection through all channels."
+    },
+    {
+      "name": "Product Portfolio Management",
+      "description": "The ability to create and manage the portfolio of services in plan, transition, production, and retirement with the aim to deliver the maximal aggregate value to the business objectives.\n\nIt maintains the authoritative source for the list of services that IT delivers, has delivered in the past, or brokers to itself and business.\n\nIT services within the Service Portfolio typically correspond to one or more entries in the Offer Catalog."
+    },
+    {
+      "name": "Strategy Management",
+      "description": "The ability to create establish business strategies and business plans to increase customer value, to lead the direction for the organization into the future, to develop and harmonize the organizations strategic landscape and to develop competitive business strategies."
+    },
+    {
+      "name": "Service Catalog Management",
+      "description": "The ability to publish and maintain a database or structured Document with information about all Live IT Services, including those available for deployment. It also includes the set of services available for reuse in the development of applications and other services.  The former are contracted for via SLA, the latter by OLA."
+    },
+    {
+      "name": "Financial Management",
+      "description": "The ability to manage an IT Service Provider\u2019s financial accounts and to to bill for and accept payment for services, or to make payment for services purchased and rendered.  In an external provider archetype, may also include vetting of consumer credit applications and tax accounting."
+    },
+    {
+      "name": "Product Backlog Management",
+      "description": "The ability to plan, resource, and execute a sequenced set of activities of prescribed duration that are managed together to achieve a defined scope of deliverables and other outcomes within established time, budget, and quality parameters."
+    },
+    {
+      "name": "Policy Management",
+      "description": "The ability to define and maintain the policies, principles, rules and standards governing the implementation to be compliant towards the target state."
+    },
+    {
+      "name": "Customer Relationship Management",
+      "description": "The ability to maintain relationships with service consumers.  In an Internal IT Provider archetype, Business Relationship Management or BRM is the the capability to  maintain a Relationship with the internal enterprise Line of Business Unit consumers and stakeholders. Business Relationship Management usually includes:\n- Managing personal Relationships with Business managers; Providing input to Service Portfolio Management\n- Ensuring that the IT Service Provider is satisfying the Business needs of the Customers.\n- In an External Service Provider context, Customer Relationship or CRM, which means it is the ability to do the BRM, except it is not with internal but with external customers and organizations.\n\nThis Capability has strong links with Service Level Management."
+    },
+    {
+      "name": "Demand Management",
+      "description": "The ability to understand and influence Customer demand for Services and the provision of Capacity to meet these demands. At a Strategic level Demand Management can involve analysis of Patterns of Business Activity and User Profiles. At a tactical level it can involve use of Differential Charging to encourage Customers to use IT Services at less busy times."
+    },
+    {
+      "name": "Procurement Management",
+      "description": "The ability to receive and execute purchase orders for supplies, equipment, products, and services, and to handle purchase exceptions."
+    },
+    {
+      "name": "Test Management",
+      "description": "The ability to plan and execute tests that ensure the IT service will support the customer\u2019s requirements at the agreed service levels. It prepares test environment, plans and designs tests, and executes all functional and non-functional tests including performance and stress testing.\n\nIt creates Defect data objects that are consumed by the Defect functional component. It provides test execution reports for the tested Requirements and ensures that the operations tooling works as expected (monitors, etc.)."
+    },
+    {
+      "name": "Asset Management",
+      "description": "The ability to track and report the value and ownership of capital assets throughout their life cycle."
+    },
+    {
+      "name": "Defect Management",
+      "description": "The ability to keep track of all Defects by registering Defects of all types (including security-related Defects). It analyzes Defects and finds resolutions. It also associates Defects with Requirements.\n\nIt documents issues that should be communicated to the Release Composition functional component. It decides on target release and reports Defect status. It also converts Defects not resolved to Known Errors for Problem Management."
+    },
+    {
+      "name": "Operations  Management",
+      "description": "The ability to perform activities carried out by IT Operations Control, including Console Management, Job Scheduling, Backup and Restore, and Print and Output Management. IT Operations is also used as a synonym for Service Operation"
+    },
+    {
+      "name": "Continuity Management",
+      "description": "The ability to manage improvements to IT Service Management Processes and IT Services. The Performance of the IT Service Provider is continually measured and improvements are made to Processes, IT Services and IT Infrastructure in order to increase Efficiency, Effectiveness, and Cost Effectiveness."
+    },
+    {
+      "name": "Architecture Management",
+      "description": "The ability to manage architecture is required to effectively describe the as-is and target architecture or 'blueprints' of the enterprise, to define the policies and standards used by it, and govern solution compliance to the defined architecture, policies, and standards.  At an enterprise level, it includes enterprise architecture, the sub-domain specialties of enterprise architecture; at a tactical or service level, it includes solution architecture, service architecture, and systems (technology) architecture.\nThe purpose of the Manage Architecture Capability is to use architecture policies and artifacts to provide the organization:\n- The ability to steer strategic decisions toward wanted positions and business outcomes (the future state)\n- The ability to proactively and holistically lead enterprise responses to business strategies and external drivers.\n- The ability to present business and IT leaders with recommendations to achieve target business outcomes and secure implementation of the transition roadmap."
+    },
+    {
+      "name": "Request Management",
+      "description": "The ability to provide a channel for users to request and receive offered services."
+    },
+    {
+      "name": "Product Design Management",
+      "description": "The ability to design new or changed service software functionality and data.\nAbility to identify the new or existing services required to meet the needs of the Scope Agreement and IT Initiative, including both service systems and service offers."
+    },
+    {
+      "name": "Incident Management",
+      "description": "The ability responsible for managing the Lifecycle of all Incidents. The primary Objective of Incident Management is to return the IT Service to Customers as quickly as possible."
+    },
+    {
+      "name": "Service Level Management",
+      "description": "The ability to define and negotiate service warranties and qualities of service that comprise standard or custom service level offerings, and to govern compliance to them.  SLM is responsible for ensuring that all IT Service Management Processes, Operational Level Agreements, and Underpinning Contracts, are appropriate for the agreed Service Level Targets. SLM monitors and reports on Service Levels, and holds regular Customer reviews."
+    },
+    {
+      "name": "Knowledge Management",
+      "description": "The ability to gather, analyze, store and share knowledge and information within an Organization. The primary purpose of Knowledge Management is to improve Efficiency by reducing the need to rediscover knowledge."
+    },
+    {
+      "name": "Identity and Access Management",
+      "description": "The ability to design, develop manage, and control the security of automation services and information to meet requirements.  The capability to ensure the Confidentiality, Integrity and Availability of an Organization\u2019s Assets, information, data and IT Services.  Authorization and Access Management usually forms part of an organizational approach to Security Management that has a wider scope than the IT Service Provider, and includes handling of paper, building access, phone calls, etc., for the entire organization."
+    },
+    {
+      "name": "Capacity Management",
+      "description": "The ability to ensure that the Capacity of IT Services and the IT Infrastructure is able to deliver agreed Service Level Targets in a Cost Effective and timely manner. Capacity Management considers all Resources required to deliver the IT Service, and plans for short-, medium- and long-term Business Requirements. The Resources used by each IT Service and the pattern of usage over time are collected, recorded, and analyzed for use in the Capacity Plan."
+    },
+    {
+      "name": "Customer/User Support",
+      "description": "The ability to assist users with interactions to service support.  The support capability is be provided via varity of media (e.g. click, call, face), assists VIP's, allows for self-help, has the ability to list current disruptions and routes interactions to the correct supporting agents."
+    },
+    {
+      "name": "Configuration Management",
+      "description": "The ability to maintain information about Configuration Items required to deliver an IT Service, including their Relationships. This information is managed throughout the Lifecycle of the CI."
+    },
+    {
+      "name": "Availability Management",
+      "description": "The ability to define, analyze, Plan, measure and improve all aspects of the Availability of IT Services. Availability Management is responsible for ensuring that all IT Infrastructure, Processes, Tools, Roles, etc. are appropriate for the agreed Service Level Targets for Availability."
+    },
+    {
+      "name": "Vendor Management",
+      "description": "The ability to ensure that all Contracts and agreements with Internal and External Service Providers/Suppliers support the needs of the Business, and that all Internal and External Service Providers/Suppliers meet their contractual/agreed commitments."
+    },
+    {
+      "name": "Performance Management",
+      "description": "The ability responsible for day-to-day Performance Management Activities. These include monitoring, threshold detection, Performance analysis and Tuning, and implementing changes related to Performance and Capacity."
+    },
+    {
+      "name": "Product Development",
+      "description": "The ability to implement new or changed software services application and data components by coding, code unit verification and defect correction."
+    },
+    {
+      "name": "Measurement & Reporting",
+      "description": "Measurement & Reporting is the ability to consolidate information across the various value streams and functional components, to assess and evaluate metrics and KPIs, and provide service reporting, analytics, dashboards and scorecards."
+    },
+    {
+      "name": "Problem  Management",
+      "description": "The ability to manage the Lifecycle of all Problems. The primary objectives of Problem Management are to prevent Incidents from happening, and to minimize the Impact of Incidents that cannot be prevented."
+    },
+    {
+      "name": "Change Management",
+      "description": "The ability to control the lifecycle of all changes from request to resolution. The primary objective of Change Management is to enable beneficial Changes to be made with minimum disruption to Services."
+    },
+    {
+      "name": "Requirements Management",
+      "description": "The ability to manage requirements through the lifecycle of a service. It collects, refines, scopes, and tracks progress of and maintains requirements before and after an IT Initiative(s) ha(s)(ve) been delivered. It maintains the traceability of each requirement to the original source (demand, IT or business standard or policy, and/or requestor) and to the source (code), solutions and/or test cases throughout the service lifecycle. Requirements can be maintained for different levels. For example:\n- At an enterprise level, external market business and IT requirements are maintained;\n- At a tactical or service automation level, software process and service automation requirements are managed;\n- At an operational level, performance and availability requirements are managed."
+    }
+  ],
+  "data_objects": [
+    {
+      "name": "Identity",
+      "description": "*Purpose*\n\n\nThe ((Identity)) data object identifies, authenticates, and authorizes individuals (machines and users) who are required to access the Consumption Experience engagement portal.\n\n*Key Attributes*\n\nThe Identity data object shall have the following key data attributes:\n\n* *Id:* unique identifier value for the Identity\n* *Name:* name of the Identity\n* *Discriminator:* indicates the Identity type (i.e., user, agent, group, or role) of the Identity\n* *Location:* location of an Identity assuming it is a person\n* *Creation Date:* creation date of the Identity\n* *Expiry Date:* expiry date of the Identity\n* *Organization Id:* organization (company) to which the Identity belongs\n\n*Key Data Object Relationships*\n\nThe Identity data object shall maintain the following relationships:\n\n* Identity to Interaction (n:1): validates the Identity of the consumer and manages their access to the Consumption Experience portal\n* Identity to Order (1:n): validates access, Identity, and Entitlement for the consumer request that directly came to order\n* Identity to Entitlement (1:n): validates the consumer\u2019s Entitlement to the Service Offer as per the attached Entitlement policy\n* Subscription to Identity (n:1): to make an Identity an owner of one or more Subscriptions to manage the Subscription(s)"
+    },
+    {
+      "name": "Strategic Objective",
+      "description": "*Purpose*\n\n\nThe ((Strategic Objective)) data object defines specific actionable goals and measurable outcomes for identified stakeholders and should be related to/or provide key results for the business case.\n\n<<<\n\n*Key Attributes*\n\nThe Strategic Objective data object shall have the following key data attributes:\n\n* *Id:* unique identifier; e.g., number of the Strategic Objective\n* *Name:* descriptive name of the Strategic Objective\n* *Description:* description/details of the Strategic Objective\n\n*Key Data Object Relationships*\n\n* Strategic Objective to Strategic Theme (n:m): a Strategic Objective defines details of Strategic Themes; in some instances a given objective will deliver on several themes\n* Strategic Objective to Portfolio Backlog Item (n:m): a Portfolio Backlog Item can be part of delivering a Strategic Objective and thus this relation can indicate the importance of a Portfolio Backlog Item as well as indicating how an objective is to be delivered\n* Strategic Objectives to Architecture Roadmap Item (n:m): define what activities will deliver a given objective"
+    },
+    {
+      "name": "Fulfillment Book",
+      "description": "*Purpose*\n\n\nThe ((Fulfillment Book)) data object is a Runbook for the fulfillment of individual Resources as part of the Fulfillment Orchestration functional component. The plan can either be an automated template or/and manual process description.\n\n*Key Attributes*\n\nThe Fulfillment Book data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Fulfillment Book record\n* *Category:* helps in associating the Fulfillment Book to the Desired Product Instance\n* *Description:* description of the Fulfillment Book\n* *Execution Time:* date/time when the Fulfillment Book was created\n\n*Key Data Object Relationships*\n\nThe Fulfillment Book data object shall maintain the following relationship:\n\n\u2022\tDesired Product Instance to Fulfillment Book (m:n): every Desired Product Instance will have one or more fulfillment plans"
+    },
+    {
+      "name": "Log",
+      "description": "*Purpose*\n\n\nA ((Log)) data object captures information related to CIs in order to better understand performance, health, and/or usage of an Actual Product Instance.\n\n*Key Attributes*\n\nThe Log data object shall have the following key data attributes:\n\n* *Id:* unique identifier of a Log record\n* *Timestamp:* time of the Log event\n* *Data:* collected Log text\n\n*Key Data Object Relationships*\n\nThe Log data object shall maintain the following relationships:\n\n* Log to Event (n:m): according to monitoring policies, some Log events are forwarded as service events\n* Log to Service Monitor (n:1): associated Log to the Service Monitor definition that enables the collection of the Log record"
+    },
+    {
+      "name": "Architecture Roadmap Item",
+      "description": "*Purpose*\n\n\nThe ((Architecture Roadmap Item)) data object is produced in the context of architecture work and lists individual work packages in a timeline that will realize the Target Architecture.\n\n* The Architecture Roadmap Item data object is a planning item that refers to a cohesive set of architectural artifacts\n* The Architecture Roadmap Item defines a stable step towards the Target Architecture that will achieve the business goals and respond to the strategic drivers\n\n*Key Attributes*\n\nThe Architecture Roadmap Item data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Architecture Roadmap Item\n* *Name:* name of the Architecture Roadmap Item\n* *Status:* lifecycle status of the Architecture Roadmap Item\n* *TargetDate:* planned date of the realized architecture of this specific Architecture Roadmap Item\n* *Roadmaps:* name of the roadmap(s) that will contain one or several Architecture Roadmap Items\n* *Description:* description of the Architecture Roadmap Item\n\n*Key Data Object Relationships*\n\nThe Architecture Roadmap Item data object shall maintain the following relationships:\n\n* Architecture Roadmap Item to Product Backlog Item (n:m): establish what major program increments will implement the Architecture Roadmap Item\n* Architecture Roadmap Item to Value Stream (n:m): establish which value stream will be created or improved by implementing the Architecture Roadmap Item\n* Architecture Roadmap Item to Architecture Blue Print (n:m): establish which blueprint will be supported by the work in the Architecture Roadmap Item\n* Architecture Roadmap Item to Strategic Objectives (n:m): establish the strategic rational for a given Architecture Roadmap Item\n* Architecture Roadmap Item to Policy (n:m): multiple Policies might be applicable to the Architecture Roadmap"
+    },
+    {
+      "name": "Test Plan",
+      "description": "<<<\n\n*Purpose*\n\n\nThe ((Test Plan)) data object is a dynamic plan defining the test scope, test coverage, and associated Test Cases to be executed as part of new builds and/or releases. Multiple Test Plans can be created for a Digital Product. The Test Plan ensures that all required Test Cases are executed and verified as part of a Product Release.\n\n*Key Attributes*\n\nThe Test Plan data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Test Plan\n* *Name:* meaningful name for the Test Plan\n* *Description:* summary or short description of the Test Plan\n* *Status:* lifecycle status of the Test Plan\n* *Version:* version of the Test Plan\n* *Test Runs:* overview of Test Plan executions\n\n*Key Data Object Relationships*\n\nThe Test Case data object shall maintain the following relationships:\n\n* Test Case to Test Plan (n:m): one or more Test Cases are related to one or more Test Plans\n* Product Release to Test Plan (n:m): a Product Release can have one or more associated Test Plans\n* Test Plan to Pipeline (n:1): a Test Plan can be associated to and initiated by one Pipeline\n* Test Plan to Test Plan (n:m): a Test Plan can link to another Test Plan (decomposition or relationship)\n* Test Plan to Build Package (n:m): a Test Plan can be created to scan and verify one or more Build Packages (e.g., for software compliance and potential vulnerabilities)"
+    },
+    {
+      "name": "Build Package",
+      "description": "*Purpose*\n\n\nThe ((Build Package)) data object represents a collection of build artifacts (components) packaged into a deployable unit. The Build Packages are securely stored in a build/artifact repository.\n\n*Key Attributes*\n\nThe Build Package data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Build Package\n* *Name:* meaningful name of the Build Package\n* *Description:* short description of the Build Package\n* *Type:* define the Build Package type; e.g., container image\n* *Status:* lifecycle status of the Build Package\n* *Compliance Status:* compliance status of the Build Packages (and their components)\n* *Version:* version of the Build Package\n* *Tags and Metadata:* a build can have one or more tags (or properties) to provide additional metadata\n\n*Key Data Object Relationships*\n\nThe Build Package data object shall maintain the following relationships:\n\n* Source to Build Package (n:m): Source can be built multiple times to create several build versions\n* Build Package to Test Plan (n:m): one or many Build Packages can be related to one or many Test Plans used as part of the build creation (e.g., perform security and vulnerability scanning on the new or modified Build Packages)\n* Build Package to Product Release Blueprint (n:m): multiple Build Packages, which represent the deployable units or components, can be assembled into a Product Release Blueprint which is used for the deployment of the Product Release into the different environments\n* Build Package to Pipeline (n:1): a Build Package is associated with the Pipeline through which the Build Package is created (or modified)\n* Build Package to Build Package (n:m): a Build Package can have dependencies with other Build Packages (or components)"
+    },
+    {
+      "name": "Portfolio Backlog Item",
+      "description": "*Purpose*\n\n\nThe ((Portfolio Backlog Item)) data object is a discrete and specific statement of work with acceptance criteria, funding requirements, and detailed work definitions. It may be a collection of many smaller work items, such as work packages or Product Backlog Items.\n\n*Key Attributes*\n\nThe Portfolio Backlog Item data object shall have the following key data attributes:\n\n* *Id:* unique identifier; e.g., number of the Portfolio Backlog Item\n* *Name:* descriptive title of what the Portfolio Backlog Item represents\n* *Description:* short description of the work contained within the Portfolio Backlog Item\n* *Prioritization:* current priority on the Portfolio Backlog\n* *Acceptance Criteria:* what must be accomplished by the work in order to consider the item complete and accepted\n* *Related Products:* products that are impacted by the execution and completion of this work\n* *Demand Profile:* detailed list of how this Portfolio Backlog Item will consume resources such as labor, contracts, infrastructure, etc.\n* *Cost Estimation:* estimated cost derived from the demand profile\n\n*Key Data Object Relationships*\n\nThe Portfolio Backlog Item data object shall maintain the following relationships:\n\n* Portfolio Backlog Item to Strategic Objective (n:m): a strategic initiative may drive the creation and prioritization of many Portfolio Backlog Items; the Portfolio Backlog Item may satisfy the objectives of many strategic initiatives\n* Portfolio Backlog Item to Architecture Roadmap Item (n:1): a Portfolio Backlog Item must align to the authoritative Architecture Roadmap Item\n* Portfolio Backlog Item to Policy (n:m): Portfolio Backlog Items may be sourced from Policies or may reference Policies to demonstrate compliance\n* Portfolio Backlog Item to Scope Agreement (1:1): a Portfolio Backlog Item can have one corresponding Scope Agreement\n* Portfolio Backlog Item to Digital Product (n:m): a Portfolio Backlog Item may be executed or impact many Digital Products; a Digital Product may be executing work against many Portfolio Backlog Items\n* Portfolio Backlog Item to Product Backlog Item (1:m): Portfolio Backlog Items may contain many Product Backlog Items; a Product Backlog Item is related to one Portfolio Backlog Item\n* Requirement to Portfolio Backlog Item (n:m): Requirements can be associated with one or more Portfolio Backlog Items"
+    },
+    {
+      "name": "Value Stream",
+      "description": "*Purpose*\n\n\nThe ((Value Stream)) data object represents an end-to-end view of how value is achieved for a given stakeholder. A Value Stream is depicted as an end-to-end collection of value-adding activities that creates a result for a customer, stakeholder, or end-user.\n\n*Key Attributes*\n\nThe Value Stream data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Value Stream\n* *Name:* name of the Value Stream\n* *Description:* description of the Value Stream\n* *Stakeholder:* name of the Stakeholder that triggers and gets value from the Value Stream\n* *Value Stream Id (N):* unique identifiers of the related Value Streams\n\n<<<\n\n*Key Data Object Relationships*\n\nThe Value Stream data object shall maintain the following relationships:\n\n* Value Stream to Architecture Roadmap Item (n:m): establish which Value Stream will be created or improved by implementing the Architecture Roadmap Item\n* Value Stream to Digital Product (n:m): define which Digital Products contribute to delivering the value specified in the Value Stream"
+    },
+    {
+      "name": "Actual Product Instance",
+      "description": "*Purpose*\n\n\nThe ((Actual Product Instance)) data object represents the realized deployment of a specific Desired Product Instance. It includes CIs that represent the implemented Actual Product Instance components.\n\n*Key Attributes*\n\nThe Actual Product Instance data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Actual Product Instance\n* *Name:* name of the Actual Product Instance\n* *Type:* type of the Actual Product Instance (e.g., infrastructure service, customer-facing service, enabling service, front office, etc.)\n* *Configuration Items:* model of the configuration of the Product Instance as a set of interconnected CIs\n* *Create Time:* date/time the Actual Product Instance was created\n* *Last Modified Time:* date/time the entry was last modified in a significant way\n* *Owner:* actor for whom this Actual Product Instance was created\n* *Location:* location of the Actual Product Instance &#8211; this can vary from high-level country to city or low-level, such as a building or a room\n\n\n*Key Data Object Relationships*\n\nThe Actual Product Instance data object shall maintain the following relationships:\n\n* Desired Product Instance to Actual Product Instance (1:1): each CI should be traceable to the planned configuration described in the Desired Product Instance\n* Problem to Actual Product Instance (n:m): Problem records are mapped to the affected Actual Product Instance(s)\n* Runbook to Actual Product Instance (n:m): Runbook records are mapped to the associated Actual Product Instance(s)\n* Incident to Actual Product Instance (n:m): Actual Product Instance(s) to which the Incident is associated\n* Actual Product Instance to Event (n:m): Actual Product Instance(s) associated with the Event\n* Actual Product Instance to Service Contract (1:n): connection between the Actual Product Instance and the Service Contract in which it is measured\n* Service Monitor to Actual Product Instance (1:n): Actual Product Instance being monitored\n* Actual Product Instance to Actual Product Instance (n:m): an Actual Product Instance can depend on services delivered by other products"
+    },
+    {
+      "name": "Scope Agreement",
+      "description": "*Purpose*\n\nThe ((Scope Agreement)) data object represents a proposal to implement one or more rationalized Portfolio Backlog Items and Budget Items. Scope Agreements reflect budget, cost/benefit projections, scope, status, and other key attributes of proposed work. They can be defined in the context of portfolio- or product-level concerns. The Scope Agreement represents the agreement between the requesting party (usually the Digital Product portfolio manager) and the delivery party (such as a Digital Product delivery team) on the work to be performed to implement the specified Portfolio Backlog Items and the funding available for the implementation.\n\n*Key Attributes*\n\nThe Scope Agreement data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Scope Agreement\n* *Description:* details of the Scope Agreement\n* *Business Entity:* business or geographic unit\n* *Anticipated Business Value (optional):* projected business value, over a given time period, anticipated once the corresponding products and capability have been delivered\n* *Proposed Budget:* requested budget of the Scope Agreement; this should be broken down into a build and a run budget\n* *Approved Budget:* approved budget of the Scope Agreement; this should be broken down into a build and a run budget\n* *Status:* Scope Agreement (e.g., created, proposed, approved, rejected, deferred)\n* *Context:* portfolio level, product level\n\n*Key Data Relationships*\n\nThe Scope Agreement data object shall maintain the following relationships:\n\n* Scope Agreement to Portfolio Backlog Item (n:m): one Scope Agreement can be associated to one or more demand data objects\n* Scope Agreement to Budget Item (n:1): this relationship helps track the budget allocated to each Scope Agreement\n* Scope Agreement to Product Backlog Item (1:n): this relationship helps track Digital Product(s) to each Scope Agreement"
+    },
+    {
+      "name": "Service Monitor",
+      "description": "*Purpose*\n\n\nThe ((Service Monitor)) data object defined monitoring policies for CIs; that is, for the Actual Product Instance, or its underlying systems. The purpose is to understand the current status of the running service. The monitoring policies can for example specify:\n\n* Monitoring of the performance and availability (of the Digital Products and its components and dependencies)\n* Monitoring of user experience\n* Monitoring of security and scans for potential vulnerabilities\n* Monitoring of availability of the actual Digital Product and its components (and dependencies)\n* Monitoring of performance and capacity (e.g., utilization of resources)\n\nThe Service Monitor definition is created in the Integrate value stream as part of the release package, and activated from the Fulfillment Orchestration functional component.\n\n*Key Attributes*\n\nThe Service Monitor data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Service Monitor\n* *Name:* name of the Service Monitor\n* *Description:* description of the Service Monitor\n* *Type:* type of the Service Monitor (system, application, network, security, etc.)\n* *Measurement Definitions:* definitions of the measurements that the Service Monitor is collecting about the monitored entity (i.e., CI)\n* *Last Run Time:* date/time that the Service Monitor was last run\n* *Last Run Status:* the success, or not, of the last run of the Service Monitor\n\n<<<\n\n*Key Data Object Relationships*\n\nThe Service Monitor data object shall maintain the following relationships:\n\n* Service Monitor to Log (1:n): enables the traceability from the log entries that are created to the Service Monitor that defined the collection of data\n* Service Monitor to Event (1:n): an event can be created/updated by a Service Monitor.\n* Service Monitor to Actual Product Instance (1:n): the Actual Product Instance is the CI being monitored"
+    },
+    {
+      "name": "Product Design",
+      "description": "*Purpose*\n\n\nThe ((Product Design)) data object is the collection of design artifacts related to a Digital Product, together with the changes to the Product Design for a specific Product Release. It represents the grouping of logical components necessary to provide the expected outcome or service interaction. This includes the design for non-functional requirements such as those related to security, privacy, availability, and performance.\n\n*Key Attributes*\n\nThe Product Design data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Product Design\n* *Name:* meaningful name of the Product Design\n* *Description:* short description of the purpose of the Product Design\n* *Version:* version of the Product Design\n* *Artifacts:* reference to the artifacts as part of the Product Design (which are also under version control); this includes, for example: UML diagrams, data models, user experience designs, prototypes, etc.\n\n*Key Data Object Relationships*\n\nThe Product Design data object shall maintain the following relationships:\n\n* Digital Product to Product Design (1:n): one or more Product Designs represents the logical components necessary to provide the expected outcome of the Digital Product; a Product Design belongs to one Digital Product\n* Product Design to Requirement (n:m): one or more Requirements will be used to define the required behavior from the Product Design\n* Product Design to Product Backlog Item (1:n): Product Backlog Items involved in changing and/or realizing the Product Design\n* Product Design to Product Release (1:n): a Product Release is based upon one Product Design in order to deliver the required service outcomes"
+    },
+    {
+      "name": "Order",
+      "description": "<<<\n\n*Purpose*\n\n\nThe ((Order)) data object represents the formal request for the creation of, modifications to, or deletion of user consumption of a Service Offer.\n\n*Key Attributes*\n\nThe Order data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Order (request)\n* *Status:* controls the status of the Fulfillment functional component\n* *Date:* date/time the Order was received\n* *Latest Fulfill Date:* maximum date/time by which the Order needs to be fulfilled\n* *Actual Fulfill Date:* date/time on which the Order is fulfilled\n* *Required Value:* based on the Offer, the user might need to provide values/options for a successful fulfillment (from Offer)\n\n*Key Data Object Relationships*\n\nThe Order data object shall maintain the following relationships:\n\n* Order to Interaction (1:1): an Order can be a result of an Interaction and the relationship ensures that the status can be updated back to the requesting Identity using the same engagement\n* Order to Identity (n:1): obtains information from Identity which can be used to validate and manage the approval of the Order\n* Order to Subscription (n:m): enables traceability between the Order and the resulting Subscription; this helps to better understand how the current Subscription state was realized\n* Order to Service Offer (n:1): obtains Service Offer details to initiate recursive Order requests (sub-orders) that may be required to fulfill an Order\n* Order to Change (1:n): used for tracking the Order fulfillment through a Change Management system"
+    },
+    {
+      "name": "Source",
+      "description": "*Purpose*\n\n\nThe ((Source)) data object represents a collection of source code and configuration settings under version control as part of the configuration of a product. The Source data object fulfills the Requirements associated with the product.\n\nNOTE: The Source data object does not only represent the source code such as .NET, JavaScript(TM), or Java^(R)^, but also infrastructure as code, web pages, as well as configuration settings to define; for example, business rules, APIs, database schemas, etc. Consider all use-cases including customizations or configuration changes to SaaS applications or COTS packages. Source represents all changes made to realize the design of the Digital Product which falls under version control and is used to build the Product Release.\n\n*Key Attributes*\n\nThe Source data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Source\n* *Version:* version of the Source\n* *Repository:* link to the repository where the Source is maintained\n* *Owner:* reference to the organizational owner of the repository and Source\n* *Date/Time:* date and time of last update (and commit)\n* *Person Id(s):* references to the identities who have created/modified the Source\n* *Tags:* one or more tags associated with the Source\n* *Comments:* comments related to the Source update\n\n*Key Data Object Relationships*\n\nThe Source data object shall maintain the following relationships:\n\n* Source to Pipeline (n:m): a Pipeline can be triggered by updates of the source code; a Pipeline is associated with one or more Sources\n* Source to Product Backlog Item (n:m): the Source is created or updated with a reference to one or more Product Backlog Items fulfilling one or many Requirements, and for a given Product Backlog Item, there could be multiple Sources created/modified\n* Source to Build Package (n:m): the Source can be built multiple times to create several build versions\n* Source to Test Case (n:m): one or more Test Cases can be defined related to the source code, such as unit tests, code quality scans, and reviewing security coding standards\n* Source to Defect (n:m): one or more Defects can be related to the source code; for example, a Defect can be related to code quality issues identified by the Test functional component\n* Source to Digital Product (n:1): the Source repository is related to the Digital Product owning the Source"
+    },
+    {
+      "name": "Incident",
+      "description": "*Purpose*\n\n\nThe ((Incident)) data object hosts and manages Incident data and the lifecycle of the Incident.\n\n*Key Attributes*\n\nThe Incident data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Incident\n* *Title:* title of the Incident\n* *Category:* aids in determining assignment and prioritization\n* *Subcategory:* second level of categorization, following the Category attribute\n* *Status:* current stage in the lifecycle of an Incident\n* *Status Time:* time stamp for the Status attribute\n* *Outage Start Time:* time stamp for the start of service downtime\n* *Outage End Time:* time stamp for the end of service downtime\n* *Severity:* severity of the Incident\n* *Priority:* priority of fixing the Incident\n* *Description:* description of the Incident\n* *Assigned To:* group or person that is assigned to fix the Incident\n\n*Key Data Object Relationships*\n\nThe Incident data object shall maintain the following relationships:\n\n* Interaction to Incident (1: n): provides the interface for consumers to submit their own Incidents or break-fix requests\n* Incident to Problem (n:m): connection between Incidents that are converted to Problems to permanently address severe/repeating Incidents\n* Incident to Knowledge Item (n:m): connection between Incidents and the\u00a0Knowledge Items used for their resolution\n* Incident to Runbook (n:m): an Incident is related to one or more Runbooks used to resolve the Incident\n* Incident to Change (1:n): connecting emergency Changes to Incidents for remediation\n* Incident to Actual Product Instance (n:m): Actual Product Instance to which the Incident is associated, and of which it is usually the main subject\n* Incident to Service Contract (n:m): the service level which applies to an Incident is dependent on the related Service Contract(s)\n* Event to Incident (n:m): enables the connection between Incidents and Events and supports the integration lifecycle between them\n* Incident to Incident (n:m): several reported Incidents can be related to the same issue and will then be linked"
+    },
+    {
+      "name": "Architecture Blueprint",
+      "description": "*Purpose*\n\n\nThe ((Architecture Blueprint)) data object represents the development of the Enterprise Architecture which details the building blocks (including Digital Products) and how these relate to each other. It contains a list of architecture views or architectural artifacts that depict a stable and approved state of the architecture.\n\n*Key Attributes*\n\nThe Architecture Blueprint data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Architecture Blueprint\n* *Name:* meaningful name of the Architecture Blueprint\n* *Description:* short description of the purpose of the Architecture Blueprint\n* *Version:* version of the Architecture Blueprint\n* *Artifact List:* list of architectural artifacts that describe Business, Data, Application, and Technology aspects of the Architecture Blueprint\n\n*Key Data Object Relationships*\n\nThe Architecture Roadmap Item data object shall maintain the following relationships:\n\n* Architecture Roadmap Item to Architecture Blueprint (n:m): one Architecture Roadmap Item may be described by one or several Architecture Blueprints\n* Architecture Blueprint to Digital Product (n:m): traceability is maintained between one or more Architecture Blueprints and Digital Products"
+    },
+    {
+      "name": "Pipeline",
+      "description": "*Purpose*\n\n\nThe ((Pipeline)) data object defines and controls the execution of all the activities (and stages) to orchestrate and validate the build, and the deployment and testing activities required to securely deliver a modified Product Release.\n\n*Key Attributes*\n\nThe Pipeline data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Pipeline\n* *Name:* name of the Pipeline\n* *Version:* version of the Pipeline\n\n*Key Data Object Relationships*\n\nThe Pipeline data object shall maintain the following relationships:\n\n* Pipeline to source code (n:m): the Pipeline is linked to a source code repository\n+\nMultiple Pipelines can be defined for one repository. Source code updates trigger the Pipeline to perform a number of tasks such as initiate static code analysis and build activities to create the Build Package (consisting of one or more build artifacts).\n* Pipeline to Test Plan (n:m): a Pipeline triggers the execution of several Test Plans (and associated Test Cases) such as those related to unit testing, performance testing, security testing, etc.\n* Pipeline to Build Package (1:n): a Build Package is created by one Pipeline (using one or more build tools)\n* Pipeline to Product Release Blueprint (1:n): the creation of a Product Release Blueprint is initiated and governed by one Pipeline\n* Pipeline to Change (1:n): a Pipeline can raise one or more Changes to inform stakeholders about new releases/changes, perform change impact assessment, and get formal approval (manually or automated)"
+    },
+    {
+      "name": "Interaction",
+      "description": "*Purpose*\n\n\nThe ((Interaction)) data object manages a Consumption Experience for consumers that represents a request for assistance. The Interaction record can be created either through a virtual agent conversation (chatbot), a traditional self-service interface, or service desk agents. The Interaction determines whether the engagement is a new service order, a Change, an Incident, or a simple RFI such as knowledge, contract, chargeback information, etc.\n\n*Key Attributes*\n\nThe Interaction data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Interaction record\n* *Description:* description of the consumer needs\n* *Status:* current stage of the Interaction\n* *Opened For:* consumer who initiated the Interaction\n* *Assigned To:* name of the fulfiller: live agent name or virtual agent\n* *Opened:* date and time when the Interaction started\n* *Updated:* date and time when the Interaction record was last updated\n\n*Key Data Object Relationships*\n\nThe Interaction data object shall maintain the following relationships:\n\n* Interaction to Identity (n:1): connection to Identity for obtaining the consumer profile and contact information\n* Interaction to Order (n:1): initiates the Order as per the information provided in the Interaction\n* Interaction to Incident (1: n): provides the interface for consumers to submit their own Incidents or break-fix requests\n* Interaction to Knowledge Item (1:n): provides the interface for consumers to search for information about products and services"
+    },
+    {
+      "name": "Subscription",
+      "description": "*Purpose*\n\nThe ((Subscription)) data object represents the rights to access a service that has been provided to a consumer.\n\n<<<\n\n*Key Attributes*\n\nThe Subscription data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Subscription\n* *Status:* provides a status update to consumers on the Order status at the Subscription level, such as WIP, RFI, completed, closed, etc.\n* *Start Date:* the date on which the Subscription was created\n* *Expiry Date:* the date on which the Subscription will end\n\n*Key Data Object Relationships*\n\nThe Subscription data object shall maintain the following relationships:\n\n* Subscription to Service Offer (n:1): provides traceability between the Subscription and the Service Contract (via the Service Offer)\n* Subscription to Chargeback Contract (1:n): facilitates the various chargeback/showback calculations that are dependent on Subscription details such as its contract duration and service status\n* Subscription to Desired Product Instance (n:1): enables traceability between the consumer, their Subscription, and the Desired Product Instances; there can be multiple Subscriptions linked to a single Desired Product Instance\n* Subscription to Identity (n:1): associates an Identity as an owner of one or more Subscriptions to manage the Subscriptions\n* Subscription to Service Contract (1:1): sends the instances of Service Contracts to the Service Level functional component"
+    },
+    {
+      "name": "Product Release",
+      "description": "*Purpose*\n\n\nThe ((Product Release)) data object represents a candidate or actual release of the Digital Product. A release relates to a single Product Design. It represents a version of the Digital Product with all associated documentation and artifacts required to fully support the product, including, for example, release notes, user guides, training materials, updated Knowledge Items, etc. It must contain a set of features that are sufficient to produce an outcome aligned to the value expectations of the Digital Product.\n\n*Key Attributes*\n\nThe Product Release data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Product Release\n* *Name:* meaningful name of the Product Release\n* *Description:* description of the Product Release\n* *Status:* lifecycle status of the Product Release\n* *Version:* version of the Product Release\n* *Tags:* a Product Release can have one or more tags to further categorize and classify the release\n* *Deployment Model:* a representation of the deployable service components and their various configuration options\n* *Actual Spend:* actual spend for the development of a Product Release\n\n*Key Data Object Relationships*\n\nThe Product Release data object shall maintain the following relationships:\n\n* Product Design to Product Release (1:n): a Product Design can lead to the creation of one or more Product Releases in order to deliver the required service outcomes\n* Product Backlog Item to Product Release (n:1): a Product Backlog Item represents the changes and work performed on a specific Product Release; a Product Backlog Item should be decomposed into sub-product items which can be fulfilled within one release\n* Product Release to Product Release Blueprint (n:1): each Product Release has one associated Product Release Blueprint\n* Product Release to Defect (n:m): identified Defects (in the form of Problems/known errors) associated with the Product Release\n* Product Release to Desired Product Instance (1:n): one Product Release can be translated to one or more Desired Product Instance(s)\n* Product Release to Product Release (n:m): a Product Release is dependent on other products being available in a particular version"
+    },
+    {
+      "name": "Requirement",
+      "description": "*Purpose*\n\n\nThe ((Requirement)) data object records which functionality or non-functional conditions to meet for a product.\n\n*Key Attributes*\n\nThe Requirement data object shall have the following key data attributes:\n\n* *Id:* unique identifier of a given Requirement\n* *Name:* short description/title of a given Requirement\n* *Description:* represents the more detailed description and statements of a given Requirement\n* *Purpose:* purpose of the Requirement\n* *Type:* identifies the category of a Requirement, such as functional, security, compliance, data privacy, service level, performance, and availability\n* *Status:* status of the Requirement\n* *Reference:* reference to the related authoritative sources such as Policies, regulatory requirements, security standards, etc.\n* *Priority:* the priority of a Requirement\n* *Owner:* person or team that owns the Requirement statement\n* *Version:* version of the Requirement specification\n\n*Key Data Object Relationships*\n\nThe Requirement data object shall maintain the following relationships:\n\n* Product Backlog Item to Requirement (n:m): a Product Backlog Item is mapped to one or more Requirements (e.g., feature or user story) to track how the Requirement is fulfilled/realized\n* Requirement to Product Design (n:m): one or more Requirements will be used to define the required behavior from the Product Design\n* Requirement to Requirement (n:m): Requirements can be mapped to other Requirements (recursive and/or hierarchical)\n* Requirement to Test Case (1:n): a Requirement is traced to one or more Test Cases to ensure stated needs or conditions have been successfully delivered or met\n* Policy to Requirement (n:m): Requirements may be sourced from Policies or may reference Policies in order to remain in compliance with previously agreed Policies for an organization\n* Requirement to Portfolio Backlog Item (n:m): Requirements can be associated with one or more Portfolio Backlog Items\n* Requirement to Defect (n:m): a Defect can be associated with one or more Requirements"
+    },
+    {
+      "name": "Budget Item",
+      "description": "*Purpose*\n\n\nThe ((Budget Item)) data object is an approved investment pertaining to one or more Digital Products. All Budget Items taken together in a specific financial period comprise the approved budget for the entire Digital Product Portfolio over that time period.\n\n*Key Attributes*\n\nThe Budget Item data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the service or investment (e.g., overhead) for which the Budget Item is recorded\n* *Financial Period:* financial period for which the Budget Item is recorded\n* *Investment Type:* nature of investment (e.g., run, development, overhead)\n* *Approved Budget:* approved budget\n* *Spend:* actual spend\n* *Forecast:* estimated spend at the end of the financial period\n\n*Key Data Object Relationships*\n\nThe Budget Item data object shall maintain the following relationships:\n\n* Budget Item to Digital Product (n:1): one Budget Item shall hold budget for a single Digital Product and budget for one Digital Product may be spread across multiple Budget Items\n* Budget Item to Scope Agreement (1:n): helps track how much budget is allocated to which Scope Agreement(s)"
+    },
+    {
+      "name": "Product Backlog Item",
+      "description": "*Purpose*\n\nThe ((Product Backlog Item)) represents a work item associated with a Digital Product that when fulfilled will be associated with a Product Release.\n\nTypes of work item vary depending on development methodology and may include epics, features, stories, story tasks, fixes, enhancements, and so on. Product Backlog Items describe the full range of work and artifacts required to complete the Product Release. This includes not only code and configuration information, but also the creation of other deployable artifacts under version control such as training material, user guides, and pricing tables.\n\nA Product Backlog Item can be decomposed into a set of more granular Product Backlog Items; for example, a feature can be decomposed into user stories and related tasks. A group of Product Backlog Items can be assigned to a specific implementation phase, such as an iteration or sprint.  \n\n\n*Key Attributes*\n\nThe Product Backlog Item data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Product Backlog Item\n* *Title:* short description of the Product Backlog Item\n* *Type:* type of Product Backlog Item such as epic, feature, and story\n* *Description:* detailed description of the Product Backlog Item\n* *Status:* status of the Product Backlog Item\n* *Parent Id:* unique identifier of the parent Product Backlog Item (decomposition/refinement)\n* *Budget:* budget for the Product Backlog Item\n* *Actual Spend:* actual spend on the Product Backlog Item\n* *Start Date:* Product Backlog Item start date\n* *End Date:* Product Backlog Item completion date\n* *Size:* size of the Product Backlog Item; for example, in story points\n* *Definition of Done:* list of criteria which must be met before a Product Backlog Item is considered \"done\"\n* *Priority:* priority of the Product Backlog Item\n* *Value:* scoring of the Product Backlog Item in terms of business value\n\n*Key Data Object Relationships*\n\nThe Product Backlog Item data object shall maintain the following relationships:\n\n* Product Backlog Item to Digital Product (n:1): a Product Backlog Item belongs to one Digital Product\n* Portfolio Backlog Item to Product Backlog Item (1:n): a Portfolio Backlog Item can be decomposed into one or more Product Backlog Items (refinement of Portfolio Backlog Items)\n* Product Backlog Item to Product Backlog Item (1:n): a Product Backlog Item can be refined into one or more sub-Product Backlog Items (parent and child Product Backlog Items)\n* Product Backlog Item to Product Backlog Item (n:m): a Product Backlog Item can be dependent upon or related to other Product Backlog Items\n* Product Backlog Item to Product Release (n:1): a Product Backlog Item will be associated with one Product Release; larger Portfolio Backlog Items which cannot be delivered in one release will need to be decomposed into sub-Product Backlog Items (refinement)\n* Product Backlog Item to Product Design (n:1): a Product Backlog Item can modify and/or realize a (part of the) Product Design\n* Product Backlog Item to Source (n:m): modifications in the source code need to be linked to a Product Backlog Item (with a merge request)\n* Product Backlog Item to Defect (n:m): a Product Backlog Item can be related to one or many Defect records in order to investigate and resolve the Defects\n* Product Backlog Item to Requirement (n:m): a Product Backlog Item must be associated with one or more Requirements (such as non-functional requirements); a new or changed Product Backlog Item may require creation or modification of one or more Requirements\n* Product Backlog Item to Test Case (n:m): a Product Backlog Item can have one or more Test Cases defined in the Test functional component"
+    },
+    {
+      "name": "Service Offer Catalog",
+      "description": "*Purpose*\n\n\nThe ((Service Offer Catalog)) data object represents a set or collection of Service Offers that are grouped together as something that can be consumed by certain consumers or consumer groups.\n\n<<<\n\n*Key Attributes*\n\nThe Service Offer Catalog data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Service Offer Catalog\n* *Name:* Service Offer Catalog name used for consumers\n\n*Key Data Object Relationships*\n\nThe Service Offer Catalog data object shall maintain the following relationships:\n\n* Service Offer Catalog to Service Offer (n:m): represents the collection of Offers that comprise each Service Offer Catalog"
+    },
+    {
+      "name": "Test Case",
+      "description": "*Purpose*\n\n\nThe ((Test Case)) data object defines how to validate a particular aspect of a Product Release. It is used to document what makes a product fit-for-purpose.\n\n*Key Attributes*\n\nThe Test Case data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Test Case\n* *Name:* meaningful name for the Test Case\n* *Description:* summary or short description of the Test Case\n* *Status:* lifecycle status of the Test Case\n* *Result:* last known Test Case execution outcome\n\n*Key Data Object Relationships*\n\nThe Test Case data object shall maintain the following relationships:\n\n* Test Case to Requirement (n:m): a Test Case is associated to one or more Requirements (which are covered by the Test Case)\n* Test Case to Product Backlog Item (n:m): a Test Case can be associated to one or more Product Backlog Items\n* Test Case to Test Plan (n:m): one or more Test Cases are related to one or more Test Plans\n* Test Case to Build Package (n:m): a Build Package is validated by executing one or more Test Cases as part of the build creation\n* Test Case to Defect (1:n): a Test Case can be associated to one or more Defects that are reported as a result of this test\n* Test Case to source code (1:n): a Test Case is associated to the source code which is executed as part of verifying code changes (e.g., code quality analysis)\n* Test Case to Test Case (1:n): a Test Case can be associated to another Test Case"
+    },
+    {
+      "name": "Desired Product Instance",
+      "description": "*Purpose*\n\nThe ((Desired Product Instance)) data object specifies the deployment of a product so that it meets the deployment requirements specified in the Order or Change records. It contains the relevant fulfillment parameters that determine how to instantiate the product.\n\n*Key Attributes*\n\nThe Desired Product Instance data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Desired Product Instance\n* *Name:* name of the Desired Product Instance\n* *Type:* type of the Desired Product Instance\n* *Configuration Items:* model of the configuration of the Product Instance as a set of interconnected CIs\n* *Create Time:* date/time the Desired Product Instance was created\n* *Last Modified Time:* date/time the entry was last modified\n\n*Key Data Object Relationships*\n\nThe Desired Product Instance data object shall maintain the following relationships:\n\n* Desired Product Instance to Subscription (1:n): creates the traceability from service to Subscription\n* Desired Product Instance to Product Release (n:1): acquires all the necessary service information for fulfillment\n* Desired Product Instance to Actual Product Instance (1:1): creates traceability and enables verification of correct deployment/fulfillment\n* Desired Product Instance to Fulfillment Book (m:n): creates Fulfillment Book(s) for each Desired Product Instance(s)\n* Desired Product Instance to Resource (1:n): requests for resources needed for Order fulfillment demand\n* Desired Product Instance to Change (1:n): obtains orchestration details for Order fulfillment\n* Desired Product Instance to Desired Product Instance (n:m): the Desired Product can depend on services being delivered by other products"
+    },
+    {
+      "name": "Digital Product",
+      "description": "*Purpose*\n\n\nA ((Digital Product)) data object is an entity representing the Digital Product throughout its entire lifecycle. It is used to organize activities across all value streams.\n\nA more elaborate description of Digital Product is provided in the xref:Digital_Product[Digital Product] chapter, to include types of Digital Products, examples, and rationale for definitions as supported by this data object.\n\n*Key Attributes*\n\n* *Id:* unique product identifier\n* *Name:* descriptive, common name of the Digital Product\n* *Description:* short description of the Digital Product\n* *Product Manager:* name of the Digital Product Manager\n* *Investment Status:* status of the Digital Product; e.g., invest, divest, sustain, retired, etc.\n* *Portfolio:* portfolio to which the Digital Product belongs\n* *Business Criticality:* indication of the importance of the Digital Product for the business\n* *Security Risk:* indication of the business risk if the Digital Product is compromised\n* *Budget:* approved budget for ongoing resources, development, maintenance, and services\n* *Total Cost of Ownership (TCO):* the total cost of ownership of the Digital Product (includes all development, run, enhancement, and overhead charges for systems and shared costs)\n* *Profit/Loss:* calculated chargeback/showback against TCO for the Digital Product\n\n*Key Data Object Relationships*\n\nThe Digital Product data object shall maintain the following relationships:\n\n* Digital Product to Policy (n:m): multiple Policies might be applicable for a single Digital Product or a single Policy may be applicable for multiple Digital Products\n* Digital Product to Value Stream (n:m): traceability is maintained between Digital Products and the Value Stream it supports\n* Digital Product to Portfolio Backlog Item (1:n): one Digital Product may be related to one or more Portfolio Backlog Items\n* Digital Product to Architecture Blueprint (n:m): traceability may be maintained between one or more Digital Products and the Architecture Blueprint drawings, diagrams, and other planning documents\n* Digital Product to Scope Agreement (n:m): Digital Products may have one or more Scope Agreements associated with them\n* Digital Product to Product Design (1:n): Digital Products will have one or more Product Designs associated with each version/model of the Digital Product\n* Digital Product to Digital Product (n:m): a Product can depend on services being delivered by other Products"
+    },
+    {
+      "name": "Event",
+      "description": "*Purpose*\n\n\nThe ((Event)) data object represents an alert/notification signifying a change of state of a monitored CI or Actual Product Instance.\n\n*Key Attributes*\n\nThe Event data object shall have the following key data attributes:\n\n* *Id:* unique identifier of an Event\n* *Name:* name of an Event\n* *Category:* category of an Event (info, warning, error, etc.); aids in determining assignment and prioritization\n* *Type:* categorizing the Event to causal or symptom type\n* *Status:* current stage in the lifecycle of an Event\n* *Status Time:* time stamp for the Status attribute\n* *Severity:* severity of the Event\n* *Threshold Definitions:* definitions of the thresholds by which the Event severity is determined\n* *Assigned To:* group or person that is assigned to handle the Event\n* *Is Correlated:* is the Event correlated to other Events?\n\n*Key Data Object Relationships*\n\nThe Event data object shall maintain the following relationships:\n\n* Event to Incident (n:m): enables the connection between Incidents and Events and supports the integration lifecycle between them\n* Event to Change (1:n): associated Event is available for Change processing\n* Event to Actual Product Instance (n:m): Actual Product Instance(s) associated with the Event(s)\n* Event to Log (n:m): enables the traceability from the Events that are created to the Log object from which they originated\n* Event to Service Monitor (n:1): an event can be created/updated by a Service Monitor.\n* Event to Event (n:m): several events can correlate to the same root cause, and thus they relate to a primary event"
+    },
+    {
+      "name": "Usage Record",
+      "description": "*Purpose*\n\n\nThe ((Usage Record)) data object represents a measurement of consumption of a particular service or service component. An example Usage Record can be composed of (internal) hours, system usage (capacity, CPUs, etc.), or external supplier usage.\n\n*Key Attributes*\n\nThe Usage Record data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the service usage\n* *Usage Date From:* date from which the service usage is captured (linked to billing frequency in the Chargeback Contract)\n* *Usage Date To:* date up to which the service usage is captured (linked to billing frequency in the Chargeback Contract)\n* *Units:* transaction or consumption units\n* *Unit Type:* type of units used (CPU seconds, disk space, web transactions, etc.)\n\n*Key Data Object Relationships*\n\nThe Usage Record data object shall maintain the following relationships:\n\n* Usage Record to Chargeback Contract (n:1): every Usage Record for a Subscription is associated with a Chargeback Contract; the Chargeback Contract defines the billing rule and frequency for a Subscription\n* Usage Record to Resource (n:1): if a Resource is measuring the consumption of a dedicated Resource for the Actual Product Instance\n\nNOTE: In case of fixed-price Chargeback, no Usage Record may exist for a given Chargeback Record."
+    },
+    {
+      "name": "Service Offer",
+      "description": "*Purpose*\n\n\nThe ((Service Offer)) data object defines how a Service Offer template will be instantiated and under what terms and conditions \u2013 price, deployment, approval, workflow, service level (contract), etc.\n\n*Key Attributes*\n\nThe Service Offer data object shall have the following key data attributes:\n\n* *Id:* unique identifier for every Service Offer in the catalog\n* *Catalog Id:* identify in which catalog this Service Offer is available (from the Service Offer Catalog)\n* *Name:* description of the Service Offer for consumers to identify/search Offers\n* *Start Date:* date/time on which the Service Offer may be consumed\n* *Expiry Date:* date/time on which the Service Offer is no longer available\n* *Status:* indicates if the Service Offer is ready for consumption (e.g., draft, published, retired, etc.)\n* *Price:* if applicable, the pricing information on the service, including the type of Subscription\n* *Required Value:* mandatory options or variables linked to the service which need to be provided by the consumer to prevent issues during the fulfillment; (some of) these options or variables might not be selectable for customers but are pre-filled by the Offer itself upon creation of the Offer\n\n*Key Data Object Relationships*\n\nThe Offer data object shall maintain the following relationships:\n\n* Service Offer to Product Release Blueprint (n:1): each Service Offer is based upon the definition of one Product Release Blueprint\n* Service Offer to Order (1:n): provides Service Offer details that will help to manage Orders\n* Service Offer to Subscription (n:m): Service Offer obtains contract-related terms and conditions (pricing, service levels, etc.) from Subscription\n* Service Offer to Entitlement (1:n): determines what a consumer (human or machine) is entitled to order\n* Service Offer to Interaction (n:1): makes Service Offers available to consumers through the Consumer Experience functional component\n* Service Offer to Service Offer (n:m): Service Offers can be built and defined as a collection of more fine-grained service components or service actions"
+    },
+    {
+      "name": "Policy",
+      "description": "*Purpose*\n\n\nThe ((Policy)) data object defines and maintains a Policy to the digital organization.\n\n*Key Attributes*\n\nThe Policy data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Policy\n* *Name:* name of the Policy\n* *Description:* description/details of the Policy\n* *Applicable Geography:* to which geographies the Policy applies; e.g., certain policies could be country-specific or may have country-specific customizations\n\n<<<\n\n*Key Data Object Relationships*\n\nThe Policy data object shall maintain the following relationships:\n\n* Policy to Digital Product (n:m): multiple Policies might be applicable for a single product or service, or a single Policy may be applicable for multiple products or services\n* Policy to Architecture Roadmap Item (n:m): multiple Policies might be applicable to the Architecture Roadmap\n* Policy to Portfolio Backlog Item (n:m): multiple Portfolio Backlog Items may be sourced from Policies or may reference Policies to demonstrate compliance\n* Policy to Requirement (n:m): multiple Requirements may be sourced from Policies or may reference Policies to demonstrate compliance"
+    },
+    {
+      "name": "Chargeback Contract",
+      "description": "*Purpose*\n\n\nThe ((Chargeback Contract)) data object details the contract for financial obligations between the service consumer and provider(s) as defined at the time of Subscription. The Chargeback Contract typically defines the billing rule and billing frequency used to price a given service and is often tightly linked to the Subscription.\n\n*Key Attributes*\n\nThe Chargeback Contract data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Chargeback Contract\n* *Status:* status of the contract (active, inactive, etc.)\n* *Rule:* pricing rule captured at the time of Subscription describes the method/formula for translating the usage into chargeback; this might be as simple as a product or as complex as an algorithm depending on the kind of service and granularity of chargeback/usage required to be captured\n* *Frequency:* charging frequency to the subscriber (e.g., daily, weekly, monthly, quarterly)\n\n\n*Key Data Object Relationships*\n\nThe Chargeback Contract data object shall maintain the following relationships:\n\n* Chargeback Contract to Subscription (n:1): this relationship provides the traceability between the service rendered (represented by the Subscription) and the expected charges for those services (described in the Chargeback Contract)\n* Chargeback Contract to Chargeback Record (1:n): multiple billing records can be generated for a single Chargeback Contract as the Chargeback Record will be generated for each billing period"
+    },
+    {
+      "name": "Product Release Blueprint",
+      "description": "*Purpose*\n\n\nThe ((Product Release Blueprint)) data object provides the definition and specification of a release with all related components, dependencies, and required configurations as part of the Digital Product. It contains the description and procedures in order to activate, deploy, and operate an instantiation and its underlying components including software components and required resources. It may have many variations for a given Product Release as considerations such as environmental (development, stage, and production) or hosting (on-premise or cloud) could be specified differently. Iterative development methods may reuse a Product Release Blueprint multiple times.\n\n*Key Attributes*\n\nThe Product Release Blueprint data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Product Release Blueprint\n* *Name:* meaningful name of the Product Release Blueprint\n* *Description:* description of the Product Release Blueprint\n* *Version:* a version of the Product Release Blueprint\n* *Deployment Model:* a definition of the various parameters and configuration options (e.g., used for deployment/provisioning)\n\n*Key Data Object Relationships*\n\nThe Product Release Blueprint data object shall maintain the following relationships:\n\n* Product Release Blueprint to Pipeline (n:1): a Product Release Blueprint is created by a Pipeline\n* Product Release to Product Release Blueprint (1:n): a Product Release has one Product Release Blueprint\n* Product Release Blueprint to Build Package (n:m): multiple Build Packages, which represent the deployable content of the service components, can be deployed using the instructions contained in the Product Release Blueprints\n* Service Offer to Product Release Blueprint (n:m): a Service Offer is created based on definitions of one or more Product Release Blueprints"
+    },
+    {
+      "name": "Chargeback Record",
+      "description": "*Purpose*\n\n\nThe ((Chargeback Record)) data object represents the actual charge or showback amount to the subscriber based on the usage of subscribed services in a given time period. It is computed by the Chargeback functional component using the rules stored in the associated Chargeback Contract(s), with the input being the Usage Records collected for the period.\n\n*Key Attributes*\n\nThe Chargeback Record data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the related Chargeback Record\n* *Status:* status of the Chargeback Record (initiated, recorded, etc.)\n* *From Date:* start date of the Chargeback Record\n* *To Date:* end date of the Chargeback Record\n* *Amount:* amount to be charged for the given period\n\n*Key Data Object Relationships*\n\nThe Chargeback Record data object shall maintain the following relationships:\n\n* Chargeback Record to Chargeback Contract (1:n): indicates to which contract (and thereby to which Subscription) the Chargeback Record relates\n* Chargeback Record to Usage Record (1:n): each Chargeback Record is calculated based on all the Usage Records with which it is associated"
+    },
+    {
+      "name": "Defect",
+      "description": "*Purpose*\n\nThe ((Defect)) data object records an issue with the Product Release that should be remediated to fulfill the associated Requirements or designated as a Known Error, including unfulfilled nonfunctional requirements mandated by policy even if they were omitted from the formal requirements process. In this case defect management should include updating any missing product requirements and design. \n\n*Key Attributes*\n\nThe Defect data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Defect\n* *Title:* short description of the main issue discovered\n* *Description:* description of the Defect\n* *Status:* status of the Defect\n\n*Key Data Object Relationships*\n\nThe Defect data object shall maintain the following relationships:\n\n* Defect to Test Case (n:1): a Defect can be associated with the Test Case that detected the Defect\n* Defect to Product Release (n:m): a Defect can be associated with one or more Product Releases\n* Problem to Defect (1:n): a Problem (or known error) may be the source for submitting one or more Defects (or updating existing ones)\n* Defect to Product Backlog Item (1:n): a Defect is added to the Product Backlog as a Product Backlog Item (for fixing the Defect)\n* Defect to Requirement (n:m): a Defect can be associated with one or more Requirements"
+    },
+    {
+      "name": "KPI",
+      "description": "*Purpose*\n\n\nThe ((KPI)) data object is the definition of an objective that is measured, its requested thresholds, and the exact mathematical method in which measurement data items are used in order to calculate the KPI measurements.\n\n*Key Attributes*\n\nThe KPI data object shall have the following key data attributes:\n\n* *Id:* unique identifier of a KPI\n* *Name:* name of the KPI\n* *Timestamp:* time the KPI was measured\n* *Metric:* the definition of the data collected as input for the metric calculation\n* *Algorithm:* the exact algorithm for calculating the KPI\n\n*Key Data Object Relationships*\n\nThe KPI data object shall maintain the following relationships:\n\n* KPI to Service Contract (1:n): associates the measure with a particular contract"
+    },
+    {
+      "name": "Change",
+      "description": "*Purpose*\n\n\nThe ((Change)) data object includes details of a proposed Change to one or more CIs.\n\n*Key Attributes*\n\nThe Change data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Change record\n* *Title:* title of the Change\n* *Description:* description of the Change\n* *Category:* classify and define the type (emergency, standard, normal, etc.) of Change requested; each category has its own lifecycle\n* *Approval Status:* current status of the Change approval\n* *Risk:* the probability that the Change could cause harm or loss, or affect the ability to achieve objectives\n* *Planned Start Time:* date/time when the Change implementation is planned to start\n* *Planned End Time:* date/time that Change implementation is planned to end\n* *Assigned To:* actor that is assigned to implement the Change\n\n*Key Data Object Relationships*\n\nThe Change data object shall maintain the following relationships:\n\n* Change to Order (1:n): receives Change request and Change request status\n* Change to Desired Product Instance (1:n): acquires relevant information about the Desired System(s)\n* Change to Pipeline (n:1): the Pipeline supplies the Change Orders with information needed to instantiate the service\n* Change to Change (n:m): a Change can depend on other Changes that have been delivered, or it can be decomposed into a number of more fine-grained Changes\n* Incident to Change (n:1): tracks the Incident(s) caused by the Change\n* Change to Incident(1:n): tracks the Incidents that needs emergency Changes to fix the issues\n* Problem to Change(1:n): to implement a fix to the issue that is documented by the Problem\n\nChange data between the Order, Desired System, and the Change must manage the Change lifecycle state."
+    },
+    {
+      "name": "Cost Model",
+      "description": "<<<\n\n*Purpose*\n\n\nThe ((Cost Model)) data object defines the way a Digital Product accounts for its cost pertaining to delivered services.\n\n*Key Attributes*\n\nThe Cost Model data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Cost Model\n* *Name:* descriptive name for the Cost Model\n* *Description:* text description detailing the purpose and principles of construction of the Cost Model\n* *Status:* indicates if the Cost Model is in use, depreciated, or experimental\n* *Version:* current version of the model (models evolve over time)\n* *Calculation:* formula for calculating cost\n* *Resource Type:* type of resource considered (hardware, software, HR, or external service &#8211; IaaS, PaaS, SaaS)\n* *Resource Id:* identification of the Resource that will incur cost charges\n* *Resource Unit of Work:* the most granular element for which a cost is charged; e.g., hours, GBytes, CPUs)\n* *Cost per Unit of Work:* monetary amount per unit of work (e.g., _x_ euros per gigabyte of storage)\n* *Time Period:* time span for which the cost per unit of work has been calculated\n\n*Key Data Object Relationships*\n\nThe Cost Model data object shall maintain the following relationships:\n\n* Cost Model to Chargeback Record (1:n): a \"`live`\" Cost Model informs the Chargeback Record of the cost per unit of work; for a basic service (i.e., not a composite of other services), the Chargeback Record will multiply the cost per unit of work of the Resource underlying the service by the Usage data from its associated Usage Record\n* Cost Model to Resource: (1:n): the Cost Model must be structured by the various Resource types used in IT"
+    },
+    {
+      "name": "Runbook",
+      "description": "*Purpose*\n\n\nThe ((Runbook)) data object is a routine compilation of the procedures and operations which the administrator or operator of the system carries out. A Runbook can be either a manual process or an automated script.\n\n*Key Attributes*\n\nThe Runbook data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Runbook\n* *Description:* description of the Runbook\n* *Category:* aids in determining assignment and prioritization\n* *Execution Time:* date/time the Runbook\u00a0 was last executed\n\n*Key Data Object Relationships*\n\nThe Runbook data object shall maintain the following relationships:\n\n* Actual Product Instance to Runbook (n:m): track Runbooks and the Actual Product Instance(s) with which they are associated\n* Event to Runbook (n:m): an Event is related to one or more Runbooks used to resolve the Event\n* Incident to Runbook (n:m): an Incident is related to one or more Runbooks used to resolve the Incident"
+    },
+    {
+      "name": "Service Contract",
+      "description": "*Purpose*\n\n\nThe ((Service Contract)) data object describes the service characteristics and supports service measurement tracking, governance, and audit. Service Contracts can be related to logical services as well as physical services. Service Contracts related to logical services are known as Service Contract templates, while Service Contracts related to physical services are known as Service Contract instances. Each Service Contract data object is comprised of two main parts: the General Contract definitions (_aka_ the header) and the SLOs (the line items), which also enable the nesting of other Service Contracts that define service levels for different aspects of the service. These lines may need to be detailed due to the service being composed of multiple components, because there are multiple providers involved, or to cover different areas of service levels.\n\n*Key Attributes*\n\nThe Service Contract data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Service Contract\n* *Name:* name of the Service Contract\n* *Type:* type of the Service Contract (SLA, OLA, UC)\n* *Provider:* provider of the service\n* *Consumer:* consumer of the service\n* *Start Date:* start date/time of the Service Contract\n* *End Date:* end date/time of the Service Contract\n* *Support Calendar:* contracted support hours of the service\n* *Adherence Calculation Periodicity:* service measurement calculation period\n* *Maintenance Window:* service maintenance timeframes/blackout periods\n\n*Key Data Object Relationships*\n\nThe Service Contract data object shall maintain the following relationships:\n\n* Incident to Service Contract (n:m): the service level which applies to an Incident is dependent on the related Service Contract(s)\n* Actual Product Instance to Service Contract (1:n): relationships to Actual Product Instance(s) are maintained and updated to ensure component and data object traceability in the value stream\n* Service Contract to KPI (n:m): KPIs will track the measurements associated with Service Contracts; Service Contracts will have multiple KPIs\n* Subscription to Service Contract (1:1): once a Subscription is instantiated, it also triggers the instantiation of a Service Contract instance from the Service Contract template"
+    },
+    {
+      "name": "Problem",
+      "description": "*Purpose*\n\n\nThe ((Problem)) data object defines a Problem and manages the Problem lifecycle.\n\n*Key Attributes*\n\nThe Problem data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Problem\n* *Title:* title of the Problem\n* *Category:* aids in determining assignment and prioritization\n* *Subcategory:* second level of categorization, following the Category attribute\n* *Description:* description of the Problem\n* *Status:* current stage in the lifecycle of a Problem\n* *Status Time:* time stamp for the Status attribute\n* *Assigned To:* group or person that is assigned to fix the Problem\n\n*Key Data Object Relationships*\n\nThe Problem data object shall maintain the following relationships:\n\n* Problem to Change (1:n): enables the relation of a Change record that is created when Problem resolution requires a Change\n* Problem to Portfolio Backlog Item (1:1): ensures a Portfolio Backlog Item is created for Problems requiring a future fundamental/big fix/enhancement to the Digital Product\n* Problem to Defect (1:n): enables the creation of Defects when emergency/specific fixes require development\n* Problem to Knowledge Item (n:m): enables the creation of known error(s) (Knowledge Items) when the root cause of a Problem is identified\n* Problem to Actual Product Instance (n:m): Problem records are mapped to the affected Actual Product Instance(s)\n* Incident to Problem (n:m): connection between Incidents that are converted to Problems to permanently address severe/repeating Incidents"
+    },
+    {
+      "name": "Entitlement",
+      "description": "*Purpose*\n\n\nThe Entitlement data object is a set of attributes that grants or denies access to Service Offers, Digital Product Instances, and associated resources as per the defined Entitlements, such as Entitlement by organization, department, location, group, employee band, user profile, and country.\n\n*Key Attributes*\n\nThe Entitlement data object shall have the following key data attributes:\n\n* *Id:* unique identifier for every Entitlement type\n* *Type:* whether the Entitlement can only be viewed or ordered\n\n*Key Data Object Relationships*\n\nThe Entitlement data object shall maintain the following relationships:\n\n* Entitlement to Service Offer (n:1): provides the Entitlement policy that needs to be attached to the Service Offer for validation\n* Entitlement to Identity (n:m): indicates what Identities have the given Entitlement"
+    },
+    {
+      "name": "Strategic Theme",
+      "description": "*Purpose*\n\n\nThe ((Strategic Theme)) data object is a statement of direction and priorities that summarize Strategic Objectives to provide business context for portfolio decision-making.\n\n*Key Attributes*\n\nThe Strategic Theme data object shall have the following key data attributes:\n\n* *Id:* unique identifier; e.g., number of the Strategic Theme\n* *Name:* descriptive name of the Strategic Theme\n* *Description:* description/details of the Strategic Theme\n\n*Key Data Object Relationships*\n\n* Strategic Theme to Strategic Objective (n:m): a Strategic Theme may contribute to the creation of many strategic initiatives; a strategic initiative could be created to address objectives associated to more than one Strategic Theme"
+    },
+    {
+      "name": "Resource",
+      "description": "*Purpose*\n\n\nThe ((Resource)) data object represents an asset or other entity that is limited in nature. It can be allocated to a Digital Product or it can be unallocated.\n\n*Key Attributes*\n\n* *Id:* unique identifier for each Resource\n* *Type:* describes the type of each Resource pool\n* *Status:* record if the Resource is available\n\n*Key Data Object Relationships*\n\nThe Resource data object shall maintain the following relationships:\n\n* Resource to Desired Product Instance (n:1): indicates if a Resource is allocated to a given Product Instance\n* Resource to Usage Record (1:n): provides Resource usage details for cost computation"
+    },
+    {
+      "name": "Knowledge Item",
+      "description": "*Purpose*\n\n\nThe ((Knowledge Item)) data object contains information to be used by both operators and the consuming business as structured searchable content managed and maintained.\n\n*Key Attributes*\n\nThe Knowledge Item data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Knowledge Item\n* *Title:* title of the Knowledge Item\n* *Status:* for example, draft, revise, published, review, archived\n* *Author Id:* unique identifier of the responsible author\n* *Publish Date:* date/time on which the item is available for publication\n* *Expiry Date:* date/time on which the item is no longer visible\n* *Body:* body text, video, or any other content that is published\n\n*Key Data Object Relationships*\n\nThe Knowledge Item data object shall maintain the following relationships:\n\n* Knowledge Item to Problem (n:m): if a link to a Problem exists, the Knowledge Item will need changing when a Problem is (partly) resolved\n* Knowledge Item to Interaction (n:m): one or more Knowledge Items can be related to an Interaction when a consumer searches for knowledge during a self service experience\n* Knowledge Item to Incident (n:m): one or more Knowledge Items can be related to an Incident as part of the Incident resolution\n* Knowledge Item to Knowledge Item (n:m): knowledge can be linked if related"
+    }
+  ],
+  "value_streams": [
+    {
+      "name": "Agree to Service Offer",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Agree to Service Offer`\" is to get agreement from the customer to the terms and conditions of the Service Contract."
+    },
+    {
+      "name": "Select an Offer",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Select an Offer`\" is to help the customer to select the Digital Product Service Offers(s) best suited to their needs."
+    },
+    {
+      "name": "Publish Service Offer",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Publish Service Offer`\" is to activate or release the Service Offer so that it can be ordered by consumers."
+    },
+    {
+      "name": "Plan Product Release",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Plan Product Release`\" is to plan all development and testing activities required for creating the Product Release. Multiple teams may be needed, and different development methodologies may be used. This value stream stage is revisited as it oversees the other value stream stages in this value stream to cater for changes in the planning and iterations of the Design & Develop value stream stage.\n\n<<<"
+    },
+    {
+      "name": "Define Backlog Mandates",
+      "description": "The purpose of the value stream stage \"`Define Backlog Mandates`\" is to determine if there are any mandates or directives that will impact the Product Portfolio, and to ensure mandates are clearly defined in backlog items and related in Scope Agreements. This should include a review of the existing portfolio and managed service provider agreements. Portfolio rationalization to balance the portfolio should be completed regularly and may generate backlog items that are bundled into Scope Agreements. Upon approval to proceed on a Scope Agreement, initial funding is allocated to the Explore value stream to identify concerns specific to a Digital Product and determine feasibility. The deliverables for this value stream stage are refined Scope Agreements to reflect mandates and defined Architecture Roadmap Items."
+    },
+    {
+      "name": "Refine Product Backlog",
+      "description": "The purpose of the value stream stage \"`Refine Product Backlog`\" is to translate a Scope Agreement into smaller pieces of work that can be assigned to product level features and linked to the product backlog. This includes organizing assigned backlog items into work packages and adjusting the Scope Agreement, business case, and budget as needed. The deliverables for this value stream stage are established Architecture Roadmap Items.\n\n<<<"
+    },
+    {
+      "name": "Design & Develop",
+      "description": "<<<\n*Description*\n\nThe purpose of the value stream stage \"`Design & Develop`\" is to analyze the requirements, create (or update) the design artifacts, and develop the changes (and associated Test Cases) for the Product Release. This includes the coding and configuration of software and related infrastructure (e.g., infrastructure as code).\n\nThis value stream stage covers the development of the changes that are part of the new release of the Digital Product based on the requirements, architecture boundaries, and policies set by the organization. In addition, requests might be needed to cater for setting up a development environment for the developers."
+    },
+    {
+      "name": "Diagnose Issue",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Diagnose Issue`\" is to prepare the best/quickest course of action to retain or restore normal operations. Further diagnosis can be performed to identify the root cause(s) of a potential or detected issue."
+    },
+    {
+      "name": "Propose Investments",
+      "description": "The purpose of the value stream stage \"`Propose Investments`\" is to prioritize a list of opportunities and associated Scope Agreements. The prioritization should be based on a scoring method that considers business value, risk, costs, time, and resource availability. Scope Agreements are evaluated to determine if there is already a solution in the Product Portfolio that can be used or modified to satisfy the business need. If it is determined that there is not an existing solution and the new demand is in alignment with the digital strategy, the Scope Agreement is assessed against other work in the Portfolio Backlog and prioritized accordingly. The prioritization criteria should also consider factors like urgency and the impact of opportunities. The deliverable for this value stream stage is updated Scope Agreements with clarifications discovered during a prioritization of opportunities."
+    },
+    {
+      "name": "Plan & Approve Deployment",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Plan & Approve Deployment`\"` is to create a deployment plan for a Digital Product and, based on this plan, to sign it off with all relevant stakeholders.\n\nThe details of the plan and the extent of approval required depends on the complexity of the deployment.\n\n<<<"
+    },
+    {
+      "name": "Finalize Roadmap & Scope Agreement",
+      "description": "The purpose of the value stream stage \"`Finalize Roadmap & Scope Agreement`\" is to assign work and begin to conduct planning meetings on a regular cadence. Stakeholder buy-in and agreement to the Release roadmap and outcomes must be obtained. This includes setting up tracking and reporting on progress. The deliverables for this value stream stage are an approved Architecture Roadmap and outcomes."
+    },
+    {
+      "name": "Validate Deployment",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Validate Deployment`\" is to ensure that all aspects of the deployment activities were correctly executed. This includes checking that the Product Instance is indeed running and configured according to plan, and that the monitoring and documentation associated is configured and made available."
+    },
+    {
+      "name": "Gather Influencers",
+      "description": "The purpose of the value stream stage \"`Gather Influencers`\" is to bring together inputs for a planning cycle. Typical inputs include: consumer demand, improvement ideas, new technology opportunities, technology lifecycle events (e.g., end-of-life), and any known policy (legal and regulatory demands) or budget constraints for the Digital Product Portfolio. Other inputs may include an internal and/or external environmental scan to identify strengths, weaknesses, opportunities, and threats. Discussion with the business is centered on Digital Product value delivery for consumers and corresponding policy requirements. The deliverable for this value stream stage is new or updated Strategic Themes and/or Strategic Objectives.\n\nAn important part of this stage is to manage the strategic roadmap of the Digital Enterprise. Throughout the IT4IT Value Streams, this roadmap will be refined from the Strategic intent to the Architecture Roadmap to the Digital Product Roadmap to the Release Roadmap.\n\n<<<\n\n\n\n\n\n<<<"
+    },
+    {
+      "name": "Fulfill Deployment",
+      "description": "*Description*\n\n\nThe purpose of the value stream stage \"`Fulfill Deployment`\" is to execute the Fulfillment Orchestration when the change window for deployment is open. The Fulfillment Orchestration is documented in the change records and can be coded as part of the Product Release to automate the Fulfillment Orchestration."
+    },
+    {
+      "name": "Detect Issue",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Detect Issue`\" is to detect issues in an Actual Product Instance or system that has caused or may cause degradation of the service or breach the agreed service levels, then to prioritize and assign them for further diagnosis in a structured and repeatable manner."
+    },
+    {
+      "name": "Define Service Offer",
+      "description": "<<<\n\n*Description*\n\nThe purpose of the value stream stage \"`Define Service Offer`\" is to obtain the Service Offer information from the Integrate value stream and to plan the creation and publication of Service Offers to Consumers. Offers can also represent the consumption of cloud services making the Service catalog an Aggregation catalog between their own and cloud services; planning should take place to identify which cloud Service Offers would be made available."
+    },
+    {
+      "name": "Prioritize Backlog Items",
+      "description": "The purpose of the value stream stage \"`Prioritize Backlog Items`\" is to refine qualified Portfolio Backlog Items and mandates for new or existing Digital Product investment decisions. The budget allocated in the Evaluate value stream for the Product Portfolio is used to explore Digital Product ideas and determine feasibility. This should include ensuring that scoped Product Backlog Items deliver value, mitigate risks, and meet governance criteria (technology, security, reliability, supportability, etc.). The deliverables for this value stream stage are a Scope Agreement with prioritized Product Backlog Items; scope and timing refined.\n\n\n\n\n\n<<<\n\n\n<<<"
+    },
+    {
+      "name": "Subscribe to Service Offer",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Subscribe to Service Offer`\" is to make the Actual Product Instance, as result of the Order and Desired Product Instance, available to the customer, in such a way that the customer is able to consume the Digital Product."
+    },
+    {
+      "name": "Accept & Publish Release",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Accept and Publish Release`\" is to accept the Product Release as a candidate for deployment into production. The required change authority, such as the Product Manager, accepts the Product Release for deployment and/or release into production. The Product Manager accepts the Product Release after engaging with relevant stakeholders, which includes reviewing test results to accept or reject the list of remaining Defects, and reviewing the collateral produced. In a DevOps model, Operations has been participating all along but at this point an approval is given for the Product Release to be deployed into production.\n\nThis value stream stage ensures only validated and approved release packages can be deployed into production. The release package is tagged and secured to prevent any modification at a later stage (e.g., to prevent unauthorized changes being made)."
+    },
+    {
+      "name": "Resolve Issue",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Resolve Issue`\" is to execute the (prepared) course of action to retain, restore, and confirm normal service operations."
+    },
+    {
+      "name": "IT4IT Value Streams",
+      "description": "The IT4IT Value Streams, as shown in <<fig-it4it_value_streams>>, are integrated streams of capabilities within the Architecture Reference Model. They support a holistic lifecycle approach for the planning, creation, delivery, modification, operation, support, and retirement of a Digital Product, combining all of the necessary capabilities to deliver value and support to the dependent parts of the Digital Product lifecycle.\n\n\n\nDespite being highly integrated, value creation with regards to Digital Products requires a specific set of capabilities, functions, processes, and data per value stream. In the following sections therefore, for every value stream, the delivered value, main stakeholder(s), a set of scenarios and value stream stages are described in more detail. Value streams interact or depend on other value streams to support the Digital Product throughout the entire lifecycle."
+    },
+    {
+      "name": "Operate",
+      "description": "*Overview*\n\nThe value stream \"`Operate`\", as shown in <<fig-operate_value_stream>>, monitors and ensures that the availability and performance of Actual Product Instances are within the boundaries of their agreed Service Contract and Key Performance Indicator (KPI) targets. The scope of this value stream includes managing any compliance and security aspects of running Digital Product Instances and underlying systems that may result from deployment and/or fulfillment. The IT4IT Standard describes how to achieve this using integrated, automated, or fully autonomous data flows between the event monitoring (Event, Incident, Change, Configuration, and Problem Management) functions of the digital services. In addition, the data flows may be designed to be reactive, proactive, or predictive, and include a retrospective.\n\nThe Operate value stream delivering the Actual Product Instance is operated in a sustainable way within the agreed terms and conditions of a Service Contract.\n\n*Key Stakeholder*\n\nThe primary stakeholder of the Operate value stream is the Consumer, who can use an Actual Product Instance or system within the boundaries of the Service Contract.\n\n*Value*\n\nThe outcome of the Operate value stream is to ensure that the Actual Product Instance operates, and can be consumed as agreed in the terms of the Service Contract.\n\n*Cross-Value Stream Dependencies*\n\nThe Operate value stream depends on:\n\n* Deploy:\n** Actual Product Instances can be enabled, changed, or disabled by the deployment of the Product Release\n* Consume:\n** Actual Product Instances can be enabled, changed, or disabled by the fulfillment of the Service Offer\n** Consumption of a Service Offer can result in an Incident that needs to be handled in the Operate value stream\n\nValue streams that depend on the Operate value stream are:\n\n* Evaluate:\n** Improvements start with drivers that are expected to arise from all seven value streams\n+\nAll value streams will capture data to ensure the quality of the Digital Product will meet the requirements. Quality is an aspect of each task within each value stream. The Evaluate value stream uses data produced in all value streams to evaluate drivers.\n* Integrate:\n** Problems related to Actual Product Instances can require a fix from development (system defect)\n* Consume:\n** Fulfillment feedback of a Service Offer that resulted in an Incident and needed to be handled in the Operate value stream"
+    },
+    {
+      "name": "Deploy",
+      "description": "*Overview*\n\nThe value stream \"`Deploy`\", as shown in <<fig-deploy_value_stream>>, is installing a Product Release into production. It can also imply the removal, disposal, or updating of an existing installed Product Release, so it is made available or unavailable to the customer. Many possible strategies for deploying a Product Release can be scenarios within the Deploy value stream; for example, deployment to a targeted audience, or deployment using a dark launch in which functionality is not directly released to consumers. If the user requirements and/or the characteristics of the Digital Product demand that the installed Product Release is improved, released, and deployed frequently, a drive to automate these value streams can emerge. To comply with regulatory requirements, organizations can require approvals and an audit trail of all the Changes made in production environments. The Deploy value stream ensures that all changes are tracked and related to a specific Product Release.\n\n<<<\n\nThe Deploy value stream delivers the initial deployment, update, or removal of an Actual Product Instance, and will put the Service Contract into operation.\n\n\n*Key Stakeholder*\n\nThe main stakeholder of the Deploy value stream is the Product Manager, who can authorize deployment of Actual Product Instances to the customer in the production environment.\n\n*Value*\n\nThe outcome of the Deploy value stream is that new Product Releases can be installed safely without causing unexpected outages to the current Actual Product Instances in use.\n\n*Cross-Value Stream Dependencies*\n\nThe Deploy value stream depends on:\n\n* Integrate:\n** Provides approved Product Releases that require deployment to the production environment\n* Consume:\n** Delivers a foundation to work on, as an Order can be used to fulfill the underlying setup of a needed production environment\n\nValue streams that depend on the Deploy value stream are:\n\n* Evaluate:\n** Improvements start with drivers, that are expected to arise from all seven value streams\n+\nAll value streams will capture data to ensure that the quality of the Digital Product will meet the requirements.\n* Release:\n** Deploy a context in the form of an Actual Product Instance in which the Service Offer can be consumed and supported\n* Operate:\n** Actual Product Instances can be enabled, changed, disabled, or removed by the deployment of the Product Release"
+    },
+    {
+      "name": "Explore",
+      "description": "*Overview*\n\nThe value stream \"`Explore`\", as shown in <<fig-explore_value_stream>>, is performed on the Scope Agreements developed in the Evaluate value stream. It ensures that all planned and accepted Portfolio Backlog Items are further detailed, budgeted, and sourced for Digital Products. This value stream continuously explores new features and/or future directions of a Digital Product aligned with strategic direction and business needs. It ensures that the Product Design evolves to facilitate innovation and optimize business outcomes.\n\nDigital Product Portfolio Backlog Items for investigating a new idea, optimizing existing ideas, or retirement may be resolved by different funding, management, reporting, and contractual obligations for various types of consumers. Differences in budgeting, technology, contracts, business domains, security, or organizational/management structures will influence the portfolios required for an organization.\n\nThe Explore value stream is intended to be executed in quick cycles to validate release iterations. The Portfolio Backlog Items should include the generation of a proof-of-concept, conceptual service, or Minimum Viable Product (MVP) with the high-level architectural attributes and activities to begin gathering requirements for the build stage.\n\nThe Explore value stream stage ensures that the allocation of resources, budget, and phases for Digital Product releases remain aligned with agreed, planned, and accepted Portfolio Backlog Items and Architecture Blueprints. The primary stakeholder of this value stream is a Product Manager who approves Scope Agreements and release plans for Digital Products.\n\nThis value stream can be triggered by a changed Scope Agreement.\n\n\n*Key Stakeholder*\n\nThe primary value stream stakeholder of the Explore value stream is the Product Manager. The Product Manager is responsible for the development and success of a Digital Product for an organization. Product Managers own the business strategy, manage the requirements, and launch features for a product. The Product Manager coordinates the work done by other functions, including: Business Relationship Manager, Architect, Strategist, Technologist, Business Owners, and DevSecOps.\n\n<<<\n\n*Value*\n\nThe outcome of the Explore value stream is an accepted and planned Product Backlog with a detailed Scope Agreement, Release Roadmap, and resource allocation. During the Explore stages, Scope Agreements are refined to include product specific details. The value is a Digital Product roadmap with allocated resources.\n\n*Cross-Value Stream Dependencies*\n\nThe Explore value stream depends on:\n\n* Evaluate:\n** Delivers qualified, as accepted and planned, Portfolio Backlog Items that will be used to realize the Digital Product and refine the Architecture Blueprint(s) (all product lifecycle stages, scaling and maturing the product, as well as retracting/retirement) and necessary changes to the Enterprise Architecture and Strategic Themes according to the Architecture Roadmap Items\n* Integrate:\n** Provides information on the progress of the Scope Agreement during execution back to the Explore value stream to enable governance on progress and planned dependencies with other Scope Agreements\n** If an agreed Scope Agreement cannot be met, the Explore value stream is responsible for changing the Scope Agreement; e.g., change the covered Portfolio Backlog Items (to include more or go for less), change the time or budget, or change the sourcing party\n\nValue streams that depend on the Explore value stream are:\n\n* Evaluate:\n** Improvements start with drivers, that are expected to arise from all seven value streams\n+\nAll value streams will capture data to ensure that the quality of the Digital Product will meet the requirements\n* Integrate:\n** Will receive an approved Scope Agreement together with an agreed set of Product Backlog Items to start work on a Product Release"
+    },
+    {
+      "name": "Integrate",
+      "description": "<<<\n*Overview*\n\nThe value stream \"`Integrate`\", as shown in <<fig-integrate_value_stream>>, creates a new Product Release. It covers the planning, design, development (or configuration), and testing of a new Product Release (in non-production environments), and makes the Product Release available for deployment and release into production. A new Product Release can also be related to an emergency fix needed to resolve a production issue (such as resolving vulnerabilities and critical bugs).\n\nThe Integrate value stream covers the creation and modification of all types of Digital Products such as custom-build software, configuration of SaaS applications, Commercial Off-The-Shelf (COTS) software packages, PaaS platforms, Infrastructure as a Service (IaaS) products, etc. This value stream is not limited to application development, but also subject to the development and maintenance of infrastructure products (and platforms).\n\nWork is initiated and managed in the Product Backlog (and related team backlogs), which can receive demand signals from consumer or business stakeholders (e.g., new features or business requirements), or from other functional components such as Portfolio Backlog Management, Policy Management, and Problem Management. This may take the form of an approved Portfolio Backlog Item, or may be a smaller-grained signal such as an individual feature, user story, Defect, or Problem.\n\nThe Integrate value stream continuously pulls work from the Product Backlog based upon various triggers and inputs; such as:\n\n* New features and requirements raised by a consumer (or a business stakeholder) and/or other product teams\n* New or modified non-functional requirements such as those related to Service-Level Objectives (SLOs), security, risk, and compliance\n* New portfolio epics from the portfolio backlog which need to be refined into Product Backlog Items\n* New versions, updates, or fixes provided by the vendor (e.g., software updates and patches) and/or other technology refresh activities\n* Problems detected in operational environments (e.g., functional issues, performance issues, etc.)\n* Emergency changes to resolve major incidents and/or mitigate major risks (e.g., security issues and vulnerabilities)\n\n<<<\n\nThe Integrate value stream delivers the Product Release (for a new or modified product) which is packaged for immediate or future deployment through the Deploy value stream.\n\nNote that although the stage is shown as a linear process, the actual work in the value stream consists of multiple iterations, continuous cycles, and flow of work with feedback loops (e.g., Continuous Integration/Continuous Delivery (CI/CD) and continuous testing, etc.).\n\n*Key Stakeholder(s)*\n\nThe\u202ftypical key stakeholders involved in the Integrate value stream are the Product Manager and associated Development Teams (also referred to as Product Teams, or DevOps Teams if Development and Operations are combined into one team), responsible for the planning, design, creation, and testing of a Product Release.\n\nOther key stakeholders involved are business stakeholders and customer representatives involved in defining business needs (voice of the customer), validating (and testing) the product, and those who ultimately benefit from the value created by using the product.\n\n*Value*\n\nThe outcome of the Integrate value stream is a new Product Release, accepted and ready for deployment and release into production. This is a release for a new or existing Digital Product which provides additional value (and/or reduced risk) once made available and used by consumers in production, as a result of:\n\n* New features (e.g., providing additional value by fulfilling new consumer needs)\n* Non-functional improvements (e.g., improving performance, improve user experience, compliance, security, availability, improved resilience, etc.)\n* Reducing technology debt (and reducing risks), such as those related to technology upgrades/patches and code quality improvements\n* Resolving issues/problems (e.g., improve reliability, reduce Incidents in production, improve performance, etc.)\n* Reduce costs (e.g., improve utilization of resources, etc.)\n\n<<<\n\n*Cross-Value Stream Dependencies*\n\nThe Integrate value stream depends on:\n\n* Explore:\n** Delivers Portfolio Backlog Items and an approved Scope Agreement to start creating or updating the Product Backlog\n** If the agreed Scope Agreement cannot be met, the Explore value stream is responsible for changing the Scope Agreement within the boundaries of the Architecture Roadmap and Product Portfolio; for example, to allocate more time or a higher budget\n** Delivers an updated product vision and high-level roadmap\n* Consume:\n** Deliver the environments to work on, as a request can be used to fulfill the provisioning of a needed development, test, and staging environment\n* Deploy:\n** Deployment of the Product Release into a production environment\n* Operate:\n** Delivers an inflow for Defects, as Problems related to Actual Product Instances may require a fix (or patch) to be created through the Integrate value stream\n\n\nValue streams that depend on the Integrate value stream are:\n\n* Evaluate:\n** The Evaluate value stream uses all lifecycle information from all value streams to identify potential improvements in the product (and/or way of working)\n* Explore:\n** Provides development progress and team capacity\n+\nThe status of the Product Backlog Item is fed back so it can be taken into account when planning the Portfolio Backlog Items for sourcing.\n** If an agreed Scope Agreement cannot be met, the Explore value stream is responsible for changing the Scope Agreement; for example, by changing the covered Portfolio Backlog Items (to include more or go for less), changing the time or budget, or changing the sourcing party\n* Deploy:\n** Provides the approved Product Release, which in turn triggers the deployment scheduling of the Product Release to the production environment\n* Release:\n** Due to a new Product Release, one or more Service Offers need to be modified (or created) to make the new Product Release available for consumption\n* Operate:\n** The Operate value stream depends upon the development of operations features, such as monitoring (and observability), logging, and automated remediation Runbooks\n+\nThe Integrate value stream needs to develop the required functionality to manage the product in an operational environment."
+    },
+    {
+      "name": "Consume",
+      "description": "*Overview*\n\nThe value stream \"`Consume`\", as shown in <<fig-consume_value_stream>>, manages the lifecycle of consuming a Digital Product. Digital Products are consumed as services and the lifecycle is managed as a Subscription to the service.\n\nThe ((Consume)) value stream covers the entire set of activities of a consumer, from selecting a Service Offer, ordering the service, fulfillment of the service, getting support, and status on the service.\n\nThe consumer can be a person internal to the business or an external customer. The Consumer can also be a system actor that on behalf of an organization consumes the service.\n\nThe Consume value stream ensures the ordered Desired Product Instance will be delivered as an Actual Product Instance within the agreed terms. The value stream is responsible for all activities needed to deliver the Actual Product Instance(s) successfully or provide support for them to Consumers.\n\nIf ordered, the Consume value stream will create or update the Service Contract. To increase its delivered value and identify areas for improvement, the value stream will also measure the consumption of the Service Contract, and assess the ongoing needs of the stakeholder. These actions support the offering, deployment, and monitoring of the Actual Product Instance, ensuring commitment to the Service Contract.\n\n\n*Key Stakeholder*\n\nThe main stakeholder of the Consume value stream is a customer and/or consumer (human or system actor) in need of a Digital Product.\n\n*Value*\n\nThe outcome of the Consume value stream is to have customers able to locate desired Digital Product service offerings, and obtain them in a timely manner as deployed and instantiated Digital Products that will be supported by the Operate value stream, according to a Service Contract.\n\n<<<\n\n*Cross-Value Stream Dependencies*\n\nThe Consume value stream depends on:\n\n* Release:\n** Offers are based on releases, and can only be activated after deployment of the release\n** The Consume value stream feeds the result of the deployment back into the Release value stream stage for reporting\n* Operate:\n** Fulfillment feedback of a Service Offer that resulted in an Incident and needed to be handled in the Operate value stream\n\nValue streams that depend on the Consume value stream are:\n\n* Evaluate:\n** Improvements start with drivers, that are expected to arise from all seven value streams\n+\nAll value streams will capture data to ensure that the quality of the Digital Product will meet the requirements.\n* Integrate:\n** A request can be used to fulfill the setup of a test or build environment\n* Deploy:\n** A request can be used to fulfill the underlying platform setup of a needed production environment\n* Operate:\n** Actual Product Instances can be enabled, changed, or disabled by the fulfillment of the Service Offer\n** Consumption of a Service Offer can result in an Incident that needs to be handled in the Operate value stream"
+    },
+    {
+      "name": "Evaluate",
+      "description": "*Overview*\n\nThe value stream \"`Evaluate`\", as shown in <<fig-evaluate_value_stream>>, contributes to the business strategy and portfolio planning activities. It provides a blueprint for optimizing products, services, and investment Portfolio Management. This value stream is focused on the continuous assessment and evaluation of the entire Digital Product Portfolio to optimize co-creation and alignment of business and technology Strategic Objectives.\n\nMany organizations have portfolio processes and solutions in place but suffer from the following limitations:\n\n* Poor data quality and consistency\n* No holistic portfolio view across the enterprise\n* Inconsistent Portfolio, Service, and Product Management\n* Poor tracking and correlation of the product lifecycle\n\nOrganizations need accurate and point-in-time information to understand the inter-relationships and inter-dependencies required to truly orchestrate all the moving parts of Digital Products in ways that can help support business objectives and goals.\n\nThe Evaluate value stream provides holistic views of Product Portfolio activities. These views offer an understanding of the inter-relationships among many sub-domains, including Portfolio Management, Enterprise Architecture, Application Management, Information Management, Operations Management, and Information Security Management.\n\nThe Evaluate value stream is triggered by a portfolio planning cycle. Portfolio planning can be done in weekly, monthly, or annual cycles.\n\nThe overall funding of a Digital Product consists of portfolio epic-based funding (often referred to as Grow the Business (GtB), or discretionary) and product specific investments (often referred to as Run the Business (RtB), or non-discretionary). The product-specific Scope Agreement is defined in the Explore value stream and aligned with the prioritized portfolio level Scope Agreements. This funding methodology enables decentralized decision-making by the Product team.\n\n*Key Stakeholder*\n\nThe primary value stream stakeholder of the Evaluate value stream is the Product Portfolio Manager. The Product Portfolio Manager is responsible for ensuring consistent services and portfolio balance through rationalization and sound investments. The Product Portfolio Manager works closely with Strategists, Business Relationship Managers, Architects, and Technologists to align with strategic drivers, consumer demand, and policy standards. They must work together to optimize the portfolio through well-defined control points, data objects, and governance.\n\n<<<\n\n*Value*\n\nThe outcome of the Evaluate value stream is a portfolio investment plan with funding and resources to conduct product exploration activities and refine the plan. Here, resources are referred as both IT-related  resources such as IT infrastructure, database, software packages and non-IT-related resources such as HR, etc. This value stream delivers an optimized Product Portfolio with secure and quality Digital Products that are consumer friendly and cost effective, accomplished through continuous portfolio improvement and refinement.\n\n*Cross-Value Stream Dependencies*\n\nThe Evaluate value stream depends on:\n\n* All value streams:\n** To continually bring in ideas, improvements, and demand to the Evaluate value stream\n** To capture data that ensures the quality of the Digital Product will meet the requirements\n+\nQuality is an aspect of each task within each value stream. Quality data may also be used to help analyze the Portfolio Backlog.\n\nValue streams that depend on the Evaluate value stream are:\n\n* All value streams:\n** Improvements start with drivers that are expected to arise from all seven value streams\n+\nAll value streams will capture data to ensure the quality of the Digital Product will meet the requirements.\n\n* Explore:\n** Requires qualified Portfolio Backlog Items that will be used to realize the Product Design, either a new or next Product Design version, and the necessary changes to Enterprise Architecture and Strategic Themes"
+    },
+    {
+      "name": "Release",
+      "description": "*Overview*\n\nThe value stream \"`Release`\", as shown in <<fig-release_value_stream>>, ensures that the Service Offers for ordering a new, a change in, or the decommissioning of an Actual Product Instance or its support to them are offered to consumers. The Release value stream maintains the Service Offer Catalog, the catalog views, and the Service Offer promotion and information of available Service Offers to the consumer base so that the individual consumer can find and order Digital Products, or support for them. Service Offers should be made available for viewing and requests for access over multiple channels.\nThis value stream publishes the Service Offers based on various triggers and inputs, such as:\n\n* The Product Release, as a result of the Integrate value stream\n* The decision of the Product Manager to provide a new (bundled) Service Offer based on existing Service Offers and releases\n* The decision to change or terminate an existing Offer\n\nThe Release value stream delivers a digital service by means of a Service Offer that is made available and can be requested.\n\n*Key Stakeholder*\n\nThe primary stakeholder of the Release value stream is the Catalog Manager, who is primarily responsible for defining, implementing, and publishing the Service Offers so that they are available to be consumed by the target consumers.\n\n*Value*\n\nThe outcome of the Release value stream is to ensure the management of the consumable Service Offers for the Digital Product. These Service Offers are for new service consumption; there are Service Offers for support or to change/retire an Actual Product Instance. This also provides the following additional value to the consumers but is not limited to:\n\n* Centralization of the catalog (e.g., providing access control to all the products and services being offered to the consumers)\n* Enabling self-service (e.g., the aggregated Service Offer Catalog facilitates user self-service capabilities by providing detailed information about the Service Offer Catalog item and its detailed attributes)\n* Providing traceability (e.g., the Service Offer Catalog allows traceability of service, from ordering to fulfillment of the service)\n* Reducing cost (e.g., the Service Offer Catalog reduces the time that the consumer requires from ordering to fulfillment of the service)\n\n*Cross-Value Stream Dependencies*\n\nThe Release value stream depends on:\n\n* Deploy:\n** Released Offers for the support or consumption of an Actual Product Instances (new, changed, or terminated) can depend on a deployed Product Release\n\n<<<\n\nValue streams that depend on the Release value stream are:\n\n* Evaluate:\n** Improvements start with drivers, that are expected to arise from all seven value streams\n+\nAll Value Streams will capture data to ensure that the quality of the Digital Product will meet the requirements.\n* Consume:\n** Service Offers that can be fulfilled are based on released Service Offers, and can only be activated after deployment of the release\n** The Consume value stream feeds the result of the deployment back into the Release value stream stages for reporting"
+    },
+    {
+      "name": "Implement Service Offer",
+      "description": "*Description*\n\nThe purpose of the value stream stage \"`Implement Service Offer`\" is to onboard the Service Offer into the Service Offer Catalog and to prepare all that is needed so that the Service Offer can be published."
+    }
+  ],
+  "requirements": [
+    {
+      "name": "Compare services and applications for rationalization",
+      "description": "The Service Portfolio functional component:  Shall compare similar services or applications to identify rationalization opportunities."
+    },
+    {
+      "name": "Provide business measurements",
+      "description": "The Incident functional component:  Can provide business measurements of Incident data if a Service Level functional component exists."
+    },
+    {
+      "name": "Traceability through the Requirement functional component",
+      "description": "The Service Design functional component:  Shall ensure traceability is done through the Requirement functional component."
+    },
+    {
+      "name": "Send charge acceptance",
+      "description": "The Project functional component:  May send charge acceptance to the Chargeback/Showback functional component if a Chargeback/Showback functional component exists."
+    },
+    {
+      "name": "Report back to investment portfolio",
+      "description": "The Proposal functional component:  The project portfolio shall report back to the investment portfolio in order to accurately track progress and outcomes for a given Scope Agreement."
+    },
+    {
+      "name": "System of record (authoritative source) for all Builds.",
+      "description": "The Build functional component:  Shall be the system of record (authoritative source) for all Builds."
+    },
+    {
+      "name": "Receive Requirement information",
+      "description": "The Service Design functional component:  Can receive Requirement information from the Requirement functional component used to design the Product Design and create design specifications if a Requirement functional component exists."
+    },
+    {
+      "name": "Associate a Build Package to a service.",
+      "description": "The Build Package functional component:  Shall associate a Build Package to a service."
+    },
+    {
+      "name": "Collect service Usage metrics",
+      "description": "The Usage functional component:  May collect service Usage metrics from the Service Monitoring functional component (D2C Value Stream)."
+    },
+    {
+      "name": "Enable supportability for IT operations",
+      "description": "The Release Composition functional component:  May begin the creation of monitors, batch processing, backup/restore, etc. for the service, to ensure supportability as part of IT operations enablement."
+    },
+    {
+      "name": "Receive Defect-related information",
+      "description": "The Release Composition functional component:  Can receive Defect-related information that should be included in the Release Package if a Defect functional component exists."
+    },
+    {
+      "name": "Associate a Service Release Blueprint to Desired Systems",
+      "description": "The Release Composition functional component:  Shall associate a Service Release Blueprint to one or more Desired Systems if a Fulfillment Execution functional component exists."
+    },
+    {
+      "name": "Manage the lifecycle of the Actual System.",
+      "description": "The Configuration Management functional component:  Shall manage the lifecycle of the Actual System."
+    },
+    {
+      "name": "Ranking, trending and analysis",
+      "description": "The Portfolio Demand functional component:  May support backlog item data object backlog ranking, trending, and analysis based on requested services, timeline, business unit origination, etc."
+    },
+    {
+      "name": "Quick evaluation (Expedited analysis)",
+      "description": "A Scope Agreement following an expedited analysis and approval: Shall allow quick evaluation of the proposal and a decision on its approval. If rejected, then notify the Portfolio Demand functional component."
+    },
+    {
+      "name": "Manage state escalation paths and lifecycle of Incidents",
+      "description": "The Incident functional component:  Shall manage the state escalation paths and general lifecycle of the Incident."
+    },
+    {
+      "name": "Identify security controls",
+      "description": "The Proposal functional component:  Shall identify security controls necessary for protecting the various classifications of data."
+    },
+    {
+      "name": "Produce request artifacts",
+      "description": "The Project functional component:  Shall produce various request artifacts associated with financial, human, and technology resources (that is, feedback to the S2P Value Stream when variances cross thresholds)."
+    },
+    {
+      "name": "Trigger diagnostics and remediation",
+      "description": "The Event functional component:  May send Events for diagnostics and remediation processing if a Diagnostics & Remediation functional component exists."
+    },
+    {
+      "name": "Track cost number from Asset Management.",
+      "description": "The Usage functional component Usage Records can have any unit: It can also be a cost number from Asset Management."
+    },
+    {
+      "name": "Create Proposal (Expedited analysis)",
+      "description": "A Scope Agreement following an expedited analysis and approval: Shall create a proposal from a rationalized backlog item where the item requires high urgency due to business impact on an existing service."
+    },
+    {
+      "name": "Order services on behalf of other consumers",
+      "description": "The Offer Consumption functional component:  Can enable consumers to order services on behalf of other consumers."
+    },
+    {
+      "name": "AssociateBuilds to a Build Package",
+      "description": "The Build functional component:  Shall associate one or many Builds to a Build Package if a Build Package functional component exists."
+    },
+    {
+      "name": "Categorize Event data",
+      "description": "The Event functional component:  Shall categorize Event data."
+    },
+    {
+      "name": "Create the Product Release",
+      "description": "The Release Composition functional component:  Shall create the Product Release, Service Release Blueprint, and Release Packages that will be utilized by the Test functional component and later the Fulfillment Execution functional component (R2F Value Stream) to create a specific deployment for a specific IT service instance (including service system and/or service offer)."
+    },
+    {
+      "name": "Expedited analysis and approval",
+      "description": "The Proposal functional component:  A Scope Agreement may follow an expedited analysis and approval for high priority urgent items or agile development proposals."
+    },
+    {
+      "name": "Create QoS reports on the Service Contracts",
+      "description": "The Service Level functional component:  Shall create reports on the Service Contracts to show the quality of service per SLO."
+    },
+    {
+      "name": "Associate an Actual System with an RFC",
+      "description": "The Configuration Management functional component:  Shall associate an Actual System with an RFC with which the change is associated if a Change Control functional component exists."
+    },
+    {
+      "name": "Provide Subscription information for associated Chargeback Contract",
+      "description": "The Request Rationalization functional component:  Shall provide Subscription information for the creation of the associated Chargeback Contract."
+    },
+    {
+      "name": "Receive Defect information",
+      "description": "The Source Control functional component:  Can receive Defect information from the Defect functional component so that Defects can be fixed in future versions of that Source if a Defect functional component exists."
+    },
+    {
+      "name": "Input for the Source data object (source, create, and secure the service)",
+      "description": "The Service Design functional component:  Shall ensure output of the Service Design functional component is used by the Source data object to source, create, and secure the service."
+    },
+    {
+      "name": "Associate Service Release Blueprints to Defects",
+      "description": "The Release Composition functional component:  Shall associate one or more Service Release Blueprints to one or more Defects if a Defect functional component exists."
+    },
+    {
+      "name": "Information on service consumption",
+      "description": "The Offer Consumption functional component:  Can provide visibility to information about the user?s specific service consumption including pricing, usage, etc."
+    },
+    {
+      "name": "Process and break down Usage information",
+      "description": "The Usage functional component:  May process and break down Usage information for each Subscription, its consumers (singular, group), provider, etc."
+    },
+    {
+      "name": "Govern, coordinate, influence, and direct IT Initiative execution.",
+      "description": "The Project functional component:  Shall govern, coordinate, influence, and direct IT Initiative execution."
+    },
+    {
+      "name": "Access to third-party Knowledge and forums",
+      "description": "The Knowledge & Collaboration component may improve accessibility of Knowledge in the organization by: Providing users with access to third-party Knowledge and forums"
+    },
+    {
+      "name": "Decide on target release.",
+      "description": "The Defect functional component:  May decide on target release."
+    },
+    {
+      "name": "Up-to-date fulfillment-related Subscription information",
+      "description": "The Request Rationalization functional component:  Shall ensure appropriate fulfillment-related Subscription information is kept up-to-date, such as approval/rejections, modifications, cancellations, and so on."
+    },
+    {
+      "name": "Receive scoping and invenstment decisions",
+      "description": "The Portfolio Demand functional component:  Shall receive scoping and investment decisions from the Proposal functional component if a Proposal functional component exists."
+    },
+    {
+      "name": "Create IT Initiative (Expedited analysis)",
+      "description": "A Scope Agreement following an expedited analysis and approval: Shall create a new IT Initiative data object."
+    },
+    {
+      "name": "Associate Incident to the corresponding Problem",
+      "description": "The Problem functional component:  Shall associate Incident data to the corresponding Problem record and continue the investigation around the Incident reported fault within the Problem lifecycle if an Incident functional component exists."
+    },
+    {
+      "name": "Forwardcategorized Events",
+      "description": "The Event functional component:  Shall forward Events categorized as Incidents to the Incident functional component."
+    },
+    {
+      "name": "Requirements to a Product Release association",
+      "description": "The Requirement functional component:  Shall associate one or more Requirements to a Product Release that will fulfill these Requirements if a Release Composition functional component exists."
+    },
+    {
+      "name": "Develop target blueprints",
+      "description": "The Enterprise Architecture Component: Shall develop target state business, information, application, technology, and security blueprints based on strategies, principles, and policies."
+    },
+    {
+      "name": "Allow recursive relationships between Source.",
+      "description": "The Source Control functional component:  Shall allow recursive relationships between Source."
+    },
+    {
+      "name": "Provide information on existing Subscription",
+      "description": "The Offer Consumption functional component:  Can provide information on the existing Subscription to enable the user to change/cancel existing Subscriptions."
+    },
+    {
+      "name": "Monitor application",
+      "description": "The Service Monitoring functional component:  Shall monitor application"
+    },
+    {
+      "name": "System of record for Problem records.",
+      "description": "The Problem functional component:  Shall be the system of record for all Problem records."
+    },
+    {
+      "name": "Provide information required for service instantiation",
+      "description": "The Release Composition functional component:  Can provide information required for service instantiation to the Fulfillment Execution functional component if a Fulfillment Execution functional component exists."
+    },
+    {
+      "name": "Management of organizational changes and training for a release",
+      "description": "The Change Control functional component:  Shall enable management of organizational changes and training needed for making a new release a success (which may include oversight that ensures that these tasks are included as part of the deployment package)."
+    },
+    {
+      "name": "Provide information for fulfillment.",
+      "description": "The Offer Consumption functional component:  Shall provide all necessary information to guarantee the fulfillment."
+    },
+    {
+      "name": "Manage and store source code",
+      "description": "The Source Control functional component:  Shall manage source code images and store them in a Source data object repository."
+    },
+    {
+      "name": "Create and maintain service blueprints",
+      "description": "The Service Portfolio functional component:  Shall create and maintain service blueprints and endpoints."
+    },
+    {
+      "name": "Associate Builds to Test Cases",
+      "description": "The Build functional component:  Shall associate one or many Builds to one or many Test Cases which are executed as part of the Build creation if a Test functional component exists."
+    },
+    {
+      "name": "Ordering multiple offers in one transaction",
+      "description": "The Offer Consumption functional component:  Can provide functionality to order multiple offers in one transaction."
+    },
+    {
+      "name": "Send a Chargeback Record for approval and reconciliation",
+      "description": "The Chargeback/Showback functional component:  Should send a Chargeback Record for approval and internal reconciliation request to the Finance function if a Finance function (external to IT) exists."
+    },
+    {
+      "name": "Associate a Product Release to Service Release Blueprints.",
+      "description": "The Release Composition functional component:  Shall associate a Product Release to one or more Service Release Blueprints."
+    },
+    {
+      "name": "Associate the Actual System with the Event and associated Change",
+      "description": "The Configuration Management functional component:  Shall associate the Actual System with the Event with which the change is associated if an Event functional component exists."
+    },
+    {
+      "name": "Rationalize, break down, and route ?clean order? requests",
+      "description": "The Request Rationalization functional component:  Shall rationalize, break down, and route ?clean order? requests (ready for fulfillment) to appropriate Fulfillment Execution engines or providers in order to deliver services to consumers."
+    },
+    {
+      "name": "Receive business/IT measurements",
+      "description": "The Service Level functional component:  Can receive business/IT measurements from Service Monitoring if a Service Monitoring functional component exists."
+    },
+    {
+      "name": "Update Scope Agreement (Structured ananlysis)",
+      "description": "Scope Agreements following a structured analysis and approval: Shall update Scope Agreement(s) to compare approved baseline and actual resulting benefits derived from completing the IT Initiatives."
+    },
+    {
+      "name": "Determine and track service TCO",
+      "description": "The Service Portfolio functional component:  Shall determine and track the TCO of a service and associated return on investment."
+    },
+    {
+      "name": "Associate Service Release Blueprints to Build Packages",
+      "description": "The Release Composition functional component:  Shall associate one or more Service Release Blueprints to one or more Build Packages if a Build Package functional component exists."
+    },
+    {
+      "name": "Receive test-related information",
+      "description": "The Release Composition functional component:  Can receive test-related information that should be included in the Release Package from Test Management if a Test functional component exists."
+    },
+    {
+      "name": "Validate asset consumption model (Structured ananlysis)",
+      "description": "Scope Agreements following a structured analysis and approval: Should validate the asset consumption model against available internal and external assets (for example, traditional/private cloud/managed cloud/public cloud)."
+    },
+    {
+      "name": "The system of record for Product Releases.",
+      "description": "The Release Composition functional component:  Shall be the system of record (authoritative source) for all Product Releases."
+    },
+    {
+      "name": "Manage service information",
+      "description": "The Service Portfolio functional component:  Shall manage all inventory information about services or applications; including business benefits, risk, quality, fit to purpose, etc."
+    },
+    {
+      "name": "Run dynamic application security testing",
+      "description": "The Build functional component:  Shall run dynamic application security testing no later than when the final Build data object is received and before the RFCs are created for moving the new or changed service into production."
+    },
+    {
+      "name": "Receive proposed investments for run and maintain",
+      "description": "The IT Investment Portfolio functional component: May receive proposed IT investments for run and maintain and non-service investments from investment owners."
+    },
+    {
+      "name": "Authoritative system of record for change request information",
+      "description": "The Change Control functional component:  Shall act as an authoritative system of record for all change request information."
+    },
+    {
+      "name": "Convert Defects to Known Errors",
+      "description": "The Defect functional component:  Shall convert Defects not resolved by service development to Known Errors for Problem Management (D2C Value Stream) to document or develop work-around and report in knowledge management articles."
+    },
+    {
+      "name": "Provide service monitoring status",
+      "description": "The Service Monitoring functional component:  Can provide service monitoring status if an Offer Consumption functional component exists."
+    },
+    {
+      "name": "Associate Product Designs to a Digital Product",
+      "description": "The Service Design functional component:  Shall associate one or more Product Designs to a Digital Product if a Service Portfolio functional component exists."
+    },
+    {
+      "name": "Manage the Subscription data flow",
+      "description": "The Project functional component:  Can manage the Subscription data flow to the Request Rationalization functional component if a Request Rationalization functional component exists."
+    },
+    {
+      "name": "Change impact based analysis",
+      "description": "The Configuration Management functional component:  Shall calculate and provide the change impact based on the proposed change and the Actual System relationships if a Change Control functional component exists."
+    },
+    {
+      "name": "Manage the build versions",
+      "description": "The Build functional component:  Shall manage the version of each individual Build."
+    },
+    {
+      "name": "Manage test data.",
+      "description": "The Test functional component: Shall manage test data."
+    },
+    {
+      "name": "Coordinate multiple fulfillment mechanisms and manage dependencies",
+      "description": "The Fulfillment Execution functional component:  Shall coordinate if multiple fulfillment mechanisms are needed and manage the dependencies required to fulfill the IT service Request."
+    },
+    {
+      "name": "Decide on portfolio changes",
+      "description": "The Service Portfolio functional component:  Shall review proposed portfolio changes; decide whether to keep, retire, or modernize services or applications."
+    },
+    {
+      "name": "Create Known Error from unsolved Problems",
+      "description": "The Problem functional component:  Shall create Known Error data object instances from unsolved Problems."
+    },
+    {
+      "name": "receive Defect information from a Test",
+      "description": "The Defect functional component:  Shall receive Defect information from the Test functional component if a Test functional component exists."
+    },
+    {
+      "name": "Manage the Service Contract lifecycle",
+      "description": "The Service Level functional component:  Shall manage the Service Contract lifecycle (create, store, and maintain)."
+    },
+    {
+      "name": "Associate Problem(s) to Actual System (s).",
+      "description": "The Problem functional component:  Shall associate Problem(s) to Actual System (s)."
+    },
+    {
+      "name": "Source code meets the specifications, policies, standards & requirements",
+      "description": "The Source Control functional component:  Shall ensure that the source code meets the design specifications, organizational policies, standards, and non-functional requirements so that the service can be operated successfully and meets customer expectations."
+    },
+    {
+      "name": "Provide business/IT measurements",
+      "description": "The Service Monitoring functional component:  Can provide business/IT measurements if a Service Level component exists."
+    },
+    {
+      "name": "Associate IT Initiative to Product Releases",
+      "description": "The Release Composition functional component:  Shall associate one IT Initiative to one or more Product Releases which are defined to deliver this IT Initiative if a Project functional component exists"
+    },
+    {
+      "name": "Automate the Build process",
+      "description": "The Build functional component:  Shall automate the Build process to support the Build schedule and build frequency requirements in order to support daily Build and smoke test plans or continuous integration plans."
+    },
+    {
+      "name": "associate a Test Case to Defects",
+      "description": "The Test functional component: Shall associate a Test Case to one or more Defects that result from this test if a Defect functional component exists."
+    },
+    {
+      "name": "Provide Usage information",
+      "description": "The Usage functional component:  May provide Usage information to the Chargeback/Showback functional component enabling usage-based chargeback or showback."
+    },
+    {
+      "name": "Change calendar and collision avoidance",
+      "description": "The Change Control functional component:  Shall enable RFC management against a change calendar and avoid change collisions."
+    },
+    {
+      "name": "Sssociate Source to Builds",
+      "description": "The Build functional component:  Shall associate Source to one or many Builds if a Source Control functional component exists."
+    },
+    {
+      "name": "Receive the development scope and agreement",
+      "description": "The Project functional component:  May receive the development scope and agreement from the Service Portfolio functional component if a Service Portfolio functional component exists."
+    },
+    {
+      "name": "Collect, refine, scope, and track progress of Requirements",
+      "description": "The Requirement functional component:  Shall collect, refine, scope, and track progress of Requirements even before and after an IT Initiative has concluded."
+    },
+    {
+      "name": "Associate a Product Release to a service.",
+      "description": "The Release Composition functional component:  Shall associate a Product Release to a service."
+    },
+    {
+      "name": "Send the instances of the Service Contracts",
+      "description": "The Request Rationalization functional component:  Should send the instances of the Service Contracts to the Service Level functional component if a Service Level functional component exists."
+    },
+    {
+      "name": "System of record for Incidents.",
+      "description": "The Incident functional component:  Shall be the system of record for all Incidents."
+    },
+    {
+      "name": "authoritive source for investment decisions",
+      "description": "The IT Investment Portfolio functional component: Shall be the authoritative source for all IT investments requested over a given time period."
+    },
+    {
+      "name": "Associate a Product Design to a Digital Product.",
+      "description": "The Service Design functional component:  Shall associate a Product Design to a Digital Product."
+    },
+    {
+      "name": "Receive the Scope Agreement",
+      "description": "The Project functional component:  Shall be able to receive the Scope Agreement from the Proposal functional component if a Proposal functional component exists."
+    },
+    {
+      "name": "Capture from defect fix",
+      "description": "The Portfolio Demand functional component:  May capture Portfolio Backlog Items for defect fix requests which exceed the operations budget or require high urgency due to business impact on existing service."
+    }
+  ]
+}

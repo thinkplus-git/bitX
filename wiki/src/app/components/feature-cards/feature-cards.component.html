@@ -1,0 +1,43 @@
+<section class="feature-cards-section">
+  <header class="section-header" *ngIf="title || subtitle">
+    <h2 class="section-title" *ngIf="title">{{ title }}</h2>
+    <p class="section-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+  </header>
+
+  <div [class]="getGridClass()">
+    <article
+      *ngFor="let card of cards"
+      class="feature-card"
+      [class.clickable]="card.path"
+      (click)="card.path && onCardClick(card)"
+    >
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" [innerHTML]="getIconSvg(card.icon)">
+        </svg>
+      </div>
+
+      <div class="card-content">
+        <div class="card-header">
+          <h3 class="card-title">{{ card.title }}</h3>
+          <span
+            *ngIf="card.badge"
+            class="card-badge"
+            [class.badge-green]="card.badgeColor === 'green'"
+            [class.badge-blue]="card.badgeColor === 'blue'"
+            [class.badge-orange]="card.badgeColor === 'orange'"
+            [class.badge-gray]="card.badgeColor === 'gray' || !card.badgeColor"
+          >
+            {{ card.badge }}
+          </span>
+        </div>
+        <p class="card-description">{{ card.description }}</p>
+      </div>
+
+      <div class="card-arrow" *ngIf="card.path">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </div>
+    </article>
+  </div>
+</section>

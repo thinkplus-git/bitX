@@ -1,0 +1,527 @@
+{
+  "valueStreams": [
+    {
+      "id": "S2P",
+      "name": "Strategy to Portfolio",
+      "abbreviation": "S2P",
+      "description": "The Strategy to Portfolio (S2P) value stream helps the enterprise translate its business strategy into a well-managed and funded portfolio of IT investments. It provides business and IT leaders with a strategic view, offering transparency into the cost, risk, and benefit of all IT initiatives and services.",
+      "sortOrder": 1,
+      "color": "#4CAF50",
+      "icon": "strategy"
+    },
+    {
+      "id": "R2D",
+      "name": "Requirement to Deploy",
+      "abbreviation": "R2D",
+      "description": "The Requirement to Deploy (R2D) value stream focuses on creating and deploying new or enhanced IT services. It encompasses the complete lifecycle from gathering requirements to deploying services into production.",
+      "sortOrder": 2,
+      "color": "#2196F3",
+      "icon": "build"
+    },
+    {
+      "id": "R2F",
+      "name": "Request to Fulfill",
+      "abbreviation": "R2F",
+      "description": "The Request to Fulfill (R2F) value stream is about enabling consumers to order, receive, and use IT services. It manages the service catalog, orders, subscriptions, and fulfillment of IT services.",
+      "sortOrder": 3,
+      "color": "#FF9800",
+      "icon": "shopping_cart"
+    },
+    {
+      "id": "D2C",
+      "name": "Detect to Correct",
+      "abbreviation": "D2C",
+      "description": "The Detect to Correct (D2C) value stream focuses on monitoring, detecting, and resolving operational issues. It includes event management, incident management, problem management, and change management.",
+      "sortOrder": 4,
+      "color": "#F44336",
+      "icon": "build_circle"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-S2P-001",
+      "name": "Strategy Management",
+      "description": "The ability to create and establish business strategies and business plans to increase customer value, to lead the direction for the organization into the future, to develop and harmonize the organization's strategic landscape and to develop competitive business strategies.",
+      "valueStreamId": "S2P",
+      "category": "Portfolio Planning",
+      "sortOrder": 1
+    },
+    {
+      "id": "CAP-S2P-002",
+      "name": "Architecture Management",
+      "description": "The ability to manage architecture is required to effectively describe the as-is and target architecture or 'blueprints' of the enterprise, to define the policies and standards used by it, and govern solution compliance to the defined architecture, policies, and standards.",
+      "valueStreamId": "S2P",
+      "category": "Portfolio Planning",
+      "sortOrder": 2
+    },
+    {
+      "id": "CAP-S2P-003",
+      "name": "Policy Management",
+      "description": "The ability to define and maintain the policies, principles, rules and standards governing the implementation to be compliant towards the target state.",
+      "valueStreamId": "S2P",
+      "category": "Portfolio Planning",
+      "sortOrder": 3
+    },
+    {
+      "id": "CAP-S2P-004",
+      "name": "Product Portfolio Management",
+      "description": "The ability to create and manage the portfolio of services in plan, transition, production, and retirement with the aim to deliver the maximal aggregate value to the business objectives.",
+      "valueStreamId": "S2P",
+      "category": "Portfolio Planning",
+      "sortOrder": 4
+    },
+    {
+      "id": "CAP-S2P-005",
+      "name": "Demand Management",
+      "description": "The ability to understand and influence Customer demand for Services and the provision of Capacity to meet these demands.",
+      "valueStreamId": "S2P",
+      "category": "Portfolio Demand",
+      "sortOrder": 5
+    },
+    {
+      "id": "CAP-S2P-006",
+      "name": "Financial Management",
+      "description": "The ability to manage an IT Service Provider's financial accounts and to bill for and accept payment for services.",
+      "valueStreamId": "S2P",
+      "category": "Portfolio Demand",
+      "sortOrder": 6
+    },
+    {
+      "id": "CAP-R2D-001",
+      "name": "Requirements Management",
+      "description": "The ability to manage requirements through the lifecycle of a service. It collects, refines, scopes, and tracks progress of and maintains requirements.",
+      "valueStreamId": "R2D",
+      "category": "Conceptualize",
+      "sortOrder": 1
+    },
+    {
+      "id": "CAP-R2D-002",
+      "name": "Product Backlog Management",
+      "description": "The ability to plan, resource, and execute a sequenced set of activities of prescribed duration that are managed together to achieve a defined scope of deliverables.",
+      "valueStreamId": "R2D",
+      "category": "Conceptualize",
+      "sortOrder": 2
+    },
+    {
+      "id": "CAP-R2D-003",
+      "name": "Product Design Management",
+      "description": "The ability to design new or changed service software functionality and data.",
+      "valueStreamId": "R2D",
+      "category": "Design",
+      "sortOrder": 3
+    },
+    {
+      "id": "CAP-R2D-004",
+      "name": "Product Development",
+      "description": "The ability to implement new or changed software services application and data components by coding, code unit verification and defect correction.",
+      "valueStreamId": "R2D",
+      "category": "Build",
+      "sortOrder": 4
+    },
+    {
+      "id": "CAP-R2D-005",
+      "name": "Test Management",
+      "description": "The ability to plan and execute tests that ensure the IT service will support the customer's requirements at the agreed service levels.",
+      "valueStreamId": "R2D",
+      "category": "Test",
+      "sortOrder": 5
+    },
+    {
+      "id": "CAP-R2D-006",
+      "name": "Defect Management",
+      "description": "The ability to keep track of all Defects by registering Defects of all types (including security-related Defects). It analyzes Defects and finds resolutions.",
+      "valueStreamId": "R2D",
+      "category": "Test",
+      "sortOrder": 6
+    },
+    {
+      "id": "CAP-R2D-007",
+      "name": "Release Management",
+      "description": "The ability to plan, schedule and control the movement and installation of release configurations to test and live environments.",
+      "valueStreamId": "R2D",
+      "category": "Deploy",
+      "sortOrder": 7
+    },
+    {
+      "id": "CAP-R2F-001",
+      "name": "Service Catalog Management",
+      "description": "The ability to publish and maintain a database or structured Document with information about all Live IT Services.",
+      "valueStreamId": "R2F",
+      "category": "Offer",
+      "sortOrder": 1
+    },
+    {
+      "id": "CAP-R2F-002",
+      "name": "Product Sales Management",
+      "description": "The ability to generate, accept, approve, and manage customer orders for products and services.",
+      "valueStreamId": "R2F",
+      "category": "Offer",
+      "sortOrder": 2
+    },
+    {
+      "id": "CAP-R2F-003",
+      "name": "Request Management",
+      "description": "The ability to provide a channel for users to request and receive offered services.",
+      "valueStreamId": "R2F",
+      "category": "Fulfill",
+      "sortOrder": 3
+    },
+    {
+      "id": "CAP-R2F-004",
+      "name": "Customer Relationship Management",
+      "description": "The ability to maintain relationships with service consumers.",
+      "valueStreamId": "R2F",
+      "category": "Engage",
+      "sortOrder": 4
+    },
+    {
+      "id": "CAP-D2C-001",
+      "name": "Event Management",
+      "description": "The capability to manage Events throughout their Lifecycle. Event Management is one of the main Activities of IT Operations.",
+      "valueStreamId": "D2C",
+      "category": "Detect",
+      "sortOrder": 1
+    },
+    {
+      "id": "CAP-D2C-002",
+      "name": "Incident Management",
+      "description": "The ability responsible for managing the Lifecycle of all Incidents. The primary Objective of Incident Management is to return the IT Service to Customers as quickly as possible.",
+      "valueStreamId": "D2C",
+      "category": "Respond",
+      "sortOrder": 2
+    },
+    {
+      "id": "CAP-D2C-003",
+      "name": "Problem Management",
+      "description": "The ability to manage the Lifecycle of all Problems. The primary objectives of Problem Management are to prevent Incidents from happening, and to minimize the Impact of Incidents that cannot be prevented.",
+      "valueStreamId": "D2C",
+      "category": "Diagnose",
+      "sortOrder": 3
+    },
+    {
+      "id": "CAP-D2C-004",
+      "name": "Change Management",
+      "description": "The ability to control the lifecycle of all changes from request to resolution. The primary objective of Change Management is to enable beneficial Changes to be made with minimum disruption to Services.",
+      "valueStreamId": "D2C",
+      "category": "Change",
+      "sortOrder": 4
+    },
+    {
+      "id": "CAP-D2C-005",
+      "name": "Configuration Management",
+      "description": "The ability to maintain information about Configuration Items required to deliver an IT Service, including their Relationships.",
+      "valueStreamId": "D2C",
+      "category": "Manage",
+      "sortOrder": 5
+    },
+    {
+      "id": "CAP-D2C-006",
+      "name": "Knowledge Management",
+      "description": "The ability to gather, analyze, store and share knowledge and information within an Organization.",
+      "valueStreamId": "D2C",
+      "category": "Manage",
+      "sortOrder": 6
+    }
+  ],
+  "dataObjectSchemas": [
+    {
+      "id": "DO-S2P-001",
+      "name": "Strategic Objective",
+      "description": "Defines specific actionable goals and measurable outcomes for identified stakeholders and should be related to/or provide key results for the business case.",
+      "category": "Strategy",
+      "valueStreamId": "S2P",
+      "sortOrder": 1
+    },
+    {
+      "id": "DO-S2P-002",
+      "name": "Policy",
+      "description": "A formal statement of what action is permitted or not for a specific set of situations.",
+      "category": "Governance",
+      "valueStreamId": "S2P",
+      "sortOrder": 2
+    },
+    {
+      "id": "DO-S2P-003",
+      "name": "Portfolio Backlog Item",
+      "description": "A discrete and specific statement of work with acceptance criteria, funding requirements, and detailed work definitions.",
+      "category": "Portfolio",
+      "valueStreamId": "S2P",
+      "sortOrder": 3
+    },
+    {
+      "id": "DO-S2P-004",
+      "name": "Scope Agreement",
+      "description": "Represents a proposal to implement one or more rationalized Portfolio Backlog Items and Budget Items.",
+      "category": "Portfolio",
+      "valueStreamId": "S2P",
+      "sortOrder": 4
+    },
+    {
+      "id": "DO-S2P-005",
+      "name": "Architecture Roadmap Item",
+      "description": "Lists individual work packages in a timeline that will realize the Target Architecture.",
+      "category": "Architecture",
+      "valueStreamId": "S2P",
+      "sortOrder": 5
+    },
+    {
+      "id": "DO-R2D-001",
+      "name": "Digital Product",
+      "description": "A packaged set of IT capabilities that delivers value to customers and business stakeholders.",
+      "category": "Product",
+      "valueStreamId": "R2D",
+      "sortOrder": 1
+    },
+    {
+      "id": "DO-R2D-002",
+      "name": "Product Design",
+      "description": "The collection of design artifacts related to a Digital Product, together with the changes for a specific Product Release.",
+      "category": "Design",
+      "valueStreamId": "R2D",
+      "sortOrder": 2
+    },
+    {
+      "id": "DO-R2D-003",
+      "name": "Requirement",
+      "description": "A statement of need that must be met by the IT service or product.",
+      "category": "Requirements",
+      "valueStreamId": "R2D",
+      "sortOrder": 3
+    },
+    {
+      "id": "DO-R2D-004",
+      "name": "Product Backlog Item",
+      "description": "Work items that need to be completed to deliver product functionality.",
+      "category": "Backlog",
+      "valueStreamId": "R2D",
+      "sortOrder": 4
+    },
+    {
+      "id": "DO-R2D-005",
+      "name": "Product Release",
+      "description": "A specific version of a Digital Product that has been deployed or is planned for deployment.",
+      "category": "Release",
+      "valueStreamId": "R2D",
+      "sortOrder": 5
+    },
+    {
+      "id": "DO-R2D-006",
+      "name": "Build Package",
+      "description": "A collection of build artifacts (components) packaged into a deployable unit.",
+      "category": "Build",
+      "valueStreamId": "R2D",
+      "sortOrder": 6
+    },
+    {
+      "id": "DO-R2D-007",
+      "name": "Test Plan",
+      "description": "A dynamic plan defining the test scope, test coverage, and associated Test Cases to be executed.",
+      "category": "Test",
+      "valueStreamId": "R2D",
+      "sortOrder": 7
+    },
+    {
+      "id": "DO-R2D-008",
+      "name": "Test Case",
+      "description": "A specific test scenario designed to validate that a requirement or functionality works correctly.",
+      "category": "Test",
+      "valueStreamId": "R2D",
+      "sortOrder": 8
+    },
+    {
+      "id": "DO-R2D-009",
+      "name": "Defect",
+      "description": "A deviation from expected behavior identified during testing or production use.",
+      "category": "Defect",
+      "valueStreamId": "R2D",
+      "sortOrder": 9
+    },
+    {
+      "id": "DO-R2F-001",
+      "name": "Service Offer",
+      "description": "A packaged offering of IT services made available to consumers through the service catalog.",
+      "category": "Catalog",
+      "valueStreamId": "R2F",
+      "sortOrder": 1
+    },
+    {
+      "id": "DO-R2F-002",
+      "name": "Order",
+      "description": "A formal request for the creation of, modifications to, or deletion of user consumption of a Service Offer.",
+      "category": "Order",
+      "valueStreamId": "R2F",
+      "sortOrder": 2
+    },
+    {
+      "id": "DO-R2F-003",
+      "name": "Subscription",
+      "description": "An ongoing relationship between a consumer and a Service Offer.",
+      "category": "Subscription",
+      "valueStreamId": "R2F",
+      "sortOrder": 3
+    },
+    {
+      "id": "DO-R2F-004",
+      "name": "Desired Product Instance",
+      "description": "The target state configuration of a service or product instance that should be fulfilled.",
+      "category": "Fulfillment",
+      "valueStreamId": "R2F",
+      "sortOrder": 4
+    },
+    {
+      "id": "DO-D2C-001",
+      "name": "Event",
+      "description": "A change of state that has significance for the management of an IT service.",
+      "category": "Monitoring",
+      "valueStreamId": "D2C",
+      "sortOrder": 1
+    },
+    {
+      "id": "DO-D2C-002",
+      "name": "Incident",
+      "description": "An unplanned interruption to an IT service or reduction in the quality of an IT service.",
+      "category": "Incident",
+      "valueStreamId": "D2C",
+      "sortOrder": 2
+    },
+    {
+      "id": "DO-D2C-003",
+      "name": "Problem",
+      "description": "The underlying cause of one or more incidents.",
+      "category": "Problem",
+      "valueStreamId": "D2C",
+      "sortOrder": 3
+    },
+    {
+      "id": "DO-D2C-004",
+      "name": "Change",
+      "description": "The addition, modification, or removal of anything that could have an effect on IT services.",
+      "category": "Change",
+      "valueStreamId": "D2C",
+      "sortOrder": 4
+    },
+    {
+      "id": "DO-D2C-005",
+      "name": "Runbook",
+      "description": "A set of procedures for operating, diagnosing, and correcting issues in IT systems.",
+      "category": "Operations",
+      "valueStreamId": "D2C",
+      "sortOrder": 5
+    },
+    {
+      "id": "DO-D2C-006",
+      "name": "Actual Product Instance",
+      "description": "The realized deployment of a specific Desired Product Instance.",
+      "category": "Configuration",
+      "valueStreamId": "D2C",
+      "sortOrder": 6
+    }
+  ],
+  "valueStreamStages": [
+    {
+      "id": "STAGE-S2P-001",
+      "name": "Strategize",
+      "description": "Define business strategy and IT alignment",
+      "valueStreamId": "S2P",
+      "sortOrder": 1
+    },
+    {
+      "id": "STAGE-S2P-002",
+      "name": "Prioritize",
+      "description": "Prioritize initiatives and allocate resources",
+      "valueStreamId": "S2P",
+      "sortOrder": 2
+    },
+    {
+      "id": "STAGE-S2P-003",
+      "name": "Govern",
+      "description": "Govern portfolio execution and compliance",
+      "valueStreamId": "S2P",
+      "sortOrder": 3
+    },
+    {
+      "id": "STAGE-R2D-001",
+      "name": "Conceptualize",
+      "description": "Gather and analyze requirements",
+      "valueStreamId": "R2D",
+      "sortOrder": 1
+    },
+    {
+      "id": "STAGE-R2D-002",
+      "name": "Design",
+      "description": "Design the solution architecture and components",
+      "valueStreamId": "R2D",
+      "sortOrder": 2
+    },
+    {
+      "id": "STAGE-R2D-003",
+      "name": "Build",
+      "description": "Develop and construct the solution",
+      "valueStreamId": "R2D",
+      "sortOrder": 3
+    },
+    {
+      "id": "STAGE-R2D-004",
+      "name": "Test",
+      "description": "Validate quality and functionality",
+      "valueStreamId": "R2D",
+      "sortOrder": 4
+    },
+    {
+      "id": "STAGE-R2D-005",
+      "name": "Deploy",
+      "description": "Release to production environment",
+      "valueStreamId": "R2D",
+      "sortOrder": 5
+    },
+    {
+      "id": "STAGE-R2F-001",
+      "name": "Engage",
+      "description": "Engage with consumers and understand needs",
+      "valueStreamId": "R2F",
+      "sortOrder": 1
+    },
+    {
+      "id": "STAGE-R2F-002",
+      "name": "Offer",
+      "description": "Present service offerings to consumers",
+      "valueStreamId": "R2F",
+      "sortOrder": 2
+    },
+    {
+      "id": "STAGE-R2F-003",
+      "name": "Fulfill",
+      "description": "Process and fulfill service requests",
+      "valueStreamId": "R2F",
+      "sortOrder": 3
+    },
+    {
+      "id": "STAGE-D2C-001",
+      "name": "Detect",
+      "description": "Monitor and detect operational issues",
+      "valueStreamId": "D2C",
+      "sortOrder": 1
+    },
+    {
+      "id": "STAGE-D2C-002",
+      "name": "Respond",
+      "description": "Respond to and manage incidents",
+      "valueStreamId": "D2C",
+      "sortOrder": 2
+    },
+    {
+      "id": "STAGE-D2C-003",
+      "name": "Diagnose",
+      "description": "Analyze root causes and problems",
+      "valueStreamId": "D2C",
+      "sortOrder": 3
+    },
+    {
+      "id": "STAGE-D2C-004",
+      "name": "Change",
+      "description": "Implement corrective changes",
+      "valueStreamId": "D2C",
+      "sortOrder": 4
+    }
+  ]
+}

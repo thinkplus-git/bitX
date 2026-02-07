@@ -1,0 +1,442 @@
+[
+  {
+    "term": "Accept & Publish Release",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Actual Product Instance",
+    "category": "Data Object"
+  },
+  {
+    "term": "Agree to Service Offer",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Architecture Blueprint",
+    "category": "Data Object"
+  },
+  {
+    "term": "Architecture Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Architecture Roadmap Item",
+    "category": "Data Object"
+  },
+  {
+    "term": "Asset Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Availability Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Budget Item",
+    "category": "Data Object"
+  },
+  {
+    "term": "Build Package",
+    "category": "Data Object"
+  },
+  {
+    "term": "Capacity Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Change",
+    "category": "Data Object"
+  },
+  {
+    "term": "Change Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Chargeback Contract",
+    "category": "Data Object"
+  },
+  {
+    "term": "Chargeback Record",
+    "category": "Data Object"
+  },
+  {
+    "term": "Configuration Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Consume",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Continuity Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Cost Model",
+    "category": "Data Object"
+  },
+  {
+    "term": "Customer Relationship Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Customer/User Support",
+    "category": "Capability"
+  },
+  {
+    "term": "Defect",
+    "category": "Data Object"
+  },
+  {
+    "term": "Defect Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Define Backlog Mandates",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Define Service Offer",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Demand Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Deploy",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Design & Develop",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Desired Product Instance",
+    "category": "Data Object"
+  },
+  {
+    "term": "Detect Issue",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Diagnose Issue",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Digital Product",
+    "category": "Data Object"
+  },
+  {
+    "term": "Entitlement",
+    "category": "Data Object"
+  },
+  {
+    "term": "Evaluate",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Event",
+    "category": "Data Object"
+  },
+  {
+    "term": "Event Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Explore",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Finalize Roadmap & Scope Agreement",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Financial Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Fulfill Deployment",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Fulfillment Book",
+    "category": "Data Object"
+  },
+  {
+    "term": "Gather Influencers",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Identity",
+    "category": "Data Object"
+  },
+  {
+    "term": "Identity and Access Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Implement Service Offer",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Incident",
+    "category": "Data Object"
+  },
+  {
+    "term": "Incident Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Integrate",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Interaction",
+    "category": "Data Object"
+  },
+  {
+    "term": "IT4IT Value Streams",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Knowledge Item",
+    "category": "Data Object"
+  },
+  {
+    "term": "Knowledge Management",
+    "category": "Capability"
+  },
+  {
+    "term": "KPI",
+    "category": "Data Object"
+  },
+  {
+    "term": "Log",
+    "category": "Data Object"
+  },
+  {
+    "term": "Measurement & Reporting",
+    "category": "Capability"
+  },
+  {
+    "term": "Operate",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Operations  Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Order",
+    "category": "Data Object"
+  },
+  {
+    "term": "Performance Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Pipeline",
+    "category": "Data Object"
+  },
+  {
+    "term": "Plan & Approve Deployment",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Plan Product Release",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Policy",
+    "category": "Data Object"
+  },
+  {
+    "term": "Policy Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Portfolio Backlog Item",
+    "category": "Data Object"
+  },
+  {
+    "term": "Prioritize Backlog Items",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Problem",
+    "category": "Data Object"
+  },
+  {
+    "term": "Problem  Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Procurement Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Product Backlog Item",
+    "category": "Data Object"
+  },
+  {
+    "term": "Product Backlog Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Product Design",
+    "category": "Data Object"
+  },
+  {
+    "term": "Product Design Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Product Development",
+    "category": "Capability"
+  },
+  {
+    "term": "Product Portfolio Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Product Release",
+    "category": "Data Object"
+  },
+  {
+    "term": "Product Release Blueprint",
+    "category": "Data Object"
+  },
+  {
+    "term": "Product Sales Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Propose Investments",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Publish Service Offer",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Refine Product Backlog",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Release",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Release Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Request Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Requirement",
+    "category": "Data Object"
+  },
+  {
+    "term": "Requirements Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Resolve Issue",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Resource",
+    "category": "Data Object"
+  },
+  {
+    "term": "Runbook",
+    "category": "Data Object"
+  },
+  {
+    "term": "Scope Agreement",
+    "category": "Data Object"
+  },
+  {
+    "term": "Select an Offer",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Service Catalog Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Service Contract",
+    "category": "Data Object"
+  },
+  {
+    "term": "Service Level Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Service Monitor",
+    "category": "Data Object"
+  },
+  {
+    "term": "Service Offer",
+    "category": "Data Object"
+  },
+  {
+    "term": "Service Offer Catalog",
+    "category": "Data Object"
+  },
+  {
+    "term": "Source",
+    "category": "Data Object"
+  },
+  {
+    "term": "Strategic Objective",
+    "category": "Data Object"
+  },
+  {
+    "term": "Strategic Theme",
+    "category": "Data Object"
+  },
+  {
+    "term": "Strategy Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Subscribe to Service Offer",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Subscription",
+    "category": "Data Object"
+  },
+  {
+    "term": "Test Case",
+    "category": "Data Object"
+  },
+  {
+    "term": "Test Management",
+    "category": "Capability"
+  },
+  {
+    "term": "Test Plan",
+    "category": "Data Object"
+  },
+  {
+    "term": "Usage Record",
+    "category": "Data Object"
+  },
+  {
+    "term": "Validate Deployment",
+    "category": "Value Stream"
+  },
+  {
+    "term": "Value Stream",
+    "category": "Data Object"
+  },
+  {
+    "term": "Vendor Management",
+    "category": "Capability"
+  }
+]

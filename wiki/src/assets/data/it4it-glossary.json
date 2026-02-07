@@ -1,0 +1,662 @@
+[
+  {
+    "term": "Accept & Publish Release",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Accept and Publish Release`\" is to accept the Product Release as a candidate for deployment into production. The required change authority, such as the Product Manager, accepts the Product Release for deployment and/or release into production. The Product Manager accepts the Product Release after engaging with relevant stakeholders, which includes reviewing test results to accept or reject the list of remaining Defects, and reviewing the col",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Actual Product Instance",
+    "definition": "*Purpose*\n\n\nThe ((Actual Product Instance)) data object represents the realized deployment of a specific Desired Product Instance. It includes CIs that represent the implemented Actual Product Instance components.\n\n*Key Attributes*\n\nThe Actual Product Instance data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Actual Product Instance\n* *Name:* name of the Actual Product Instance\n* *Type:* type of the Actual Product Instance (e.g., infrastructure service, ",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Agree to Service Offer",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Agree to Service Offer`\" is to get agreement from the customer to the terms and conditions of the Service Contract.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Architecture Blueprint",
+    "definition": "*Purpose*\n\n\nThe ((Architecture Blueprint)) data object represents the development of the Enterprise Architecture which details the building blocks (including Digital Products) and how these relate to each other. It contains a list of architecture views or architectural artifacts that depict a stable and approved state of the architecture.\n\n*Key Attributes*\n\nThe Architecture Blueprint data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Architecture Blueprin",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Architecture Management",
+    "definition": "The ability to manage architecture is required to effectively describe the as-is and target architecture or 'blueprints' of the enterprise, to define the policies and standards used by it, and govern solution compliance to the defined architecture, policies, and standards.  At an enterprise level, it includes enterprise architecture, the sub-domain specialties of enterprise architecture; at a tactical or service level, it includes solution architecture, service architecture, and systems (technol",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Architecture Roadmap Item",
+    "definition": "*Purpose*\n\n\nThe ((Architecture Roadmap Item)) data object is produced in the context of architecture work and lists individual work packages in a timeline that will realize the Target Architecture.\n\n* The Architecture Roadmap Item data object is a planning item that refers to a cohesive set of architectural artifacts\n* The Architecture Roadmap Item defines a stable step towards the Target Architecture that will achieve the business goals and respond to the strategic drivers\n\n*Key Attributes*\n\nTh",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Asset Management",
+    "definition": "The ability to track and report the value and ownership of capital assets throughout their life cycle.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Availability Management",
+    "definition": "The ability to define, analyze, Plan, measure and improve all aspects of the Availability of IT Services. Availability Management is responsible for ensuring that all IT Infrastructure, Processes, Tools, Roles, etc. are appropriate for the agreed Service Level Targets for Availability.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Budget Item",
+    "definition": "*Purpose*\n\n\nThe ((Budget Item)) data object is an approved investment pertaining to one or more Digital Products. All Budget Items taken together in a specific financial period comprise the approved budget for the entire Digital Product Portfolio over that time period.\n\n*Key Attributes*\n\nThe Budget Item data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the service or investment (e.g., overhead) for which the Budget Item is recorded\n* *Financial Period:* fina",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Build Package",
+    "definition": "*Purpose*\n\n\nThe ((Build Package)) data object represents a collection of build artifacts (components) packaged into a deployable unit. The Build Packages are securely stored in a build/artifact repository.\n\n*Key Attributes*\n\nThe Build Package data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Build Package\n* *Name:* meaningful name of the Build Package\n* *Description:* short description of the Build Package\n* *Type:* define the Build Package type; e.g., c",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Capacity Management",
+    "definition": "The ability to ensure that the Capacity of IT Services and the IT Infrastructure is able to deliver agreed Service Level Targets in a Cost Effective and timely manner. Capacity Management considers all Resources required to deliver the IT Service, and plans for short-, medium- and long-term Business Requirements. The Resources used by each IT Service and the pattern of usage over time are collected, recorded, and analyzed for use in the Capacity Plan.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Change",
+    "definition": "*Purpose*\n\n\nThe ((Change)) data object includes details of a proposed Change to one or more CIs.\n\n*Key Attributes*\n\nThe Change data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Change record\n* *Title:* title of the Change\n* *Description:* description of the Change\n* *Category:* classify and define the type (emergency, standard, normal, etc.) of Change requested; each category has its own lifecycle\n* *Approval Status:* current status of the Change approv",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Change Management",
+    "definition": "The ability to control the lifecycle of all changes from request to resolution. The primary objective of Change Management is to enable beneficial Changes to be made with minimum disruption to Services.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Chargeback Contract",
+    "definition": "*Purpose*\n\n\nThe ((Chargeback Contract)) data object details the contract for financial obligations between the service consumer and provider(s) as defined at the time of Subscription. The Chargeback Contract typically defines the billing rule and billing frequency used to price a given service and is often tightly linked to the Subscription.\n\n*Key Attributes*\n\nThe Chargeback Contract data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Chargeback Contract\n",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Chargeback Record",
+    "definition": "*Purpose*\n\n\nThe ((Chargeback Record)) data object represents the actual charge or showback amount to the subscriber based on the usage of subscribed services in a given time period. It is computed by the Chargeback functional component using the rules stored in the associated Chargeback Contract(s), with the input being the Usage Records collected for the period.\n\n*Key Attributes*\n\nThe Chargeback Record data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the r",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Configuration Management",
+    "definition": "The ability to maintain information about Configuration Items required to deliver an IT Service, including their Relationships. This information is managed throughout the Lifecycle of the CI.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Consume",
+    "definition": "*Overview*\n\nThe value stream \"`Consume`\", as shown in <<fig-consume_value_stream>>, manages the lifecycle of consuming a Digital Product. Digital Products are consumed as services and the lifecycle is managed as a Subscription to the service.\n\nThe ((Consume)) value stream covers the entire set of activities of a consumer, from selecting a Service Offer, ordering the service, fulfillment of the service, getting support, and status on the service.\n\nThe consumer can be a person internal to the busi",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Continuity Management",
+    "definition": "The ability to manage improvements to IT Service Management Processes and IT Services. The Performance of the IT Service Provider is continually measured and improvements are made to Processes, IT Services and IT Infrastructure in order to increase Efficiency, Effectiveness, and Cost Effectiveness.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Cost Model",
+    "definition": "<<<\n\n*Purpose*\n\n\nThe ((Cost Model)) data object defines the way a Digital Product accounts for its cost pertaining to delivered services.\n\n*Key Attributes*\n\nThe Cost Model data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Cost Model\n* *Name:* descriptive name for the Cost Model\n* *Description:* text description detailing the purpose and principles of construction of the Cost Model\n* *Status:* indicates if the Cost Model is in use, depreciated, or experim",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Customer Relationship Management",
+    "definition": "The ability to maintain relationships with service consumers.  In an Internal IT Provider archetype, Business Relationship Management or BRM is the the capability to  maintain a Relationship with the internal enterprise Line of Business Unit consumers and stakeholders. Business Relationship Management usually includes:\n- Managing personal Relationships with Business managers; Providing input to Service Portfolio Management\n- Ensuring that the IT Service Provider is satisfying the Business needs ",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Customer/User Support",
+    "definition": "The ability to assist users with interactions to service support.  The support capability is be provided via varity of media (e.g. click, call, face), assists VIP's, allows for self-help, has the ability to list current disruptions and routes interactions to the correct supporting agents.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Defect",
+    "definition": "*Purpose*\n\nThe ((Defect)) data object records an issue with the Product Release that should be remediated to fulfill the associated Requirements or designated as a Known Error, including unfulfilled nonfunctional requirements mandated by policy even if they were omitted from the formal requirements process. In this case defect management should include updating any missing product requirements and design. \n\n*Key Attributes*\n\nThe Defect data object shall have the following key data attributes:\n\n*",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Defect Management",
+    "definition": "The ability to keep track of all Defects by registering Defects of all types (including security-related Defects). It analyzes Defects and finds resolutions. It also associates Defects with Requirements.\n\nIt documents issues that should be communicated to the Release Composition functional component. It decides on target release and reports Defect status. It also converts Defects not resolved to Known Errors for Problem Management.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Define Backlog Mandates",
+    "definition": "The purpose of the value stream stage \"`Define Backlog Mandates`\" is to determine if there are any mandates or directives that will impact the Product Portfolio, and to ensure mandates are clearly defined in backlog items and related in Scope Agreements. This should include a review of the existing portfolio and managed service provider agreements. Portfolio rationalization to balance the portfolio should be completed regularly and may generate backlog items that are bundled into Scope Agreement",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Define Service Offer",
+    "definition": "<<<\n\n*Description*\n\nThe purpose of the value stream stage \"`Define Service Offer`\" is to obtain the Service Offer information from the Integrate value stream and to plan the creation and publication of Service Offers to Consumers. Offers can also represent the consumption of cloud services making the Service catalog an Aggregation catalog between their own and cloud services; planning should take place to identify which cloud Service Offers would be made available.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Demand Management",
+    "definition": "The ability to understand and influence Customer demand for Services and the provision of Capacity to meet these demands. At a Strategic level Demand Management can involve analysis of Patterns of Business Activity and User Profiles. At a tactical level it can involve use of Differential Charging to encourage Customers to use IT Services at less busy times.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Deploy",
+    "definition": "*Overview*\n\nThe value stream \"`Deploy`\", as shown in <<fig-deploy_value_stream>>, is installing a Product Release into production. It can also imply the removal, disposal, or updating of an existing installed Product Release, so it is made available or unavailable to the customer. Many possible strategies for deploying a Product Release can be scenarios within the Deploy value stream; for example, deployment to a targeted audience, or deployment using a dark launch in which functionality is not ",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Design & Develop",
+    "definition": "<<<\n*Description*\n\nThe purpose of the value stream stage \"`Design & Develop`\" is to analyze the requirements, create (or update) the design artifacts, and develop the changes (and associated Test Cases) for the Product Release. This includes the coding and configuration of software and related infrastructure (e.g., infrastructure as code).\n\nThis value stream stage covers the development of the changes that are part of the new release of the Digital Product based on the requirements, architecture",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Desired Product Instance",
+    "definition": "*Purpose*\n\nThe ((Desired Product Instance)) data object specifies the deployment of a product so that it meets the deployment requirements specified in the Order or Change records. It contains the relevant fulfillment parameters that determine how to instantiate the product.\n\n*Key Attributes*\n\nThe Desired Product Instance data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Desired Product Instance\n* *Name:* name of the Desired Product Instance\n* *Type:* ty",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Detect Issue",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Detect Issue`\" is to detect issues in an Actual Product Instance or system that has caused or may cause degradation of the service or breach the agreed service levels, then to prioritize and assign them for further diagnosis in a structured and repeatable manner.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Diagnose Issue",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Diagnose Issue`\" is to prepare the best/quickest course of action to retain or restore normal operations. Further diagnosis can be performed to identify the root cause(s) of a potential or detected issue.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Digital Product",
+    "definition": "*Purpose*\n\n\nA ((Digital Product)) data object is an entity representing the Digital Product throughout its entire lifecycle. It is used to organize activities across all value streams.\n\nA more elaborate description of Digital Product is provided in the xref:Digital_Product[Digital Product] chapter, to include types of Digital Products, examples, and rationale for definitions as supported by this data object.\n\n*Key Attributes*\n\n* *Id:* unique product identifier\n* *Name:* descriptive, common name ",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Entitlement",
+    "definition": "*Purpose*\n\n\nThe Entitlement data object is a set of attributes that grants or denies access to Service Offers, Digital Product Instances, and associated resources as per the defined Entitlements, such as Entitlement by organization, department, location, group, employee band, user profile, and country.\n\n*Key Attributes*\n\nThe Entitlement data object shall have the following key data attributes:\n\n* *Id:* unique identifier for every Entitlement type\n* *Type:* whether the Entitlement can only be vie",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Evaluate",
+    "definition": "*Overview*\n\nThe value stream \"`Evaluate`\", as shown in <<fig-evaluate_value_stream>>, contributes to the business strategy and portfolio planning activities. It provides a blueprint for optimizing products, services, and investment Portfolio Management. This value stream is focused on the continuous assessment and evaluation of the entire Digital Product Portfolio to optimize co-creation and alignment of business and technology Strategic Objectives.\n\nMany organizations have portfolio processes a",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Event",
+    "definition": "*Purpose*\n\n\nThe ((Event)) data object represents an alert/notification signifying a change of state of a monitored CI or Actual Product Instance.\n\n*Key Attributes*\n\nThe Event data object shall have the following key data attributes:\n\n* *Id:* unique identifier of an Event\n* *Name:* name of an Event\n* *Category:* category of an Event (info, warning, error, etc.); aids in determining assignment and prioritization\n* *Type:* categorizing the Event to causal or symptom type\n* *Status:* current stage i",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Event Management",
+    "definition": "The capability to manage Events throughout their Lifecycle. Event Management is one of the main Activities of IT Operations.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Explore",
+    "definition": "*Overview*\n\nThe value stream \"`Explore`\", as shown in <<fig-explore_value_stream>>, is performed on the Scope Agreements developed in the Evaluate value stream. It ensures that all planned and accepted Portfolio Backlog Items are further detailed, budgeted, and sourced for Digital Products. This value stream continuously explores new features and/or future directions of a Digital Product aligned with strategic direction and business needs. It ensures that the Product Design evolves to facilitate",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Finalize Roadmap & Scope Agreement",
+    "definition": "The purpose of the value stream stage \"`Finalize Roadmap & Scope Agreement`\" is to assign work and begin to conduct planning meetings on a regular cadence. Stakeholder buy-in and agreement to the Release roadmap and outcomes must be obtained. This includes setting up tracking and reporting on progress. The deliverables for this value stream stage are an approved Architecture Roadmap and outcomes.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Financial Management",
+    "definition": "The ability to manage an IT Service Provider\u2019s financial accounts and to to bill for and accept payment for services, or to make payment for services purchased and rendered.  In an external provider archetype, may also include vetting of consumer credit applications and tax accounting.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Fulfill Deployment",
+    "definition": "*Description*\n\n\nThe purpose of the value stream stage \"`Fulfill Deployment`\" is to execute the Fulfillment Orchestration when the change window for deployment is open. The Fulfillment Orchestration is documented in the change records and can be coded as part of the Product Release to automate the Fulfillment Orchestration.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Fulfillment Book",
+    "definition": "*Purpose*\n\n\nThe ((Fulfillment Book)) data object is a Runbook for the fulfillment of individual Resources as part of the Fulfillment Orchestration functional component. The plan can either be an automated template or/and manual process description.\n\n*Key Attributes*\n\nThe Fulfillment Book data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Fulfillment Book record\n* *Category:* helps in associating the Fulfillment Book to the Desired Product Instance\n* *Des",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Gather Influencers",
+    "definition": "The purpose of the value stream stage \"`Gather Influencers`\" is to bring together inputs for a planning cycle. Typical inputs include: consumer demand, improvement ideas, new technology opportunities, technology lifecycle events (e.g., end-of-life), and any known policy (legal and regulatory demands) or budget constraints for the Digital Product Portfolio. Other inputs may include an internal and/or external environmental scan to identify strengths, weaknesses, opportunities, and threats. Discus",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Identity",
+    "definition": "*Purpose*\n\n\nThe ((Identity)) data object identifies, authenticates, and authorizes individuals (machines and users) who are required to access the Consumption Experience engagement portal.\n\n*Key Attributes*\n\nThe Identity data object shall have the following key data attributes:\n\n* *Id:* unique identifier value for the Identity\n* *Name:* name of the Identity\n* *Discriminator:* indicates the Identity type (i.e., user, agent, group, or role) of the Identity\n* *Location:* location of an Identity ass",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Identity and Access Management",
+    "definition": "The ability to design, develop manage, and control the security of automation services and information to meet requirements.  The capability to ensure the Confidentiality, Integrity and Availability of an Organization\u2019s Assets, information, data and IT Services.  Authorization and Access Management usually forms part of an organizational approach to Security Management that has a wider scope than the IT Service Provider, and includes handling of paper, building access, phone calls, etc., for the",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Implement Service Offer",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Implement Service Offer`\" is to onboard the Service Offer into the Service Offer Catalog and to prepare all that is needed so that the Service Offer can be published.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Incident",
+    "definition": "*Purpose*\n\n\nThe ((Incident)) data object hosts and manages Incident data and the lifecycle of the Incident.\n\n*Key Attributes*\n\nThe Incident data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Incident\n* *Title:* title of the Incident\n* *Category:* aids in determining assignment and prioritization\n* *Subcategory:* second level of categorization, following the Category attribute\n* *Status:* current stage in the lifecycle of an Incident\n* *Status Time:* time ",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Incident Management",
+    "definition": "The ability responsible for managing the Lifecycle of all Incidents. The primary Objective of Incident Management is to return the IT Service to Customers as quickly as possible.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Integrate",
+    "definition": "<<<\n*Overview*\n\nThe value stream \"`Integrate`\", as shown in <<fig-integrate_value_stream>>, creates a new Product Release. It covers the planning, design, development (or configuration), and testing of a new Product Release (in non-production environments), and makes the Product Release available for deployment and release into production. A new Product Release can also be related to an emergency fix needed to resolve a production issue (such as resolving vulnerabilities and critical bugs).\n\nThe",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Interaction",
+    "definition": "*Purpose*\n\n\nThe ((Interaction)) data object manages a Consumption Experience for consumers that represents a request for assistance. The Interaction record can be created either through a virtual agent conversation (chatbot), a traditional self-service interface, or service desk agents. The Interaction determines whether the engagement is a new service order, a Change, an Incident, or a simple RFI such as knowledge, contract, chargeback information, etc.\n\n*Key Attributes*\n\nThe Interaction data o",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "IT4IT Value Streams",
+    "definition": "The IT4IT Value Streams, as shown in <<fig-it4it_value_streams>>, are integrated streams of capabilities within the Architecture Reference Model. They support a holistic lifecycle approach for the planning, creation, delivery, modification, operation, support, and retirement of a Digital Product, combining all of the necessary capabilities to deliver value and support to the dependent parts of the Digital Product lifecycle.\n\n\n\nDespite being highly integrated, value creation with regards to Digit",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Knowledge Item",
+    "definition": "*Purpose*\n\n\nThe ((Knowledge Item)) data object contains information to be used by both operators and the consuming business as structured searchable content managed and maintained.\n\n*Key Attributes*\n\nThe Knowledge Item data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Knowledge Item\n* *Title:* title of the Knowledge Item\n* *Status:* for example, draft, revise, published, review, archived\n* *Author Id:* unique identifier of the responsible author\n* *Publi",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Knowledge Management",
+    "definition": "The ability to gather, analyze, store and share knowledge and information within an Organization. The primary purpose of Knowledge Management is to improve Efficiency by reducing the need to rediscover knowledge.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "KPI",
+    "definition": "*Purpose*\n\n\nThe ((KPI)) data object is the definition of an objective that is measured, its requested thresholds, and the exact mathematical method in which measurement data items are used in order to calculate the KPI measurements.\n\n*Key Attributes*\n\nThe KPI data object shall have the following key data attributes:\n\n* *Id:* unique identifier of a KPI\n* *Name:* name of the KPI\n* *Timestamp:* time the KPI was measured\n* *Metric:* the definition of the data collected as input for the metric calcul",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Log",
+    "definition": "*Purpose*\n\n\nA ((Log)) data object captures information related to CIs in order to better understand performance, health, and/or usage of an Actual Product Instance.\n\n*Key Attributes*\n\nThe Log data object shall have the following key data attributes:\n\n* *Id:* unique identifier of a Log record\n* *Timestamp:* time of the Log event\n* *Data:* collected Log text\n\n*Key Data Object Relationships*\n\nThe Log data object shall maintain the following relationships:\n\n* Log to Event (n:m): according to monitor",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Measurement & Reporting",
+    "definition": "Measurement & Reporting is the ability to consolidate information across the various value streams and functional components, to assess and evaluate metrics and KPIs, and provide service reporting, analytics, dashboards and scorecards.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Operate",
+    "definition": "*Overview*\n\nThe value stream \"`Operate`\", as shown in <<fig-operate_value_stream>>, monitors and ensures that the availability and performance of Actual Product Instances are within the boundaries of their agreed Service Contract and Key Performance Indicator (KPI) targets. The scope of this value stream includes managing any compliance and security aspects of running Digital Product Instances and underlying systems that may result from deployment and/or fulfillment. The IT4IT Standard describes",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Operations  Management",
+    "definition": "The ability to perform activities carried out by IT Operations Control, including Console Management, Job Scheduling, Backup and Restore, and Print and Output Management. IT Operations is also used as a synonym for Service Operation",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Order",
+    "definition": "<<<\n\n*Purpose*\n\n\nThe ((Order)) data object represents the formal request for the creation of, modifications to, or deletion of user consumption of a Service Offer.\n\n*Key Attributes*\n\nThe Order data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Order (request)\n* *Status:* controls the status of the Fulfillment functional component\n* *Date:* date/time the Order was received\n* *Latest Fulfill Date:* maximum date/time by which the Order needs to be fulfilled",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Performance Management",
+    "definition": "The ability responsible for day-to-day Performance Management Activities. These include monitoring, threshold detection, Performance analysis and Tuning, and implementing changes related to Performance and Capacity.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Pipeline",
+    "definition": "*Purpose*\n\n\nThe ((Pipeline)) data object defines and controls the execution of all the activities (and stages) to orchestrate and validate the build, and the deployment and testing activities required to securely deliver a modified Product Release.\n\n*Key Attributes*\n\nThe Pipeline data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Pipeline\n* *Name:* name of the Pipeline\n* *Version:* version of the Pipeline\n\n*Key Data Object Relationships*\n\nThe Pipeline dat",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Plan & Approve Deployment",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Plan & Approve Deployment`\"` is to create a deployment plan for a Digital Product and, based on this plan, to sign it off with all relevant stakeholders.\n\nThe details of the plan and the extent of approval required depends on the complexity of the deployment.\n\n<<<",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Plan Product Release",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Plan Product Release`\" is to plan all development and testing activities required for creating the Product Release. Multiple teams may be needed, and different development methodologies may be used. This value stream stage is revisited as it oversees the other value stream stages in this value stream to cater for changes in the planning and iterations of the Design & Develop value stream stage.\n\n<<<",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Policy",
+    "definition": "*Purpose*\n\n\nThe ((Policy)) data object defines and maintains a Policy to the digital organization.\n\n*Key Attributes*\n\nThe Policy data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Policy\n* *Name:* name of the Policy\n* *Description:* description/details of the Policy\n* *Applicable Geography:* to which geographies the Policy applies; e.g., certain policies could be country-specific or may have country-specific customizations\n\n<<<\n\n*Key Data Object Relations",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Policy Management",
+    "definition": "The ability to define and maintain the policies, principles, rules and standards governing the implementation to be compliant towards the target state.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Portfolio Backlog Item",
+    "definition": "*Purpose*\n\n\nThe ((Portfolio Backlog Item)) data object is a discrete and specific statement of work with acceptance criteria, funding requirements, and detailed work definitions. It may be a collection of many smaller work items, such as work packages or Product Backlog Items.\n\n*Key Attributes*\n\nThe Portfolio Backlog Item data object shall have the following key data attributes:\n\n* *Id:* unique identifier; e.g., number of the Portfolio Backlog Item\n* *Name:* descriptive title of what the Portfol",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Prioritize Backlog Items",
+    "definition": "The purpose of the value stream stage \"`Prioritize Backlog Items`\" is to refine qualified Portfolio Backlog Items and mandates for new or existing Digital Product investment decisions. The budget allocated in the Evaluate value stream for the Product Portfolio is used to explore Digital Product ideas and determine feasibility. This should include ensuring that scoped Product Backlog Items deliver value, mitigate risks, and meet governance criteria (technology, security, reliability, supportabili",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Problem",
+    "definition": "*Purpose*\n\n\nThe ((Problem)) data object defines a Problem and manages the Problem lifecycle.\n\n*Key Attributes*\n\nThe Problem data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Problem\n* *Title:* title of the Problem\n* *Category:* aids in determining assignment and prioritization\n* *Subcategory:* second level of categorization, following the Category attribute\n* *Description:* description of the Problem\n* *Status:* current stage in the lifecycle of a Proble",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Problem  Management",
+    "definition": "The ability to manage the Lifecycle of all Problems. The primary objectives of Problem Management are to prevent Incidents from happening, and to minimize the Impact of Incidents that cannot be prevented.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Procurement Management",
+    "definition": "The ability to receive and execute purchase orders for supplies, equipment, products, and services, and to handle purchase exceptions.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Product Backlog Item",
+    "definition": "*Purpose*\n\nThe ((Product Backlog Item)) represents a work item associated with a Digital Product that when fulfilled will be associated with a Product Release.\n\nTypes of work item vary depending on development methodology and may include epics, features, stories, story tasks, fixes, enhancements, and so on. Product Backlog Items describe the full range of work and artifacts required to complete the Product Release. This includes not only code and configuration information, but also the creation ",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Product Backlog Management",
+    "definition": "The ability to plan, resource, and execute a sequenced set of activities of prescribed duration that are managed together to achieve a defined scope of deliverables and other outcomes within established time, budget, and quality parameters.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Product Design",
+    "definition": "*Purpose*\n\n\nThe ((Product Design)) data object is the collection of design artifacts related to a Digital Product, together with the changes to the Product Design for a specific Product Release. It represents the grouping of logical components necessary to provide the expected outcome or service interaction. This includes the design for non-functional requirements such as those related to security, privacy, availability, and performance.\n\n*Key Attributes*\n\nThe Product Design data object shall ha",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Product Design Management",
+    "definition": "The ability to design new or changed service software functionality and data.\nAbility to identify the new or existing services required to meet the needs of the Scope Agreement and IT Initiative, including both service systems and service offers.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Product Development",
+    "definition": "The ability to implement new or changed software services application and data components by coding, code unit verification and defect correction.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Product Portfolio Management",
+    "definition": "The ability to create and manage the portfolio of services in plan, transition, production, and retirement with the aim to deliver the maximal aggregate value to the business objectives.\n\nIt maintains the authoritative source for the list of services that IT delivers, has delivered in the past, or brokers to itself and business.\n\nIT services within the Service Portfolio typically correspond to one or more entries in the Offer Catalog.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Product Release",
+    "definition": "*Purpose*\n\n\nThe ((Product Release)) data object represents a candidate or actual release of the Digital Product. A release relates to a single Product Design. It represents a version of the Digital Product with all associated documentation and artifacts required to fully support the product, including, for example, release notes, user guides, training materials, updated Knowledge Items, etc. It must contain a set of features that are sufficient to produce an outcome aligned to the value expectat",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Product Release Blueprint",
+    "definition": "*Purpose*\n\n\nThe ((Product Release Blueprint)) data object provides the definition and specification of a release with all related components, dependencies, and required configurations as part of the Digital Product. It contains the description and procedures in order to activate, deploy, and operate an instantiation and its underlying components including software components and required resources. It may have many variations for a given Product Release as considerations such as environmental (d",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Product Sales Management",
+    "definition": "The ability to generate, accept, approve, and manage customer orders for products and services.\n\nThe ability to strengthen the IT business value, increase consumer awareness and IT customer loyalty, and drive traffic to the designated IT sales channels/portals.\n\nThe ability to sell/promote the IT offer and facilitate the IT customer/consumer buying/selection process before, during, and after sales/selection through all channels.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Propose Investments",
+    "definition": "The purpose of the value stream stage \"`Propose Investments`\" is to prioritize a list of opportunities and associated Scope Agreements. The prioritization should be based on a scoring method that considers business value, risk, costs, time, and resource availability. Scope Agreements are evaluated to determine if there is already a solution in the Product Portfolio that can be used or modified to satisfy the business need. If it is determined that there is not an existing solution and the new de",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Publish Service Offer",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Publish Service Offer`\" is to activate or release the Service Offer so that it can be ordered by consumers.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Refine Product Backlog",
+    "definition": "The purpose of the value stream stage \"`Refine Product Backlog`\" is to translate a Scope Agreement into smaller pieces of work that can be assigned to product level features and linked to the product backlog. This includes organizing assigned backlog items into work packages and adjusting the Scope Agreement, business case, and budget as needed. The deliverables for this value stream stage are established Architecture Roadmap Items.\n\n<<<",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Release",
+    "definition": "*Overview*\n\nThe value stream \"`Release`\", as shown in <<fig-release_value_stream>>, ensures that the Service Offers for ordering a new, a change in, or the decommissioning of an Actual Product Instance or its support to them are offered to consumers. The Release value stream maintains the Service Offer Catalog, the catalog views, and the Service Offer promotion and information of available Service Offers to the consumer base so that the individual consumer can find and order Digital Products, or",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Release Management",
+    "definition": "The ability to plan, schedule and control the movement and installation of release configurations to test and live environments, while ensuring that the integrity of the environment is protected and that the correct components are released.\n\nAbility to create the Release Package, Product Release, Service Release Blueprints, and overall Product Release for developing and delivering new or changed services to the Fulfillment Execution capability to facilitate a smooth transition to IT operations.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Request Management",
+    "definition": "The ability to provide a channel for users to request and receive offered services.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Requirement",
+    "definition": "*Purpose*\n\n\nThe ((Requirement)) data object records which functionality or non-functional conditions to meet for a product.\n\n*Key Attributes*\n\nThe Requirement data object shall have the following key data attributes:\n\n* *Id:* unique identifier of a given Requirement\n* *Name:* short description/title of a given Requirement\n* *Description:* represents the more detailed description and statements of a given Requirement\n* *Purpose:* purpose of the Requirement\n* *Type:* identifies the category of a R",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Requirements Management",
+    "definition": "The ability to manage requirements through the lifecycle of a service. It collects, refines, scopes, and tracks progress of and maintains requirements before and after an IT Initiative(s) ha(s)(ve) been delivered. It maintains the traceability of each requirement to the original source (demand, IT or business standard or policy, and/or requestor) and to the source (code), solutions and/or test cases throughout the service lifecycle. Requirements can be maintained for different levels. For exampl",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Resolve Issue",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Resolve Issue`\" is to execute the (prepared) course of action to retain, restore, and confirm normal service operations.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Resource",
+    "definition": "*Purpose*\n\n\nThe ((Resource)) data object represents an asset or other entity that is limited in nature. It can be allocated to a Digital Product or it can be unallocated.\n\n*Key Attributes*\n\n* *Id:* unique identifier for each Resource\n* *Type:* describes the type of each Resource pool\n* *Status:* record if the Resource is available\n\n*Key Data Object Relationships*\n\nThe Resource data object shall maintain the following relationships:\n\n* Resource to Desired Product Instance (n:1): indicates if a Re",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Runbook",
+    "definition": "*Purpose*\n\n\nThe ((Runbook)) data object is a routine compilation of the procedures and operations which the administrator or operator of the system carries out. A Runbook can be either a manual process or an automated script.\n\n*Key Attributes*\n\nThe Runbook data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Runbook\n* *Description:* description of the Runbook\n* *Category:* aids in determining assignment and prioritization\n* *Execution Time:* date/time the R",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Scope Agreement",
+    "definition": "*Purpose*\n\nThe ((Scope Agreement)) data object represents a proposal to implement one or more rationalized Portfolio Backlog Items and Budget Items. Scope Agreements reflect budget, cost/benefit projections, scope, status, and other key attributes of proposed work. They can be defined in the context of portfolio- or product-level concerns. The Scope Agreement represents the agreement between the requesting party (usually the Digital Product portfolio manager) and the delivery party (such as a Di",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Select an Offer",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Select an Offer`\" is to help the customer to select the Digital Product Service Offers(s) best suited to their needs.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Service Catalog Management",
+    "definition": "The ability to publish and maintain a database or structured Document with information about all Live IT Services, including those available for deployment. It also includes the set of services available for reuse in the development of applications and other services.  The former are contracted for via SLA, the latter by OLA.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Service Contract",
+    "definition": "*Purpose*\n\n\nThe ((Service Contract)) data object describes the service characteristics and supports service measurement tracking, governance, and audit. Service Contracts can be related to logical services as well as physical services. Service Contracts related to logical services are known as Service Contract templates, while Service Contracts related to physical services are known as Service Contract instances. Each Service Contract data object is comprised of two main parts: the General Contr",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Service Level Management",
+    "definition": "The ability to define and negotiate service warranties and qualities of service that comprise standard or custom service level offerings, and to govern compliance to them.  SLM is responsible for ensuring that all IT Service Management Processes, Operational Level Agreements, and Underpinning Contracts, are appropriate for the agreed Service Level Targets. SLM monitors and reports on Service Levels, and holds regular Customer reviews.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Service Monitor",
+    "definition": "*Purpose*\n\n\nThe ((Service Monitor)) data object defined monitoring policies for CIs; that is, for the Actual Product Instance, or its underlying systems. The purpose is to understand the current status of the running service. The monitoring policies can for example specify:\n\n* Monitoring of the performance and availability (of the Digital Products and its components and dependencies)\n* Monitoring of user experience\n* Monitoring of security and scans for potential vulnerabilities\n* Monitoring of ",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Service Offer",
+    "definition": "*Purpose*\n\n\nThe ((Service Offer)) data object defines how a Service Offer template will be instantiated and under what terms and conditions \u2013 price, deployment, approval, workflow, service level (contract), etc.\n\n*Key Attributes*\n\nThe Service Offer data object shall have the following key data attributes:\n\n* *Id:* unique identifier for every Service Offer in the catalog\n* *Catalog Id:* identify in which catalog this Service Offer is available (from the Service Offer Catalog)\n* *Name:* descriptio",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Service Offer Catalog",
+    "definition": "*Purpose*\n\n\nThe ((Service Offer Catalog)) data object represents a set or collection of Service Offers that are grouped together as something that can be consumed by certain consumers or consumer groups.\n\n<<<\n\n*Key Attributes*\n\nThe Service Offer Catalog data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Service Offer Catalog\n* *Name:* Service Offer Catalog name used for consumers\n\n*Key Data Object Relationships*\n\nThe Service Offer Catalog data object sha",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Source",
+    "definition": "*Purpose*\n\n\nThe ((Source)) data object represents a collection of source code and configuration settings under version control as part of the configuration of a product. The Source data object fulfills the Requirements associated with the product.\n\nNOTE: The Source data object does not only represent the source code such as .NET, JavaScript(TM), or Java^(R)^, but also infrastructure as code, web pages, as well as configuration settings to define; for example, business rules, APIs, database schem",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Strategic Objective",
+    "definition": "*Purpose*\n\n\nThe ((Strategic Objective)) data object defines specific actionable goals and measurable outcomes for identified stakeholders and should be related to/or provide key results for the business case.\n\n<<<\n\n*Key Attributes*\n\nThe Strategic Objective data object shall have the following key data attributes:\n\n* *Id:* unique identifier; e.g., number of the Strategic Objective\n* *Name:* descriptive name of the Strategic Objective\n* *Description:* description/details of the Strategic Objective",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Strategic Theme",
+    "definition": "*Purpose*\n\n\nThe ((Strategic Theme)) data object is a statement of direction and priorities that summarize Strategic Objectives to provide business context for portfolio decision-making.\n\n*Key Attributes*\n\nThe Strategic Theme data object shall have the following key data attributes:\n\n* *Id:* unique identifier; e.g., number of the Strategic Theme\n* *Name:* descriptive name of the Strategic Theme\n* *Description:* description/details of the Strategic Theme\n\n*Key Data Object Relationships*\n\n* Strateg",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Strategy Management",
+    "definition": "The ability to create establish business strategies and business plans to increase customer value, to lead the direction for the organization into the future, to develop and harmonize the organizations strategic landscape and to develop competitive business strategies.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Subscribe to Service Offer",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Subscribe to Service Offer`\" is to make the Actual Product Instance, as result of the Order and Desired Product Instance, available to the customer, in such a way that the customer is able to consume the Digital Product.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Subscription",
+    "definition": "*Purpose*\n\nThe ((Subscription)) data object represents the rights to access a service that has been provided to a consumer.\n\n<<<\n\n*Key Attributes*\n\nThe Subscription data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the Subscription\n* *Status:* provides a status update to consumers on the Order status at the Subscription level, such as WIP, RFI, completed, closed, etc.\n* *Start Date:* the date on which the Subscription was created\n* *Expiry Date:* the date o",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Test Case",
+    "definition": "*Purpose*\n\n\nThe ((Test Case)) data object defines how to validate a particular aspect of a Product Release. It is used to document what makes a product fit-for-purpose.\n\n*Key Attributes*\n\nThe Test Case data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Test Case\n* *Name:* meaningful name for the Test Case\n* *Description:* summary or short description of the Test Case\n* *Status:* lifecycle status of the Test Case\n* *Result:* last known Test Case execution ",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Test Management",
+    "definition": "The ability to plan and execute tests that ensure the IT service will support the customer\u2019s requirements at the agreed service levels. It prepares test environment, plans and designs tests, and executes all functional and non-functional tests including performance and stress testing.\n\nIt creates Defect data objects that are consumed by the Defect functional component. It provides test execution reports for the tested Requirements and ensures that the operations tooling works as expected (monito",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Test Plan",
+    "definition": "<<<\n\n*Purpose*\n\n\nThe ((Test Plan)) data object is a dynamic plan defining the test scope, test coverage, and associated Test Cases to be executed as part of new builds and/or releases. Multiple Test Plans can be created for a Digital Product. The Test Plan ensures that all required Test Cases are executed and verified as part of a Product Release.\n\n*Key Attributes*\n\nThe Test Plan data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Test Plan\n* *Name:* meani",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Usage Record",
+    "definition": "*Purpose*\n\n\nThe ((Usage Record)) data object represents a measurement of consumption of a particular service or service component. An example Usage Record can be composed of (internal) hours, system usage (capacity, CPUs, etc.), or external supplier usage.\n\n*Key Attributes*\n\nThe Usage Record data object shall have the following key data attributes:\n\n* *Id:* unique identifier for the service usage\n* *Usage Date From:* date from which the service usage is captured (linked to billing frequency in t",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Validate Deployment",
+    "definition": "*Description*\n\nThe purpose of the value stream stage \"`Validate Deployment`\" is to ensure that all aspects of the deployment activities were correctly executed. This includes checking that the Product Instance is indeed running and configured according to plan, and that the monitoring and documentation associated is configured and made available.",
+    "category": "Value Stream",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Value Stream",
+    "definition": "*Purpose*\n\n\nThe ((Value Stream)) data object represents an end-to-end view of how value is achieved for a given stakeholder. A Value Stream is depicted as an end-to-end collection of value-adding activities that creates a result for a customer, stakeholder, or end-user.\n\n*Key Attributes*\n\nThe Value Stream data object shall have the following key data attributes:\n\n* *Id:* unique identifier of the Value Stream\n* *Name:* name of the Value Stream\n* *Description:* description of the Value Stream\n* *S",
+    "category": "Data Object",
+    "source": "IT4IT Reference Architecture 3.0"
+  },
+  {
+    "term": "Vendor Management",
+    "definition": "The ability to ensure that all Contracts and agreements with Internal and External Service Providers/Suppliers support the needs of the Business, and that all Internal and External Service Providers/Suppliers meet their contractual/agreed commitments.",
+    "category": "Capability",
+    "source": "IT4IT Reference Architecture 3.0"
+  }
+]

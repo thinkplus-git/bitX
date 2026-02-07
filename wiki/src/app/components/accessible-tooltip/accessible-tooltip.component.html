@@ -1,0 +1,39 @@
+<!-- WCAG-Compliant Tooltip Container -->
+<div
+  [id]="tooltipId"
+  class="tooltip"
+  role="tooltip"
+  [attr.aria-describedby]="triggerId"
+  (mouseenter)="onTooltipMouseEnter()"
+  (mouseleave)="onTooltipMouseLeave()"
+  [style.top.px]="position.top"
+  [style.left.px]="position.left"
+>
+  <!-- Tooltip Arrow -->
+  <div class="tooltip-arrow"></div>
+
+  <!-- Tooltip Content -->
+  <div class="tooltip-content">
+    <!-- Title: Term + Full Form for abbreviations -->
+    <div class="tooltip-header">
+      <span class="tooltip-term">{{ definition.term }}</span>
+      <span *ngIf="definition.isAbbreviation && definition.fullForm" class="tooltip-separator">:</span>
+      <span *ngIf="definition.fullForm" class="tooltip-fullform">{{ definition.fullForm }}</span>
+    </div>
+
+    <!-- Description -->
+    <p *ngIf="definition.description" class="tooltip-description">
+      {{ definition.description }}
+    </p>
+
+    <!-- Category badge -->
+    <div *ngIf="definition.category" class="tooltip-footer">
+      <span class="tooltip-category">{{ definition.category }}</span>
+    </div>
+  </div>
+
+  <!-- Dismiss hint (for keyboard users) -->
+  <div class="tooltip-hint" aria-hidden="true">
+    Press Escape to close
+  </div>
+</div>

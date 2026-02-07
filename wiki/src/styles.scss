@@ -1,0 +1,702 @@
+// Tailwind CSS 4 - CSS-first configuration
+@import "tailwindcss";
+
+// BitX Wiki Global Styles
+// Professional documentation styling for dark/light themes
+
+// Gotham Rounded Book font (commercial - requires font files)
+// Note: Only Book weight available - browser will synthesize other weights
+@font-face {
+  font-family: 'Gotham Rounded';
+  src: url('/assets/fonts/GothamRounded-Book.woff2') format('woff2'),
+       url('/assets/fonts/GothamRounded-Book.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Fallback fonts from Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap');
+
+// Tailwind 4 Theme Configuration
+@theme {
+  // BitX Brand Colors
+  --color-bitx-forest-dark: #002623;
+  --color-bitx-forest: #054239;
+  --color-bitx-forest-light: #428177;
+
+  --color-bitx-gold-dark: #988561;
+  --color-bitx-gold: #b9a779;
+  --color-bitx-gold-light: #edebe0;
+
+  --color-bitx-charcoal-dark: #161616;
+  --color-bitx-charcoal: #3d3a3b;
+  --color-bitx-charcoal-light: #ffffff;
+
+  // Teal accent
+  --color-teal-primary: #058192;
+  --color-teal-light: #5ee7f7;
+  --color-teal-dark: #046d7a;
+
+  // Fonts
+  --font-sans: 'Gotham Rounded', 'Nunito', system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+}
+
+// CSS Variables for runtime access
+:root {
+  // Forest Green
+  --bitx-forest-dark: #002623;
+  --bitx-forest: #054239;
+  --bitx-forest-light: #428177;
+
+  // Golden Wheat
+  --bitx-gold-dark: #988561;
+  --bitx-gold: #b9a779;
+  --bitx-gold-light: #edebe0;
+
+  // Charcoal
+  --bitx-charcoal-dark: #161616;
+  --bitx-charcoal: #3d3a3b;
+  --bitx-charcoal-light: #ffffff;
+
+  // Teal accent
+  --teal-primary: #058192;
+  --teal-light: #5ee7f7;
+  --teal-dark: #046d7a;
+
+  // Semantic colors (light theme default)
+  --bitx-primary: var(--bitx-forest);
+  --bitx-accent: var(--teal-primary);
+  --bitx-text: #1a1a1a;
+  --bitx-text-secondary: rgba(0, 0, 0, 0.65);
+  --bitx-text-muted: rgba(0, 0, 0, 0.45);
+  --bitx-bg: #f8f9fa;
+  --bitx-bg-surface: #ffffff;
+  --bitx-bg-elevated: #ffffff;
+  --bitx-border: rgba(0, 0, 0, 0.1);
+}
+
+// Dark theme overrides
+.dark-theme {
+  --bitx-text: rgba(255, 255, 255, 0.85);
+  --bitx-text-secondary: rgba(255, 255, 255, 0.6);
+  --bitx-text-muted: rgba(255, 255, 255, 0.4);
+  --bitx-bg: #0f0f0f;
+  --bitx-bg-surface: #1a1a1a;
+  --bitx-bg-elevated: #242424;
+  --bitx-border: rgba(255, 255, 255, 0.1);
+}
+
+// Keep .light-theme for backwards compatibility
+.light-theme {
+  --bitx-text: #1a1a1a;
+  --bitx-text-secondary: rgba(0, 0, 0, 0.65);
+  --bitx-text-muted: rgba(0, 0, 0, 0.45);
+  --bitx-bg: #f8f9fa;
+  --bitx-bg-surface: #ffffff;
+  --bitx-bg-elevated: #ffffff;
+  --bitx-border: rgba(0, 0, 0, 0.1);
+}
+
+// Reset adjustments
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Gotham Rounded', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--bitx-text);
+  background-color: var(--bitx-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Scrollbar (light theme default)
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+.dark-theme {
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+// Selection with teal accent
+::selection {
+  background-color: rgba(5, 129, 146, 0.3);
+  color: var(--bitx-text);
+}
+
+// Focus
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal-primary);
+  outline-offset: 2px;
+}
+
+// Link styling
+a {
+  color: var(--teal-primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--teal-light);
+  }
+}
+
+// Link hover in light theme uses darker teal
+a:hover {
+  color: var(--teal-dark);
+}
+
+.dark-theme a:hover {
+  color: var(--teal-light);
+}
+
+// Code styling (light theme default)
+code {
+  font-family: 'Roboto Mono', monospace;
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  color: var(--teal-dark);
+}
+
+.dark-theme code {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--teal-light);
+}
+
+pre {
+  font-family: 'Roboto Mono', monospace;
+  background-color: #f6f8fa;
+  color: #24292f;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+
+  code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+}
+
+.dark-theme pre {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+// Typography utilities
+.text-gradient {
+  background: linear-gradient(135deg, var(--teal-primary) 0%, var(--teal-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Card utilities
+.card {
+  background: var(--bitx-bg-surface);
+  border: 1px solid var(--bitx-border);
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(5, 129, 146, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.card-elevated {
+  background: var(--bitx-bg-elevated);
+  border: 1px solid var(--bitx-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+// Hero gradient backgrounds
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(5, 129, 146, 0.15) 0%, rgba(5, 129, 146, 0.05) 50%, transparent 100%);
+}
+
+.hero-gradient-radial {
+  background: radial-gradient(ellipse at top left, rgba(5, 129, 146, 0.2) 0%, transparent 50%);
+}
+
+// Badge utilities (supplement to BadgeComponent)
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  border-radius: 9999px;
+}
+
+.badge-complete {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.badge-in-progress {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.badge-pending {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.badge-new {
+  background-color: rgba(139, 92, 246, 0.1);
+  color: #8b5cf6;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.badge-updated {
+  background-color: rgba(236, 72, 153, 0.1);
+  color: #ec4899;
+  border: 1px solid rgba(236, 72, 153, 0.2);
+}
+
+// Button utilities
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  background-color: var(--teal-primary);
+  color: white;
+
+  &:hover:not(:disabled) {
+    background-color: var(--teal-dark);
+  }
+}
+
+.btn-secondary {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--bitx-text);
+  border: 1px solid var(--bitx-border);
+
+  &:hover:not(:disabled) {
+    background-color: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.15);
+  }
+}
+
+.dark-theme .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.1);
+
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--bitx-text-secondary);
+
+  &:hover:not(:disabled) {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--bitx-text);
+  }
+}
+
+.dark-theme .btn-ghost {
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+// Callout/Admonition blocks
+.callout {
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  margin: 1.5rem 0;
+  border-left: 4px solid;
+
+  .callout-title {
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .callout-content {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+}
+
+.callout-info {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+
+  .callout-title {
+    color: #2563eb;
+  }
+}
+
+.callout-warning {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: #f59e0b;
+
+  .callout-title {
+    color: #d97706;
+  }
+}
+
+.callout-error {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+
+  .callout-title {
+    color: #dc2626;
+  }
+}
+
+.callout-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: #10b981;
+
+  .callout-title {
+    color: #059669;
+  }
+}
+
+.callout-tip {
+  background-color: rgba(139, 92, 246, 0.1);
+  border-color: #8b5cf6;
+
+  .callout-title {
+    color: #7c3aed;
+  }
+}
+
+.dark-theme {
+  .callout-info .callout-title { color: #60a5fa; }
+  .callout-warning .callout-title { color: #fbbf24; }
+  .callout-error .callout-title { color: #f87171; }
+  .callout-success .callout-title { color: #34d399; }
+  .callout-tip .callout-title { color: #a78bfa; }
+}
+
+// Animation utilities
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+// Spacing utilities for consistent vertical rhythm
+.space-y-content > * + * {
+  margin-top: 1.5rem;
+}
+
+.space-y-section > * + * {
+  margin-top: 3rem;
+}
+
+// Text balance for better readability
+.text-balance {
+  text-wrap: balance;
+}
+
+// Truncation
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// =================================================================
+// Glossary Tooltip Term Styles (WCAG Compliant)
+// =================================================================
+
+// Base style for terms with tooltips
+.tooltip-term {
+  color: var(--teal-primary);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+  border-radius: 2px;
+  transition: all 0.15s ease;
+
+  &:hover,
+  &:focus {
+    background-color: rgba(5, 129, 146, 0.15);
+    text-decoration-style: solid;
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--teal-primary);
+    outline-offset: 2px;
+  }
+}
+
+// First occurrence styling (WCAG G97 - expanded form)
+.tooltip-term.first-occurrence {
+  font-style: normal;
+
+  // The expanded form is already shown in the text,
+  // so we use a slightly different visual treatment
+  &::after {
+    content: '';
+  }
+}
+
+// Abbreviation element specific styling
+abbr.tooltip-term {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+
+// Light theme is now default - tooltip uses darker teal
+.tooltip-term {
+  color: var(--teal-dark);
+
+  &:hover,
+  &:focus {
+    background-color: rgba(5, 129, 146, 0.1);
+  }
+}
+
+// Dark theme adjustments
+.dark-theme {
+  .tooltip-term {
+    color: var(--teal-primary);
+
+    &:hover,
+    &:focus {
+      background-color: rgba(5, 129, 146, 0.15);
+    }
+  }
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+  .tooltip-term {
+    text-decoration-thickness: 2px;
+    font-weight: 600;
+  }
+}
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .tooltip-term {
+    transition: none;
+  }
+}
+
+// =================================================================
+// Large Display / 4K Responsive Breakpoints
+// =================================================================
+
+// 2K displays (2560px)
+@media screen and (min-width: 2560px) {
+  html {
+    font-size: 17px;
+  }
+
+  body {
+    font-size: 1rem;
+  }
+
+  .card,
+  .card-elevated {
+    border-radius: 1rem;
+  }
+
+  .callout {
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.625rem;
+  }
+
+  .btn {
+    padding: 0.625rem 1.25rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+  }
+
+  code {
+    padding: 0.175rem 0.5rem;
+    border-radius: 0.375rem;
+  }
+
+  pre {
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.625rem;
+
+    code {
+      font-size: 0.875rem;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+// 4K displays (3840px)
+@media screen and (min-width: 3840px) {
+  html {
+    font-size: 20px;
+  }
+
+  .card,
+  .card-elevated {
+    border-radius: 1.25rem;
+  }
+
+  .callout {
+    padding: 1.5rem 2rem;
+    border-radius: 0.75rem;
+    border-left-width: 6px;
+  }
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.125rem;
+    border-radius: 0.625rem;
+    gap: 0.625rem;
+  }
+
+  code {
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.5rem;
+  }
+
+  pre {
+    padding: 1.5rem 2rem;
+    border-radius: 0.75rem;
+
+    code {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 6px;
+  }
+
+  .badge-status {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+// Ultra-wide 4K (5120px - 5K/Ultrawide)
+@media screen and (min-width: 5120px) {
+  html {
+    font-size: 24px;
+  }
+}

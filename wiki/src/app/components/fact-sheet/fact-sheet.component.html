@@ -1,0 +1,150 @@
+<div class="fact-sheet" *ngIf="data">
+  <!-- Phase Header -->
+  <div class="fact-sheet-header">
+    <div class="header-content">
+      <span class="phase-label">{{ data.phase }}</span>
+      <h2 class="fact-sheet-title">{{ data.title }}</h2>
+      <p class="fact-sheet-description">{{ data.description }}</p>
+    </div>
+    <div class="header-status">
+      <app-badge [text]="data.status" [color]="getStatusColor()"></app-badge>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-label">Overall Progress</span>
+      <span class="progress-value">{{ data.progress }}%</span>
+    </div>
+    <div class="progress-bar">
+      <div
+        class="progress-fill"
+        [style.width.%]="data.progress"
+        [style.backgroundColor]="getProgressColor()"
+      ></div>
+    </div>
+  </div>
+
+  <!-- Metrics Grid -->
+  <div class="metrics-grid">
+    <div
+      class="metric-card"
+      *ngFor="let metric of data.metrics"
+      [class]="'metric-' + (metric.color || 'teal')"
+    >
+      <div class="metric-icon" *ngIf="metric.icon">{{ metric.icon }}</div>
+      <div class="metric-content">
+        <span class="metric-value">{{ metric.value }}</span>
+        <span class="metric-label">{{ metric.label }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-section" *ngIf="data.timeline">
+    <h3 class="section-title">Timeline</h3>
+    <div class="timeline-content">
+      <div class="timeline-item" *ngIf="data.timeline.start">
+        <span class="timeline-label">Start</span>
+        <span class="timeline-value">{{ data.timeline.start }}</span>
+      </div>
+      <div class="timeline-item" *ngIf="data.timeline.end">
+        <span class="timeline-label">End</span>
+        <span class="timeline-value">{{ data.timeline.end }}</span>
+      </div>
+      <div class="timeline-item" *ngIf="data.timeline.duration">
+        <span class="timeline-label">Duration</span>
+        <span class="timeline-value">{{ data.timeline.duration }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Deliverables -->
+  <div class="deliverables-section" *ngIf="data.keyDeliverables && data.keyDeliverables.length > 0">
+    <h3 class="section-title">Key Deliverables</h3>
+    <ul class="deliverables-list">
+      <li *ngFor="let deliverable of data.keyDeliverables">
+        <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg>
+        {{ deliverable }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Requirement Types Section -->
+  <div class="requirement-types-section" *ngIf="data.requirementTypes && data.requirementTypes.length > 0">
+    <h3 class="section-title">Requirement Types</h3>
+
+    <div class="requirement-types-list">
+      <div
+        class="requirement-type-card"
+        *ngFor="let reqType of data.requirementTypes"
+        [class.expanded]="isTypeExpanded(reqType)"
+      >
+        <!-- Type Header (always visible) -->
+        <div class="type-header" (click)="toggleTypeExpand(reqType)">
+          <div class="type-header-left">
+            <span class="type-icon" *ngIf="reqType.icon">{{ reqType.icon }}</span>
+            <div class="type-info">
+              <h4 class="type-title">{{ reqType.title }}</h4>
+              <span class="type-count">{{ reqType.count }} items</span>
+            </div>
+          </div>
+          <div class="type-header-right">
+            <div class="type-progress-mini">
+              <div
+                class="type-progress-fill-mini"
+                [style.width.%]="reqType.progress"
+                [style.backgroundColor]="getTypeProgressColor(reqType.progress)"
+              ></div>
+            </div>
+            <app-badge [text]="reqType.status" [color]="getTypeStatusColor(reqType.status)" size="sm"></app-badge>
+            <svg
+              class="expand-icon"
+              [class.rotated]="isTypeExpanded(reqType)"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Type Details (expanded) -->
+        <div class="type-details" *ngIf="isTypeExpanded(reqType)">
+          <p class="type-description">{{ reqType.description }}</p>
+
+          <!-- Type Metrics -->
+          <div class="type-metrics-grid">
+            <div
+              class="type-metric-card"
+              *ngFor="let metric of reqType.metrics"
+              [class]="'metric-' + (metric.color || 'teal')"
+            >
+              <div class="metric-icon" *ngIf="metric.icon">{{ metric.icon }}</div>
+              <div class="metric-content">
+                <span class="metric-value">{{ metric.value }}</span>
+                <span class="metric-label">{{ metric.label }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Type Deliverables -->
+          <div class="type-deliverables" *ngIf="reqType.keyDeliverables && reqType.keyDeliverables.length > 0">
+            <h5 class="type-section-title">Key Deliverables</h5>
+            <ul class="type-deliverables-list">
+              <li *ngFor="let deliverable of reqType.keyDeliverables">
+                <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                {{ deliverable }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

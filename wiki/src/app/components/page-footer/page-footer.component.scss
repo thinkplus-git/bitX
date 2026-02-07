@@ -1,0 +1,378 @@
+// BitX Wiki Page Footer Styles
+// Light theme default, dark theme via .dark-theme class
+
+$teal-primary: #058192;
+
+// Light theme default
+.page-footer {
+  position: fixed;
+  bottom: 0;
+  left: 280px; // Sidebar width
+  right: 220px; // TOC width
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  z-index: 50;
+
+  @media (max-width: 1280px) {
+    right: 0; // No TOC on smaller screens
+  }
+
+  @media (max-width: 1024px) {
+    left: 0; // No sidebar on mobile
+  }
+}
+
+// What's Next Section
+.whats-next {
+  margin-bottom: 2rem;
+
+  .section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 1rem 0;
+  }
+}
+
+.related-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.related-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(5, 129, 146, 0.08);
+    border-color: rgba(5, 129, 146, 0.2);
+
+    .link-arrow {
+      transform: translateX(4px);
+      color: $teal-primary;
+    }
+  }
+
+  .link-title {
+    font-weight: 500;
+    color: #1a1a1a;
+    flex: 1;
+  }
+
+  .link-description {
+    font-size: 0.875rem;
+    color: rgba(0, 0, 0, 0.5);
+    display: none;
+
+    @media (min-width: 640px) {
+      display: block;
+    }
+  }
+
+  .link-arrow {
+    width: 1rem;
+    height: 1rem;
+    color: rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+}
+
+// Feedback Section - centered in the footer
+.feedback-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.feedback-prompt {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.feedback-text {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.feedback-buttons {
+  display: flex;
+  gap: 0.5rem;
+
+  &.feedback-given {
+    .feedback-btn:not(.selected) {
+      opacity: 0.3;
+    }
+  }
+}
+
+.feedback-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.375rem;
+  color: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.15);
+  }
+
+  &.selected {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #10b981;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  span {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+}
+
+.edit-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.375rem;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.15);
+    color: rgba(0, 0, 0, 0.9);
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.nav-spacer {
+  flex: 1;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  max-width: 280px;
+
+  &:hover {
+    background: rgba(5, 129, 146, 0.08);
+    border-color: rgba(5, 129, 146, 0.2);
+
+    svg {
+      color: $teal-primary;
+    }
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    color: rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+  }
+
+  &.nav-prev {
+    justify-content: flex-start;
+
+    .nav-content {
+      text-align: left;
+    }
+  }
+
+  &.nav-next {
+    justify-content: flex-end;
+
+    .nav-content {
+      text-align: right;
+    }
+  }
+}
+
+.nav-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-label {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.nav-title {
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+// Dark theme
+:host-context(.dark-theme) {
+  .page-footer {
+    background: rgba(26, 26, 26, 0.8);
+    border-top-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .whats-next .section-title {
+    color: #fff;
+  }
+
+  .related-link {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
+
+    &:hover {
+      background: rgba(5, 129, 146, 0.1);
+      border-color: rgba(5, 129, 146, 0.3);
+    }
+
+    .link-title {
+      color: #fff;
+    }
+
+    .link-description {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .link-arrow {
+      color: rgba(255, 255, 255, 0.4);
+    }
+  }
+
+  .feedback-section {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .feedback-text {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .feedback-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  .edit-link {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  .nav-link {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
+
+    &:hover {
+      background: rgba(5, 129, 146, 0.1);
+      border-color: rgba(5, 129, 146, 0.3);
+    }
+
+    svg {
+      color: rgba(255, 255, 255, 0.4);
+    }
+  }
+
+  .nav-label {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .nav-title {
+    color: #fff;
+  }
+}
+
+// Mobile responsive
+@media (max-width: 640px) {
+  .page-footer {
+    padding: 0.75rem 1rem;
+  }
+
+  .page-navigation {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .nav-link {
+    min-width: auto;
+    padding: 0.5rem 0.75rem;
+
+    &.nav-next {
+      margin-left: 0;
+    }
+  }
+
+  .feedback-section {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .feedback-prompt {
+    justify-content: center;
+  }
+
+  .feedback-text {
+    font-size: 0.75rem;
+  }
+}
