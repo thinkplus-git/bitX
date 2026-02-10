@@ -36,28 +36,44 @@
   <!-- Main Content Area -->
   <div class="wiki-body">
     <!-- Sidebar Navigation -->
-    <aside class="wiki-sidebar" [class.collapsed]="sidebarCollapsed">
-      <nav class="sidebar-nav">
-        <!-- Loading state for navigation -->
-        <div *ngIf="isLoadingNavigation" class="loading-indicator">
-          <div class="spinner"></div>
-          <span>Loading navigation...</span>
-        </div>
+    <div class="sidebar-container" [class.collapsed]="sidebarCollapsed">
+      <aside
+        class="wiki-sidebar"
+        [class.collapsed]="sidebarCollapsed"
+        [class.resizing]="isResizing"
+        [style.width.px]="sidebarCollapsed ? 0 : sidebarWidth"
+      >
+        <nav class="sidebar-nav">
+          <!-- Loading state for navigation -->
+          <div *ngIf="isLoadingNavigation" class="loading-indicator">
+            <div class="spinner"></div>
+            <span>Loading navigation...</span>
+          </div>
 
-        <!-- Navigation error state -->
-        <div *ngIf="navigationError && !isLoadingNavigation" class="error-message">
-          <span>{{ navigationError }}</span>
-          <button (click)="retryLoad()" class="retry-btn">Retry</button>
-        </div>
+          <!-- Navigation error state -->
+          <div *ngIf="navigationError && !isLoadingNavigation" class="error-message">
+            <span>{{ navigationError }}</span>
+            <button (click)="retryLoad()" class="retry-btn">Retry</button>
+          </div>
 
-        <!-- Navigation tree -->
-        <app-tree-view
-          *ngIf="!isLoadingNavigation && !navigationError"
-          [items]="navigationItems"
-          (itemClick)="onNavigationItemClick($event)"
-        ></app-tree-view>
-      </nav>
-    </aside>
+          <!-- Navigation tree -->
+          <app-tree-view
+            *ngIf="!isLoadingNavigation && !navigationError"
+            [items]="navigationItems"
+            (itemClick)="onNavigationItemClick($event)"
+          ></app-tree-view>
+        </nav>
+      </aside>
+
+      <!-- Resize Handle (outside sidebar for proper rendering) -->
+      <div
+        class="sidebar-resize-handle"
+        *ngIf="!sidebarCollapsed"
+        [class.resizing]="isResizing"
+        (mousedown)="onResizeStart($event)"
+        title="Drag to resize sidebar"
+      ></div>
+    </div>
 
     <!-- Content Area -->
     <main class="wiki-content" [class.with-toc]="showTableOfContents">
@@ -84,14 +100,21 @@
         <!-- Workspace Management page -->
         <app-workspace-management *ngIf="showWorkspaceManagement && !isLoadingPage && !pageError"></app-workspace-management>
 
+        <!-- IT4IT Dashboard -->
+        <app-it4it-dashboard *ngIf="showIt4itDashboard && !isLoadingPage && !pageError" (navigateTo)="onSearchNavigate($event)"></app-it4it-dashboard>
+
+        <!-- IT4IT Value Stream Pages -->
+        <app-value-stream *ngIf="showValueStream && !isLoadingPage && !pageError" [valueStream]="currentValueStream" (navigateTo)="onSearchNavigate($event)"></app-value-stream>
+
         <!-- IT4IT Entity Pages -->
-        <app-digital-products *ngIf="showDigitalProducts && !isLoadingPage && !pageError"></app-digital-products>
+        <app-digital-products *ngIf="showDigitalProducts && !isLoadingPage && !pageError" (navigateTo)="onSearchNavigate($event)"></app-digital-products>
+        <app-digital-product-detail *ngIf="showProductDetail && !isLoadingPage && !pageError" [productId]="currentProductId" (navigateTo)="onSearchNavigate($event)"></app-digital-product-detail>
         <app-incidents *ngIf="showIncidents && !isLoadingPage && !pageError"></app-incidents>
         <app-problems *ngIf="showProblems && !isLoadingPage && !pageError"></app-problems>
         <app-changes *ngIf="showChanges && !isLoadingPage && !pageError"></app-changes>
 
         <!-- Markdown content view -->
-        <div class="page-content" *ngIf="!showDashboard && !showGlossary && !showWorkspaceManagement && !showIT4ITEntity && !isLoadingPage && !pageError">
+        <div class="page-content" *ngIf="!showDashboard && !showGlossary && !showWorkspaceManagement && !showIT4ITEntity && !showIt4itDashboard && !showValueStream && !isLoadingPage && !pageError">
           <!-- Fact Sheet for phase overview pages -->
           <app-fact-sheet
             *ngIf="showFactSheet"

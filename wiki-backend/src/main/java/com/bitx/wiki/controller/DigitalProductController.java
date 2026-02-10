@@ -1,8 +1,12 @@
 package com.bitx.wiki.controller;
 
+import com.bitx.wiki.dto.DashboardDTO;
+import com.bitx.wiki.dto.ProductHealthDTO;
 import com.bitx.wiki.model.business.enums.DigitalProductStatus;
 import com.bitx.wiki.model.business.r2d.DigitalProduct;
 import com.bitx.wiki.service.DigitalProductService;
+import com.bitx.wiki.service.ProductHealthService;
+import com.bitx.wiki.service.ValueStreamArtifactService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -23,9 +27,17 @@ public class DigitalProductController {
     private static final Logger log = LoggerFactory.getLogger(DigitalProductController.class);
 
     private final DigitalProductService digitalProductService;
+    private final ProductHealthService productHealthService;
+    private final ValueStreamArtifactService valueStreamArtifactService;
 
-    public DigitalProductController(DigitalProductService digitalProductService) {
+    public DigitalProductController(
+            DigitalProductService digitalProductService,
+            ProductHealthService productHealthService,
+            ValueStreamArtifactService valueStreamArtifactService
+    ) {
         this.digitalProductService = digitalProductService;
+        this.productHealthService = productHealthService;
+        this.valueStreamArtifactService = valueStreamArtifactService;
     }
 
     @GetMapping
@@ -119,6 +131,62 @@ public class DigitalProductController {
             return ResponseEntity.noContent().build();
         } catch (IllegalArgumentException e) {
             log.warn("Failed to delete digital product: {}", e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("/{id}/health")
+    public ResponseEntity<?> getHealth(
+            @PathVariable String workspaceId,
+            @PathVariable String id) {
+        log.info("GET /api/workspaces/{}/digital-products/{}/health - fetching health", workspaceId, id);
+        try {
+            ProductHealthDTO health = productHealthService.getProductHealth(workspaceId, id);
+            return ResponseEntity.ok(health);
+        } catch (IllegalArgumentException e) {
+            log.warn("Failed to fetch product health: {}", e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("/{id}/artifacts/{valueStream}")
+    public ResponseEntity<?> getArtifacts(
+            @PathVariable String workspaceId,
+            @PathVariable String id,
+            @PathVariable String valueStream) {
+        log.info("GET /api/workspaces/{}/digital-products/{}/artifacts/{} - fetching artifacts", workspaceId, id, valueStream);
+        try {
+            Object artifacts = valueStreamArtifactService.getArtifacts(workspaceId, id, valueStream);
+            return ResponseEntity.ok(artifacts);
+        } catch (IllegalArgumentException e) {
+            log.warn("Failed to fetch artifacts: {}", e.getMessage());
+            if (e.getMessage().contains("Unknown value stream")) {
+                return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+            }
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("/dashboard")
+    public ResponseEntity<?> getDashboard(@PathVariable String workspaceId) {
+        log.info("GET /api/workspaces/{}/digital-products/dashboard - fetching dashboard", workspaceId);
+        try {
+            DashboardDTO dashboard = productHealthService.getDashboard(workspaceId);
+            return ResponseEntity.ok(dashboard);
+        } catch (IllegalArgumentException e) {
+            log.warn("Failed to fetch dashboard: {}", e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("/health")
+    public ResponseEntity<?> getAllHealth(@PathVariable String workspaceId) {
+        log.info("GET /api/workspaces/{}/digital-products/health - fetching all products health", workspaceId);
+        try {
+            List<ProductHealthDTO> health = productHealthService.getAllProductsHealth(workspaceId);
+            return ResponseEntity.ok(health);
+        } catch (IllegalArgumentException e) {
+            log.warn("Failed to fetch products health: {}", e.getMessage());
             return ResponseEntity.notFound().build();
         }
     }

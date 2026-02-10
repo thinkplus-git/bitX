@@ -33,6 +33,7 @@ $content-max-width: 900px;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh; // iOS Safari fix - dynamic viewport height
   background-color: $bg-light;
   color: $text-primary-light;
 }
@@ -46,6 +47,7 @@ $content-max-width: 900px;
   padding: 0 1.5rem;
   background-color: $bg-sidebar-light;
   border-bottom: 1px solid $border-color-light;
+  position: -webkit-sticky; // Safari fallback
   position: sticky;
   top: 0;
   z-index: 100;
@@ -55,6 +57,13 @@ $content-max-width: 900px;
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  // Safari < 14.1 flexbox gap fallback
+  @supports not (gap: 1rem) {
+    > * + * {
+      margin-left: 1rem;
+    }
+  }
 }
 
 .menu-toggle {
@@ -110,6 +119,13 @@ $content-max-width: 900px;
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  // Safari < 14.1 flexbox gap fallback
+  @supports not (gap: 1rem) {
+    > * + * {
+      margin-left: 1rem;
+    }
+  }
 }
 
 .settings-btn {
@@ -143,14 +159,37 @@ $content-max-width: 900px;
   overflow: hidden;
 }
 
+// Sidebar container (wrapper for sidebar + resize handle)
+.sidebar-container {
+  position: relative;
+  display: flex;
+  align-items: stretch;  // Make children fill height
+  flex-shrink: 0;
+
+  &.collapsed {
+    .sidebar-resize-handle {
+      display: none;
+    }
+  }
+}
+
 // Sidebar
 .wiki-sidebar {
+  position: relative;
   width: $sidebar-width;
-  min-width: $sidebar-width;
+  min-width: 180px;
+  max-width: 400px;
   background-color: $bg-sidebar-light;
   border-right: 1px solid $border-color-light;
   overflow-y: auto;
-  transition: all 0.3s ease;
+  overflow-x: hidden;
+  transition: width 0.15s ease;
+  flex-shrink: 0;
+
+  // Disable transition during resize for smooth dragging
+  &.resizing {
+    transition: none;
+  }
 
   // Custom scrollbar
   &::-webkit-scrollbar {
@@ -171,10 +210,57 @@ $content-max-width: 900px;
   }
 
   &.collapsed {
-    width: 0;
+    width: 0 !important;
     min-width: 0;
     border-right: none;
     overflow: hidden;
+  }
+}
+
+// Sidebar resize handle (now sibling of sidebar, not child)
+.sidebar-resize-handle {
+  position: relative;
+  width: 6px;
+  min-width: 6px;
+  cursor: col-resize;
+  background-color: rgba(0, 0, 0, 0.04);  // Subtle visible background
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.15s ease;
+  z-index: 50;
+
+  // Grip dots in the middle
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px;
+    height: 24px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 1px;
+    transition: all 0.15s ease;
+  }
+
+  &:hover {
+    background-color: rgba($teal-primary, 0.2);
+    border-left-color: $teal-primary;
+
+    &::after {
+      background-color: $teal-primary;
+      height: 40px;
+    }
+  }
+
+  &:active,
+  &.resizing {
+    background-color: rgba($teal-primary, 0.3);
+    border-left-color: $teal-dark;
+
+    &::after {
+      background-color: $teal-dark;
+      height: 60px;
+    }
   }
 }
 
@@ -325,8 +411,11 @@ $content-max-width: 900px;
 .sidebar-overlay {
   display: none;
   position: fixed;
-  inset: 0;
+  // Safari < 14.1 fallback for inset
   top: $header-height;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: rgba(0, 0, 0, 0.3);
   z-index: 40;
 
@@ -710,5 +799,33 @@ $content-max-width: 900px;
 
   .sidebar-overlay {
     background: rgba(0, 0, 0, 0.5);
+  }
+
+  .sidebar-resize-handle {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-left-color: rgba(255, 255, 255, 0.08);
+
+    &::after {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    &:hover {
+      background-color: rgba($teal-light, 0.15);
+      border-left-color: $teal-light;
+
+      &::after {
+        background-color: $teal-light;
+      }
+    }
+
+    &:active,
+    &.resizing {
+      background-color: rgba($teal-light, 0.25);
+      border-left-color: $teal-primary;
+
+      &::after {
+        background-color: $teal-primary;
+      }
+    }
   }
 }

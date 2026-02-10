@@ -13,9 +13,12 @@ import { FactSheetComponent, FactSheetData } from '../fact-sheet/fact-sheet.comp
 import { WorkspaceSelectorComponent } from '../workspace-selector/workspace-selector.component';
 import { WorkspaceManagementComponent } from '../workspace-management/workspace-management.component';
 import { DigitalProductsComponent } from '../it4it/digital-products/digital-products.component';
+import { DigitalProductDetailComponent } from '../it4it/digital-product-detail/digital-product-detail.component';
 import { IncidentsComponent } from '../it4it/incidents/incidents.component';
 import { ProblemsComponent } from '../it4it/problems/problems.component';
 import { ChangesComponent } from '../it4it/changes/changes.component';
+import { It4itDashboardComponent } from '../it4it/dashboard/it4it-dashboard.component';
+import { ValueStreamComponent } from '../it4it/value-stream/value-stream.component';
 import { WikiApiService } from '../../services/wiki-api.service';
 import { WorkspaceState } from '../../state/workspace.state';
 import { WikiService } from '../../services/wiki.service';
@@ -45,9 +48,12 @@ import { environment } from '../../../environments/environment';
     WorkspaceSelectorComponent,
     WorkspaceManagementComponent,
     DigitalProductsComponent,
+    DigitalProductDetailComponent,
     IncidentsComponent,
     ProblemsComponent,
-    ChangesComponent
+    ChangesComponent,
+    It4itDashboardComponent,
+    ValueStreamComponent
   ],
   templateUrl: './wiki-layout.component.html',
   styleUrls: ['./wiki-layout.component.scss']
@@ -58,6 +64,14 @@ export class WikiLayoutComponent implements OnInit, OnDestroy {
   currentPageContent: string = '';
   currentPagePath: string = '';
   sidebarCollapsed: boolean = false;
+
+  // Sidebar resize properties
+  sidebarWidth: number = 280;
+  readonly minSidebarWidth = 180;
+  readonly maxSidebarWidth = 400;
+  isResizing: boolean = false;
+  private resizeStartX: number = 0;
+  private resizeStartWidth: number = 0;
 
   // Page footer data
   relatedLinks: RelatedLink[] = [];
@@ -97,8 +111,64 @@ export class WikiLayoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.loadSidebarWidth();
     this.loadNavigation();
   }
+
+  // Sidebar resize methods
+  private loadSidebarWidth(): void {
+    const savedWidth = localStorage.getItem('sidebarWidth');
+    if (savedWidth) {
+      const width = parseInt(savedWidth, 10);
+      if (width >= this.minSidebarWidth && width <= this.maxSidebarWidth) {
+        this.sidebarWidth = width;
+      }
+    }
+  }
+
+  private saveSidebarWidth(): void {
+    localStorage.setItem('sidebarWidth', this.sidebarWidth.toString());
+  }
+
+  onResizeStart(event: MouseEvent): void {
+    this.isResizing = true;
+    this.resizeStartX = event.clientX;
+    this.resizeStartWidth = this.sidebarWidth;
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+
+    // Add global listeners
+    document.addEventListener('mousemove', this.onResizeMove);
+    document.addEventListener('mouseup', this.onResizeEnd);
+  }
+
+  private onResizeMove = (event: MouseEvent): void => {
+    if (!this.isResizing) return;
+
+    const delta = event.clientX - this.resizeStartX;
+    let newWidth = this.resizeStartWidth + delta;
+
+    // Clamp to min/max
+    newWidth = Math.max(this.minSidebarWidth, Math.min(this.maxSidebarWidth, newWidth));
+
+    this.ngZone.run(() => {
+      this.sidebarWidth = newWidth;
+      this.cdr.detectChanges();
+    });
+  };
+
+  private onResizeEnd = (): void => {
+    this.isResizing = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+
+    // Remove global listeners
+    document.removeEventListener('mousemove', this.onResizeMove);
+    document.removeEventListener('mouseup', this.onResizeEnd);
+
+    // Save the width
+    this.saveSidebarWidth();
+  };
 
   ngOnDestroy(): void {
     this.destroy$.next();
@@ -156,10 +226,13 @@ export class WikiLayoutComponent implements OnInit, OnDestroy {
   }
 
   private loadNavigationFromLocal(): void {
-    this.navigationItems = this.wikiService.getNavigationTree();
-    this.buildFlatPageList(this.navigationItems);
-    this.isLoadingNavigation = false;
-    this.loadPage('dashboard');
+    this.ngZone.run(() => {
+      this.navigationItems = this.wikiService.getNavigationTree();
+      this.buildFlatPageList(this.navigationItems);
+      this.isLoadingNavigation = false;
+      this.cdr.detectChanges();
+      this.loadPage('dashboard');
+    });
   }
 
   private buildFlatPageList(items: TreeNode[]): void {
@@ -233,6 +306,26 @@ export class WikiLayoutComponent implements OnInit, OnDestroy {
     // Special pages that don't need API loading
     if (path === 'workspaces' || path === 'admin/workspaces') {
       this.currentPageTitle = 'Workspace Management';
+      this.isLoadingPage = false;
+      return;
+    }
+
+    // IT4IT Dashboard
+    if (this.showIt4itDashboard) {
+      this.currentPageTitle = 'IT4IT Dashboard';
+      this.isLoadingPage = false;
+      return;
+    }
+
+    // IT4IT Value Stream pages
+    if (this.showValueStream) {
+      const streamNames: Record<string, string> = {
+        's2p': 'Strategy to Portfolio',
+        'r2d': 'Requirement to Deploy',
+        'r2f': 'Request to Fulfill',
+        'd2c': 'Detect to Correct'
+      };
+      this.currentPageTitle = streamNames[this.currentValueStream] || 'Value Stream';
       this.isLoadingPage = false;
       return;
     }
@@ -371,9 +464,20 @@ export class WikiLayoutComponent implements OnInit, OnDestroy {
   }
 
   get showDigitalProducts(): boolean {
-    return this.currentPagePath === 'digital-products' ||
+    return (this.currentPagePath === 'digital-products' ||
            this.currentPagePath === 'it4it/digital-products' ||
-           this.currentPagePath === 'r2d/digital-products';
+           this.currentPagePath === 'r2d/digital-products') &&
+           !this.showProductDetail;
+  }
+
+  get showProductDetail(): boolean {
+    return this.currentPagePath.startsWith('digital-products/') &&
+           this.currentPagePath !== 'digital-products';
+  }
+
+  get currentProductId(): string {
+    const match = this.currentPagePath.match(/digital-products\/([^/]+)/);
+    return match ? match[1] : '';
   }
 
   get showIncidents(): boolean {
@@ -395,8 +499,28 @@ export class WikiLayoutComponent implements OnInit, OnDestroy {
   }
 
   get showIT4ITEntity(): boolean {
-    return this.showDigitalProducts || this.showIncidents ||
-           this.showProblems || this.showChanges;
+    return this.showDigitalProducts || this.showProductDetail ||
+           this.showIncidents || this.showProblems || this.showChanges;
+  }
+
+  get showIt4itDashboard(): boolean {
+    return this.currentPagePath === 'it4it' ||
+           this.currentPagePath === 'it4it/dashboard';
+  }
+
+  get showValueStream(): boolean {
+    return this.currentPagePath.startsWith('it4it/s2p') ||
+           this.currentPagePath.startsWith('it4it/r2d') ||
+           this.currentPagePath.startsWith('it4it/r2f') ||
+           this.currentPagePath.startsWith('it4it/d2c');
+  }
+
+  get currentValueStream(): string {
+    if (this.currentPagePath.startsWith('it4it/s2p')) return 's2p';
+    if (this.currentPagePath.startsWith('it4it/r2d')) return 'r2d';
+    if (this.currentPagePath.startsWith('it4it/r2f')) return 'r2f';
+    if (this.currentPagePath.startsWith('it4it/d2c')) return 'd2c';
+    return '';
   }
 
   get isLoading(): boolean {

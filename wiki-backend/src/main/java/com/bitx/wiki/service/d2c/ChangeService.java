@@ -37,11 +37,9 @@ public class ChangeService {
 
     public Change create(String workspaceId, Change change) {
         change.setId(generateId());
-        change.setChangeNumber(generateChangeNumber());
         change.setWorkspaceId(workspaceId);
         change.setCreatedAt(LocalDateTime.now());
         change.setUpdatedAt(LocalDateTime.now());
-        change.setRequestedAt(LocalDateTime.now());
         if (change.getStatus() == null) change.setStatus(ChangeStatus.DRAFT);
         return changeRepository.save(change);
     }
@@ -50,18 +48,23 @@ public class ChangeService {
         return changeRepository.findByWorkspaceIdAndId(workspaceId, id).map(existing -> {
             if (updates.getName() != null) existing.setName(updates.getName());
             if (updates.getDescription() != null) existing.setDescription(updates.getDescription());
+            if (updates.getTitle() != null) existing.setTitle(updates.getTitle());
             if (updates.getStatus() != null) existing.setStatus(updates.getStatus());
-            if (updates.getChangeType() != null) existing.setChangeType(updates.getChangeType());
+            if (updates.getType() != null) existing.setType(updates.getType());
             if (updates.getPriority() != null) existing.setPriority(updates.getPriority());
-            if (updates.getRisk() != null) existing.setRisk(updates.getRisk());
-            if (updates.getImpact() != null) existing.setImpact(updates.getImpact());
-            if (updates.getAssignedTo() != null) existing.setAssignedTo(updates.getAssignedTo());
+            if (updates.getAssignee() != null) existing.setAssignee(updates.getAssignee());
+            if (updates.getApprover() != null) existing.setApprover(updates.getApprover());
+            if (updates.getAffectedService() != null) existing.setAffectedService(updates.getAffectedService());
+            if (updates.getDigitalProductId() != null) existing.setDigitalProductId(updates.getDigitalProductId());
+            if (updates.getJustification() != null) existing.setJustification(updates.getJustification());
+            if (updates.getRiskAssessment() != null) existing.setRiskAssessment(updates.getRiskAssessment());
+            if (updates.getBackoutPlan() != null) existing.setBackoutPlan(updates.getBackoutPlan());
+            if (updates.getImplementationPlan() != null) existing.setImplementationPlan(updates.getImplementationPlan());
             if (updates.getScheduledStart() != null) existing.setScheduledStart(updates.getScheduledStart());
             if (updates.getScheduledEnd() != null) existing.setScheduledEnd(updates.getScheduledEnd());
-            if (updates.getApprovedBy() != null) existing.setApprovedBy(updates.getApprovedBy());
-            if (updates.getApprovedAt() != null) existing.setApprovedAt(updates.getApprovedAt());
-            if (updates.getRollbackPlan() != null) existing.setRollbackPlan(updates.getRollbackPlan());
-            if (updates.getTags() != null) existing.setTags(updates.getTags());
+            if (updates.getActualStart() != null) existing.setActualStart(updates.getActualStart());
+            if (updates.getActualEnd() != null) existing.setActualEnd(updates.getActualEnd());
+            if (updates.getCategory() != null) existing.setCategory(updates.getCategory());
             existing.setUpdatedAt(LocalDateTime.now());
             existing.setUpdatedBy(updates.getUpdatedBy());
             return changeRepository.save(existing);
@@ -87,9 +90,5 @@ public class ChangeService {
 
     private String generateId() {
         return "CHG-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-    }
-
-    private String generateChangeNumber() {
-        return "CHG" + System.currentTimeMillis();
     }
 }

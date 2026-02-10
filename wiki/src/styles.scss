@@ -1,6 +1,16 @@
 // Tailwind CSS 4 - CSS-first configuration
 @import "tailwindcss";
 
+// Override Tailwind's modal reset - Tailwind sets .modal { display: none }
+// This must come after the Tailwind import to take precedence
+.modal {
+  display: block !important;
+}
+
+.modal-overlay {
+  display: flex !important;
+}
+
 // BitX Wiki Global Styles
 // Professional documentation styling for dark/light themes
 
@@ -490,8 +500,16 @@ pre {
 }
 
 // Text balance for better readability
+// Note: text-wrap: balance is not supported in Safari - graceful degradation
 .text-balance {
   text-wrap: balance;
+}
+
+// Safari-compatible text balancing via max-width constraint
+@supports not (text-wrap: balance) {
+  .text-balance {
+    max-width: 65ch; // Fallback for Safari - optimal line length
+  }
 }
 
 // Truncation

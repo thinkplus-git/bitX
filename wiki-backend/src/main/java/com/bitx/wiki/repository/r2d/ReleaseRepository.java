@@ -44,4 +44,10 @@ public interface ReleaseRepository extends Neo4jRepository<Release, String> {
 
     @Query("MATCH (r:Release) WHERE r.workspaceId = $workspaceId RETURN COUNT(r)")
     long countByWorkspaceId(@Param("workspaceId") String workspaceId);
+
+    @Query("MATCH (r:Release) WHERE r.workspaceId = $workspaceId AND r.digitalProductId = $digitalProductId RETURN count(r)")
+    long countByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
+
+    @Query("MATCH (r:Release) WHERE r.workspaceId = $workspaceId AND r.digitalProductId = $digitalProductId AND r.status <> 'RELEASED' AND r.status <> 'CANCELLED' RETURN count(r)")
+    long countPendingByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
 }

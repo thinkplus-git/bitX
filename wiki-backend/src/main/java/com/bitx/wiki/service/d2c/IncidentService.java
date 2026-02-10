@@ -41,7 +41,6 @@ public class IncidentService {
 
     public Incident create(String workspaceId, Incident incident) {
         incident.setId(generateId());
-        incident.setIncidentNumber(generateIncidentNumber());
         incident.setWorkspaceId(workspaceId);
         incident.setCreatedAt(LocalDateTime.now());
         incident.setUpdatedAt(LocalDateTime.now());
@@ -54,19 +53,17 @@ public class IncidentService {
         return incidentRepository.findByWorkspaceIdAndId(workspaceId, id).map(existing -> {
             if (updates.getName() != null) existing.setName(updates.getName());
             if (updates.getDescription() != null) existing.setDescription(updates.getDescription());
+            if (updates.getTitle() != null) existing.setTitle(updates.getTitle());
             if (updates.getStatus() != null) existing.setStatus(updates.getStatus());
-            if (updates.getPriority() != null) existing.setPriority(updates.getPriority());
+            if (updates.getSeverity() != null) existing.setSeverity(updates.getSeverity());
             if (updates.getImpact() != null) existing.setImpact(updates.getImpact());
             if (updates.getUrgency() != null) existing.setUrgency(updates.getUrgency());
             if (updates.getCategory() != null) existing.setCategory(updates.getCategory());
-            if (updates.getAssignedTo() != null) existing.setAssignedTo(updates.getAssignedTo());
-            if (updates.getAssignedGroup() != null) existing.setAssignedGroup(updates.getAssignedGroup());
-            if (updates.getResolvedBy() != null) existing.setResolvedBy(updates.getResolvedBy());
+            if (updates.getAssignee() != null) existing.setAssignee(updates.getAssignee());
+            if (updates.getAffectedService() != null) existing.setAffectedService(updates.getAffectedService());
+            if (updates.getDigitalProductId() != null) existing.setDigitalProductId(updates.getDigitalProductId());
             if (updates.getResolvedAt() != null) existing.setResolvedAt(updates.getResolvedAt());
-            if (updates.getClosedBy() != null) existing.setClosedBy(updates.getClosedBy());
-            if (updates.getClosedAt() != null) existing.setClosedAt(updates.getClosedAt());
             if (updates.getResolutionNotes() != null) existing.setResolutionNotes(updates.getResolutionNotes());
-            if (updates.getTags() != null) existing.setTags(updates.getTags());
             existing.setUpdatedAt(LocalDateTime.now());
             existing.setUpdatedBy(updates.getUpdatedBy());
             return incidentRepository.save(existing);

@@ -27,12 +27,19 @@ export class WorkspaceManagementComponent implements OnInit, OnDestroy {
   error: string | null = null;
   successMessage: string | null = null;
 
+  // View mode
+  viewMode: 'card' | 'table' = 'card';
+
   // Search
   searchQuery = '';
   private searchSubject = new Subject<string>();
 
   // Filter
   statusFilter: 'ALL' | WorkspaceStatus = 'ALL';
+
+  // Table sorting
+  sortColumn: string = 'name';
+  sortDirection: 'asc' | 'desc' = 'asc';
 
   // Modal states
   showCreateModal = false;
@@ -56,8 +63,64 @@ export class WorkspaceManagementComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    this.loadSavedViewMode();
     this.loadWorkspaces();
     this.setupSearch();
+  }
+
+  // View mode toggle
+  private loadSavedViewMode(): void {
+    const saved = localStorage.getItem('workspaceViewMode');
+    if (saved === 'card' || saved === 'table') {
+      this.viewMode = saved;
+    }
+  }
+
+  toggleViewMode(): void {
+    this.viewMode = this.viewMode === 'card' ? 'table' : 'card';
+    localStorage.setItem('workspaceViewMode', this.viewMode);
+  }
+
+  setViewMode(mode: 'card' | 'table'): void {
+    this.viewMode = mode;
+    localStorage.setItem('workspaceViewMode', this.viewMode);
+  }
+
+  // Table sorting
+  sortBy(column: string): void {
+    if (this.sortColumn === column) {
+      this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      this.sortColumn = column;
+      this.sortDirection = 'asc';
+    }
+    this.applySorting();
+  }
+
+  private applySorting(): void {
+    this.filteredWorkspaces = [...this.filteredWorkspaces].sort((a, b) => {
+      let valA: any = (a as any)[this.sortColumn];
+      let valB: any = (b as any)[this.sortColumn];
+
+      // Handle null/undefined
+      if (valA == null) valA = '';
+      if (valB == null) valB = '';
+
+      // String comparison
+      if (typeof valA === 'string') valA = valA.toLowerCase();
+      if (typeof valB === 'string') valB = valB.toLowerCase();
+
+      let result = 0;
+      if (valA < valB) result = -1;
+      if (valA > valB) result = 1;
+
+      return this.sortDirection === 'asc' ? result : -result;
+    });
+  }
+
+  getSortIcon(column: string): string {
+    if (this.sortColumn !== column) return '⇅';
+    return this.sortDirection === 'asc' ? '↑' : '↓';
   }
 
   ngOnDestroy(): void {
@@ -124,6 +187,7 @@ export class WorkspaceManagementComponent implements OnInit, OnDestroy {
 
   private applyFilters(): void {
     this.filteredWorkspaces = this.filterByStatus(this.workspaces);
+    this.applySorting();
   }
 
   private filterByStatus(workspaces: Workspace[]): Workspace[] {

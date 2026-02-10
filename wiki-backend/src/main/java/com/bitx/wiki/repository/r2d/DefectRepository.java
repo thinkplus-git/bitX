@@ -51,4 +51,13 @@ public interface DefectRepository extends Neo4jRepository<Defect, String> {
 
     @Query("MATCH (d:Defect) WHERE d.workspaceId = $workspaceId RETURN COUNT(d)")
     long countByWorkspaceId(@Param("workspaceId") String workspaceId);
+
+    @Query("MATCH (d:Defect) WHERE d.workspaceId = $workspaceId AND d.digitalProductId = $digitalProductId RETURN count(d)")
+    long countByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
+
+    @Query("MATCH (d:Defect) WHERE d.workspaceId = $workspaceId AND d.digitalProductId = $digitalProductId AND d.status <> 'CLOSED' AND d.status <> 'RESOLVED' RETURN count(d)")
+    long countOpenByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
+
+    @Query("MATCH (d:Defect) WHERE d.workspaceId = $workspaceId AND d.digitalProductId = $digitalProductId AND d.severity = 'CRITICAL' AND d.status <> 'CLOSED' AND d.status <> 'RESOLVED' RETURN count(d)")
+    long countCriticalByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
 }

@@ -1,8 +1,9 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, takeUntil, forkJoin } from 'rxjs';
 import { DigitalProductService } from '../../../services/business/digital-product.service';
+import { DigitalProductApiService } from '../../../services/business/digital-product-api.service';
 import { DigitalProductState } from '../../../state/business/digital-product.state';
 import { WorkspaceState } from '../../../state/workspace.state';
 import {
@@ -10,6 +11,7 @@ import {
   DigitalProductStatus,
   CreateDigitalProductRequest
 } from '../../../models/business/digital-product.model';
+import { ProductHealth } from '../../../models/product-health.model';
 import { BadgeComponent } from '../../badge/badge.component';
 
 @Component({
@@ -99,7 +101,7 @@ import { BadgeComponent } from '../../badge/badge.component';
         } @else {
           <div class="entity-list">
             @for (product of state.products(); track product.id) {
-              <div class="entity-card" [class.selected]="state.selectedProductId() === product.id" (click)="selectProduct(product)">
+              <div class="entity-card" [class.selected]="state.selectedProductId() === product.id" (click)="viewProduct(product)">
                 <div class="card-header">
                   <span class="entity-id">{{ product.id }}</span>
                   <app-badge [type]="getStatusBadgeType(product.status)">{{ formatStatus(product.status) }}</app-badge>
@@ -113,11 +115,39 @@ import { BadgeComponent } from '../../badge/badge.component';
                     <span class="version">v{{ product.version }}</span>
                   }
                 </div>
+
+                <!-- Health Bar -->
+                @if (productHealth[product.id]) {
+                  <div class="health-section">
+                    <div class="health-bar">
+                      <div class="health-fill"
+                           [style.width.%]="productHealth[product.id].overallScore"
+                           [class.healthy]="productHealth[product.id].healthStatus === 'HEALTHY'"
+                           [class.warning]="productHealth[product.id].healthStatus === 'WARNING'"
+                           [class.critical]="productHealth[product.id].healthStatus === 'CRITICAL'">
+                      </div>
+                    </div>
+                    <div class="value-stream-badges">
+                      @if (productHealth[product.id].d2c.open > 0) {
+                        <span class="vs-badge" [class.critical]="productHealth[product.id].d2c.critical > 0">
+                          D2C: {{ productHealth[product.id].d2c.open }} open
+                        </span>
+                      }
+                      @if (productHealth[product.id].r2d.open > 0) {
+                        <span class="vs-badge" [class.critical]="productHealth[product.id].r2d.critical > 0">
+                          R2D: {{ productHealth[product.id].r2d.open }} open
+                        </span>
+                      }
+                    </div>
+                  </div>
+                }
+
                 <div class="card-footer">
                   <span class="created">Created: {{ product.createdAt | date:'short' }}</span>
                   <div class="card-actions">
-                    <button class="btn-icon" title="Edit" (click)="editProduct(product); $event.stopPropagation()">✏️</button>
-                    <button class="btn-icon" title="Delete" (click)="deleteProduct(product); $event.stopPropagation()">🗑️</button>
+                    <button class="btn-icon" title="View Details" (click)="viewProduct(product); $event.stopPropagation()">&#128065;</button>
+                    <button class="btn-icon" title="Edit" (click)="editProduct(product); $event.stopPropagation()">&#9998;</button>
+                    <button class="btn-icon" title="Delete" (click)="deleteProduct(product); $event.stopPropagation()">&#128465;</button>
                   </div>
                 </div>
               </div>
@@ -127,10 +157,63 @@ import { BadgeComponent } from '../../badge/badge.component';
       }
     </div>
   `,
+  styles: [`
+    .health-section {
+      padding: 0.5rem 1rem;
+      border-top: 1px solid var(--border-color, #e0e0e0);
+    }
+
+    .health-bar {
+      height: 4px;
+      background: var(--bg-secondary, #e0e0e0);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .health-fill {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .health-fill.healthy {
+      background: #4caf50;
+    }
+
+    .health-fill.warning {
+      background: #ff9800;
+    }
+
+    .health-fill.critical {
+      background: #f44336;
+    }
+
+    .value-stream-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .vs-badge {
+      font-size: 0.7rem;
+      padding: 0.125rem 0.375rem;
+      background: var(--bg-secondary, #f5f5f5);
+      border-radius: 4px;
+      color: var(--text-muted, #666);
+    }
+
+    .vs-badge.critical {
+      background: #ffebee;
+      color: #c62828;
+    }
+  `],
   styleUrls: ['../shared/entity.styles.scss']
 })
 export class DigitalProductsComponent implements OnInit, OnDestroy {
+  @Output() navigateTo = new EventEmitter<string>();
+
   readonly service = inject(DigitalProductService);
+  readonly api = inject(DigitalProductApiService);
   readonly state = inject(DigitalProductState);
   readonly workspaceState = inject(WorkspaceState);
 
@@ -139,6 +222,7 @@ export class DigitalProductsComponent implements OnInit, OnDestroy {
   searchQuery = '';
   showCreateForm = false;
   newProduct: CreateDigitalProductRequest = { id: '', name: '' };
+  productHealth: Record<string, ProductHealth> = {};
 
   private destroy$ = new Subject<void>();
 
@@ -154,8 +238,22 @@ export class DigitalProductsComponent implements OnInit, OnDestroy {
   }
 
   loadData(): void {
-    this.service.loadProducts().pipe(takeUntil(this.destroy$)).subscribe();
+    this.service.loadProducts().pipe(takeUntil(this.destroy$)).subscribe({
+      next: () => this.loadHealthData()
+    });
     this.service.loadStatistics().pipe(takeUntil(this.destroy$)).subscribe();
+  }
+
+  loadHealthData(): void {
+    this.api.getAllProductsHealth().pipe(takeUntil(this.destroy$)).subscribe({
+      next: (healthList) => {
+        this.productHealth = {};
+        healthList.forEach(health => {
+          this.productHealth[health.productId] = health;
+        });
+      },
+      error: (err) => console.warn('Could not load health data:', err)
+    });
   }
 
   applyFilter(): void {
@@ -192,6 +290,11 @@ export class DigitalProductsComponent implements OnInit, OnDestroy {
 
   selectProduct(product: DigitalProduct): void {
     this.service.selectProduct(product.id);
+  }
+
+  viewProduct(product: DigitalProduct): void {
+    this.service.selectProduct(product.id);
+    this.navigateTo.emit(`digital-products/${product.id}`);
   }
 
   editProduct(product: DigitalProduct): void {

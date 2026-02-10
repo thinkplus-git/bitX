@@ -9,6 +9,11 @@ import {
   CreateDigitalProductRequest,
   UpdateDigitalProductRequest
 } from '../../models/business/digital-product.model';
+import {
+  ProductHealth,
+  Dashboard,
+  ValueStreamArtifacts
+} from '../../models/product-health.model';
 import { WorkspaceState } from '../../state/workspace.state';
 import { environment } from '../../../environments/environment';
 
@@ -74,6 +79,30 @@ export class DigitalProductApiService {
 
   deleteDigitalProduct(id: string): Observable<void> {
     return this.http.delete<void>(`${this.getApiUrl()}/${id}`).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  getProductHealth(id: string): Observable<ProductHealth> {
+    return this.http.get<ProductHealth>(`${this.getApiUrl()}/${id}/health`).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  getAllProductsHealth(): Observable<ProductHealth[]> {
+    return this.http.get<ProductHealth[]>(`${this.getApiUrl()}/health`).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  getArtifacts(productId: string, valueStream: string): Observable<ValueStreamArtifacts> {
+    return this.http.get<ValueStreamArtifacts>(`${this.getApiUrl()}/${productId}/artifacts/${valueStream}`).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  getDashboard(): Observable<Dashboard> {
+    return this.http.get<Dashboard>(`${this.getApiUrl()}/dashboard`).pipe(
       catchError(this.handleError)
     );
   }

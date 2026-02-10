@@ -47,8 +47,8 @@
           </span>
         }
 
-        <!-- Item Text -->
-        <span class="item-text">{{ item.text }}</span>
+        <!-- Item Text (with tooltip for truncated text) -->
+        <span class="item-text" [title]="item.text">{{ item.text }}</span>
 
         <!-- Badge -->
         @if (item.badge) {

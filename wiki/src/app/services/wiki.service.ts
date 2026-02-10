@@ -20,6 +20,13 @@ export class WikiService {
         path: 'dashboard',
         expanded: false
       },
+      // IT4IT Dashboard
+      {
+        id: 'it4it-dashboard',
+        text: 'IT4IT Dashboard',
+        path: 'it4it',
+        expanded: false
+      },
       // IT4IT Value Stream: Strategy to Portfolio (S2P)
       {
         id: 's2p',
@@ -189,6 +196,18 @@ export class WikiService {
           { id: 'd2c-changes', text: 'Change Management', path: 'd2c/changes' }
         ]
       },
+      // IT4IT Value Streams
+      {
+        id: 'it4it-value-streams',
+        text: 'IT4IT Value Streams',
+        expanded: false,
+        children: [
+          { id: 'vs-s2p', text: 'Strategy to Portfolio', path: 'it4it/s2p' },
+          { id: 'vs-r2d', text: 'Requirement to Deploy', path: 'it4it/r2d' },
+          { id: 'vs-r2f', text: 'Request to Fulfill', path: 'it4it/r2f' },
+          { id: 'vs-d2c', text: 'Detect to Correct', path: 'it4it/d2c' }
+        ]
+      },
       // IT4IT Reference
       {
         id: 'it4it-reference',
@@ -196,7 +215,6 @@ export class WikiService {
         expanded: false,
         children: [
           { id: 'glossary', text: 'Glossary', path: 'requirements/glossary' },
-          { id: 'it4it-valuestreams', text: 'Value Streams', path: 'it4it/value-streams' },
           { id: 'it4it-capabilities', text: 'Capabilities', path: 'it4it/capabilities' },
           { id: 'it4it-dataobjects', text: 'Data Objects', path: 'it4it/data-objects' }
         ]

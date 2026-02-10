@@ -36,4 +36,17 @@ public interface IncidentRepository extends Neo4jRepository<Incident, String> {
 
     @Query("MATCH (n:Incident) WHERE n.workspaceId = $workspaceId AND n.status = $status RETURN count(n)")
     long countByWorkspaceIdAndStatus(@Param("workspaceId") String workspaceId, @Param("status") IncidentStatus status);
+
+    // Digital Product linked queries
+    @Query("MATCH (n:Incident) WHERE n.workspaceId = $workspaceId AND n.digitalProductId = $digitalProductId RETURN n ORDER BY n.reportedAt DESC")
+    List<Incident> findByWorkspaceIdAndDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
+
+    @Query("MATCH (n:Incident) WHERE n.workspaceId = $workspaceId AND n.digitalProductId = $digitalProductId RETURN count(n)")
+    long countByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
+
+    @Query("MATCH (n:Incident) WHERE n.workspaceId = $workspaceId AND n.digitalProductId = $digitalProductId AND n.status <> 'RESOLVED' AND n.status <> 'CLOSED' RETURN count(n)")
+    long countOpenByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
+
+    @Query("MATCH (n:Incident) WHERE n.workspaceId = $workspaceId AND n.digitalProductId = $digitalProductId AND n.priority = 'CRITICAL' AND n.status <> 'RESOLVED' AND n.status <> 'CLOSED' RETURN count(n)")
+    long countCriticalByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
 }

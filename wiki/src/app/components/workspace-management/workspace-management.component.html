@@ -60,6 +60,29 @@
       </select>
     </div>
 
+    <div class="view-toggle">
+      <button
+        class="view-btn"
+        [class.active]="viewMode === 'card'"
+        (click)="setViewMode('card')"
+        title="Card View"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 11h5V5H4v6zm0 7h5v-6H4v6zm6 0h5v-6h-5v6zm6 0h5v-6h-5v6zm-6-7h5V5h-5v6zm6-6v6h5V5h-5z"/>
+        </svg>
+      </button>
+      <button
+        class="view-btn"
+        [class.active]="viewMode === 'table'"
+        (click)="setViewMode('table')"
+        title="Table View"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 14h4v-4H3v4zm0 5h4v-4H3v4zM3 9h4V5H3v4zm5 5h13v-4H8v4zm0 5h13v-4H8v4zM8 5v4h13V5H8z"/>
+        </svg>
+      </button>
+    </div>
+
     <button class="btn btn-secondary" (click)="loadWorkspaces()" [disabled]="isLoading">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" [class.spinning]="isLoading">
         <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
@@ -90,8 +113,8 @@
     <span>Loading...</span>
   </div>
 
-  <!-- Workspace Grid -->
-  <div class="workspace-grid" *ngIf="!isLoading">
+  <!-- Workspace Card Grid -->
+  <div class="workspace-grid" *ngIf="!isLoading && viewMode === 'card'">
     <div
       class="workspace-card"
       *ngFor="let workspace of filteredWorkspaces"
@@ -178,8 +201,121 @@
       </div>
     </div>
 
-    <!-- Empty state -->
+    <!-- Empty state for card view -->
     <div class="empty-state" *ngIf="filteredWorkspaces.length === 0 && !isLoading">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+      </svg>
+      <h3>No workspaces found</h3>
+      <p *ngIf="searchQuery">No workspaces match your search "{{ searchQuery }}"</p>
+      <p *ngIf="!searchQuery && statusFilter !== 'ALL'">No {{ statusFilter.toLowerCase() }} workspaces</p>
+      <p *ngIf="!searchQuery && statusFilter === 'ALL'">Get started by creating your first workspace</p>
+      <button class="btn btn-primary" (click)="openCreateModal()" *ngIf="!searchQuery && statusFilter === 'ALL'">
+        Create Workspace
+      </button>
+    </div>
+  </div>
+
+  <!-- Workspace Table View -->
+  <div class="workspace-table-container" *ngIf="!isLoading && viewMode === 'table'">
+    <table class="workspace-table" *ngIf="filteredWorkspaces.length > 0">
+      <thead>
+        <tr>
+          <th class="sortable" (click)="sortBy('name')">
+            Name <span class="sort-icon">{{ getSortIcon('name') }}</span>
+          </th>
+          <th class="sortable" (click)="sortBy('id')">
+            ID <span class="sort-icon">{{ getSortIcon('id') }}</span>
+          </th>
+          <th>Description</th>
+          <th class="sortable" (click)="sortBy('status')">
+            Status <span class="sort-icon">{{ getSortIcon('status') }}</span>
+          </th>
+          <th class="sortable" (click)="sortBy('createdAt')">
+            Created <span class="sort-icon">{{ getSortIcon('createdAt') }}</span>
+          </th>
+          <th class="sortable" (click)="sortBy('updatedAt')">
+            Updated <span class="sort-icon">{{ getSortIcon('updatedAt') }}</span>
+          </th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let workspace of filteredWorkspaces"
+          [class.selected]="isCurrentWorkspace(workspace)"
+          [class.archived]="workspace.status === 'ARCHIVED'"
+          [class.suspended]="workspace.status === 'SUSPENDED'"
+        >
+          <td class="name-cell">
+            <strong>{{ workspace.name }}</strong>
+          </td>
+          <td class="id-cell">
+            <code>{{ workspace.id }}</code>
+          </td>
+          <td class="description-cell">
+            <span *ngIf="workspace.description" class="description-text">{{ workspace.description }}</span>
+            <span *ngIf="!workspace.description" class="no-description">—</span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="getStatusBadgeClass(workspace.status)">
+              {{ workspace.status }}
+            </span>
+          </td>
+          <td class="date-cell">{{ formatDate(workspace.createdAt) }}</td>
+          <td class="date-cell">{{ formatDate(workspace.updatedAt) }}</td>
+          <td class="actions-cell">
+            <div class="table-actions">
+              <button
+                class="action-btn select-btn"
+                (click)="selectWorkspace(workspace)"
+                [disabled]="workspace.status !== 'ACTIVE' || isCurrentWorkspace(workspace)"
+                [title]="isCurrentWorkspace(workspace) ? 'Currently selected' : 'Select'"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+              </button>
+              <button
+                class="action-btn edit-btn"
+                (click)="openEditModal(workspace)"
+                title="Edit"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                </svg>
+              </button>
+              <button
+                class="action-btn"
+                [class.archive-btn]="workspace.status === 'ACTIVE'"
+                [class.activate-btn]="workspace.status !== 'ACTIVE'"
+                (click)="toggleStatus(workspace)"
+                [title]="workspace.status === 'ACTIVE' ? 'Archive' : 'Activate'"
+              >
+                <svg *ngIf="workspace.status === 'ACTIVE'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/>
+                </svg>
+                <svg *ngIf="workspace.status !== 'ACTIVE'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+              </button>
+              <button
+                class="action-btn delete-btn"
+                (click)="openDeleteModal(workspace)"
+                title="Delete"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Empty state for table view -->
+    <div class="empty-state" *ngIf="filteredWorkspaces.length === 0">
       <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
         <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
       </svg>

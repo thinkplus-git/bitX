@@ -44,4 +44,10 @@ public interface RequirementRepository extends Neo4jRepository<Requirement, Stri
 
     @Query("MATCH (r:Requirement) WHERE r.workspaceId = $workspaceId RETURN COUNT(r)")
     long countByWorkspaceId(@Param("workspaceId") String workspaceId);
+
+    @Query("MATCH (r:Requirement) WHERE r.workspaceId = $workspaceId AND r.digitalProductId = $digitalProductId RETURN count(r)")
+    long countByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
+
+    @Query("MATCH (r:Requirement) WHERE r.workspaceId = $workspaceId AND r.digitalProductId = $digitalProductId AND r.status <> 'COMPLETED' AND r.status <> 'REJECTED' RETURN count(r)")
+    long countOpenByDigitalProductId(@Param("workspaceId") String workspaceId, @Param("digitalProductId") String digitalProductId);
 }

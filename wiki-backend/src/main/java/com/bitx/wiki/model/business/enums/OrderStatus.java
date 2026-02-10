@@ -5,6 +5,7 @@ package com.bitx.wiki.model.business.enums;
  */
 public enum OrderStatus {
     DRAFT,
+    PENDING,
     SUBMITTED,
     PENDING_APPROVAL,
     APPROVED,

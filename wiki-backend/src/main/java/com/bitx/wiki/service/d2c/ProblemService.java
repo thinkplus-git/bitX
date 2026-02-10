@@ -37,7 +37,6 @@ public class ProblemService {
 
     public Problem create(String workspaceId, Problem problem) {
         problem.setId(generateId());
-        problem.setProblemNumber(generateProblemNumber());
         problem.setWorkspaceId(workspaceId);
         problem.setCreatedAt(LocalDateTime.now());
         problem.setUpdatedAt(LocalDateTime.now());
@@ -51,14 +50,13 @@ public class ProblemService {
             if (updates.getDescription() != null) existing.setDescription(updates.getDescription());
             if (updates.getStatus() != null) existing.setStatus(updates.getStatus());
             if (updates.getPriority() != null) existing.setPriority(updates.getPriority());
-            if (updates.getImpact() != null) existing.setImpact(updates.getImpact());
+            if (updates.getTitle() != null) existing.setTitle(updates.getTitle());
             if (updates.getCategory() != null) existing.setCategory(updates.getCategory());
             if (updates.getRootCause() != null) existing.setRootCause(updates.getRootCause());
-            if (updates.getRootCauseIdentifiedAt() != null) existing.setRootCauseIdentifiedAt(updates.getRootCauseIdentifiedAt());
-            if (updates.getAssignedTo() != null) existing.setAssignedTo(updates.getAssignedTo());
-            if (updates.getSolution() != null) existing.setSolution(updates.getSolution());
-            if (updates.getWorkaroundAvailable() != null) existing.setWorkaroundAvailable(updates.getWorkaroundAvailable());
-            if (updates.getTags() != null) existing.setTags(updates.getTags());
+            if (updates.getAssignee() != null) existing.setAssignee(updates.getAssignee());
+            if (updates.getWorkaround() != null) existing.setWorkaround(updates.getWorkaround());
+            if (updates.getAffectedService() != null) existing.setAffectedService(updates.getAffectedService());
+            if (updates.getDigitalProductId() != null) existing.setDigitalProductId(updates.getDigitalProductId());
             existing.setUpdatedAt(LocalDateTime.now());
             existing.setUpdatedBy(updates.getUpdatedBy());
             return problemRepository.save(existing);
@@ -84,9 +82,5 @@ public class ProblemService {
 
     private String generateId() {
         return "PRB-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-    }
-
-    private String generateProblemNumber() {
-        return "PRB" + System.currentTimeMillis();
     }
 }
